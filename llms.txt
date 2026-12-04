@@ -62,8 +62,9 @@ src/app/
 
 - 로그인은 구글·카카오 소셜이 첫 화면이고 이메일 + 인증 코드 방식도 있습니다. 쿠키는 `src/lib/cmsApi/cookies.ts`,
   보호 경로(`/mypage`)와 토큰 갱신은 `src/middleware.ts`가 맡습니다. 상세는 `CLAUDE.md`의 "인증" 절.
-- 결제는 계좌이체 후 입금 신고, 관리자가 cms.api 관리자 앱에서 수동 승인하는 방식입니다. 승인 후
-  `downloads/[productId]`로 내려받습니다.
+- 결제는 구매자가 가스펄픽스 계좌(`NEXT_PUBLIC_COMPANY_*`)로 입금 후 입금 신고, 관리자가 cms.api 관리자 앱에서
+  수동 승인하는 방식입니다. 승인 후 `downloads/[productId]`로 내려받습니다. 판매자에게는 회사가 입금 확인 뒤
+  수수료를 뺀 금액을 정산하며, 판매자 계좌는 구매자에게 보이지 않는 "정산 계좌"입니다.
 
 ## 상태·타입·훅
 
@@ -81,6 +82,9 @@ KAKAO_REDIRECT_URI=            # 카카오 콜백 URL (/api/auth/kakao/callback)
 GOOGLE_CLIENT_ID=              # 구글 OAuth 웹 클라이언트 ID (Secret은 cms.api에만 둔다)
 GOOGLE_REDIRECT_URI=           # 구글 콜백 URL (/api/auth/google/callback)
 NEXT_PUBLIC_SITE_URL=          # 사이트 절대 URL (OG 메타데이터 등)
+NEXT_PUBLIC_COMPANY_BANK=          # 구매자 입금용 가스펄픽스 계좌의 은행명
+NEXT_PUBLIC_COMPANY_ACCOUNT=       # 계좌번호
+NEXT_PUBLIC_COMPANY_HOLDER=        # 예금주. 셋 중 하나라도 비면 결제 준비 중 안내로 막힘
 NEXT_PUBLIC_NAVER_SITE_VERIFICATION=  # 선택, 네이버 서치어드바이저 소유 확인 메타태그 값
 NEXT_PUBLIC_POSTHOG_KEY=       # 선택, 쿠키 동의 후에만 초기화
 NEXT_PUBLIC_POSTHOG_HOST=

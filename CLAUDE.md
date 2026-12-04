@@ -56,6 +56,7 @@ Client Component ─ axiosInstance ─┘
 
 ### 인증
 
+- 결제: 구매자는 **가스펄픽스 회사 계좌**(`lib/companyAccount.ts`, `NEXT_PUBLIC_COMPANY_BANK/ACCOUNT/HOLDER`)로 입금하고 "입금했어요" 신고 → 관리자 수동 승인. 판매자에게는 회사가 입금 확인 뒤 수수료를 뺀 금액을 정산한다. 판매자 계좌(`my-payout-account`)는 구매자에게 보이지 않는 "정산 계좌"이고, 환경변수가 비면 주문 생성 전에 "결제 준비 중"으로 막는다. 수수료율은 공개 저장소라 코드·문서에 쓰지 않는다.
 - 쿠키(`src/lib/cmsApi/cookies.ts`): `gf_at`(access), `gf_rt`(refresh, 30일), `gf_exp`(만료 unix초), `gf_oauth`(소셜 로그인 state·provider, 5분). httpOnly/sameSite=lax. 이 파일은 Edge middleware도 import하므로 `next/headers`를 import하면 안 된다. 서버 쿠키 헬퍼는 `session.ts`.
 - `src/middleware.ts`: 보호 경로는 `/mypage` 뿐. 만료 300초 미만이면 cms.api `/auth/refresh`를 직접 호출(1.5초 타임아웃). matcher가 `/api`를 제외하는 이유는 `serverFetch` 자기호출이 중복 refresh를 일으키기 때문.
 - 그 외 refresh는 `/api/auth/refresh`(AuthProvider가 마운트 시 fire-and-forget 호출).
