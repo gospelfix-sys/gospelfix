@@ -53,6 +53,7 @@ export const PRICING_TABS: PricingTab[] = [
           { label: "대상", value: "홈페이지 문의·예약을 놓치는 가게" },
           { label: "브랜딩", value: "로고 + 정식 브랜딩 가이드" },
           { label: "홈페이지", value: "멀티페이지 + 챗봇 연동" },
+          { label: "AI 검색", value: "AI 검색이 읽기 좋은 구조화 데이터 기본 세팅" },
           { label: "응대", value: "챗봇 24시간 + 문의 내역 확인" },
           { label: "수정", value: "3회" },
           { label: "기간", value: "10~14일" },
@@ -67,6 +68,8 @@ export const PRICING_TABS: PricingTab[] = [
           { label: "대상", value: "쇼핑몰·결제·가맹 문의가 있는 업체" },
           { label: "브랜딩", value: "정식 브랜딩 가이드 + 광고소재 초기 세트" },
           { label: "홈페이지", value: "멀티페이지 + 챗봇 연동 + 관리자 화면" },
+          { label: "상세페이지", value: "상품 상세페이지 제작" },
+          { label: "AI 검색", value: "AI 검색이 읽기 좋은 구조화 데이터 기본 세팅" },
           { label: "응대", value: "챗봇 24시간 + 결제·쇼핑몰 기능" },
           { label: "성과 확인", value: "광고·유입 통계 리포트" },
           { label: "수정", value: "5회" },
@@ -113,7 +116,10 @@ export const PRICING_TABS: PricingTab[] = [
         priceUnit: "원 / 월",
         includes: "Care Standard 전체 포함 +",
         features: [
-          { label: "추가 포함", value: ["광고 통계 리포트", "광고소재 제작"] },
+          {
+            label: "추가 포함",
+            value: ["광고 통계 리포트", "광고소재 제작", "AI 검색 언급 여부 월간 점검"],
+          },
           { label: "성과 점검", value: "월간 리포트 기반 개선 제안" },
           { label: "장애 대응", value: "최우선 대응" },
           { label: "수정", value: "월 5회", emphasis: "월" },

@@ -22,12 +22,14 @@ const HERO_ROLLING_WORDS = [
   "CI 로고",
   "MOCKUP",
   "배너",
+  "상세페이지",
   "광고소재",
   "챗봇",
   "알림",
   "예약관리",
   "홈페이지",
   "쇼핑몰",
+  "AI검색",
 ] as const;
 
 const AUDIENCE = [
