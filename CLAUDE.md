@@ -86,9 +86,11 @@ Client Component ─ axiosInstance ─┘
 - **UI 작업 중 motion 인터랙션·움직임에 해당하는 요청(등장/퇴장, 전환, 호버·탭 피드백, 로딩 표시, 스크롤 연동, 기존 CSS 애니메이션의 motion 이전 등)이 있으면 반드시 `motion-designer` 에이전트(`.claude/agents/motion-designer.md`)를 사용한다.** 메인 세션이 직접 구현하지 않는다. 컴포넌트 작업에 모션이 섞여 있으면 구조/스타일은 `component-writer`, 모션 부분은 `motion-designer`가 맡는다.
 - **저작권·라이선스(상품 등록 폼의 "저작권 및 라이선스", `LICENSE_OPTIONS`, CC/상용 라이선스 정책, 이용약관 제9조, 환불·청약철회 문구, 제3자 소재·코드 미리보기 노출 범위)에 관한 작업이나 지시는 반드시 `license-counsel` 에이전트(`.claude/agents/license-counsel.md`)를 호출해서 처리한다.** 메인 세션이 직접 구현하지 않는다. 민감하거나 법적으로 문제가 될 것 같은 기능·정책이 있으면 구현 전에 사용자에게 먼저 알린다(에이전트 보고의 `⚠️ 법적 리스크 사전 고지`를 그대로 전달).
 - **`asChild` 사용 금지** (shadcn base-nova는 `@base-ui/react` 기반). 링크 버튼은 `<Link className={buttonVariants({variant})}>`. 토스트는 `sonner`. `components/ui/form.tsx`는 수작업 구현.
+- **`npx shadcn add`로 받은 파일은 그대로 커밋 금지.** CLI가 `cn`을 npm 패키지 `"cn"`에서 import해 `package.json`·`yarn.lock`을 오염시키고, 인라인 `style=`·Tailwind v4 문법·Radix 속성(`data-[state=on]`)을 섞는다. 추가 전에 두 파일이 깨끗한 상태여야 하고(아니면 다른 미커밋 변경까지 되돌아간다), 추가 직후 `git checkout package.json yarn.lock` → `yarn install --frozen-lockfile`, `cn`은 `@/lib/utils`로, base-ui 눌림 상태는 `data-[pressed]`로 고치고 새 파일에만 `prettier --write`를 돌린다.
 - `any` 금지, props interface 필수, `types/` 재사용. 주석은 한국어, 식별자는 영어.
 - 서버 컴포넌트 기본, 훅/핸들러/Recoil/브라우저 API가 필요할 때만 `"use client"`. 위젯급 UI를 `page.tsx`에 인라인하지 말고 `components/`로 분리. 같은 JSX가 2곳 이상 반복되면 추출.
 - 컴포넌트 위치: `components/ui/`(원자, 도메인 지식 없음) / `components/[domain]/`(도메인) / `components/layout/`·`widgets/`(복합) / `app/**/page.tsx`(조합·데이터 페칭). 자세한 판단 순서는 `.claude/rules/component-layers.md`.
+- 선택 전환 UI: 항상 하나가 켜지는 필터·구분 전환은 `ui/toggle-group`(`aria-pressed`, 가격표 `PricingSection` 참고), 탭과 패널을 연결하는 `role="tab"` 구조는 `ui/Tab`(`variant`: underline·segment). `Tab`의 활성/비활성 색은 배경별 팔레트가 달라 호출부가 `className`으로 넘기지만, 크기·형태는 `variant`로 정의 파일에서 분리한다.
 - **공용 컴포넌트·훅·유틸·스타일은 호출부가 아니라 정의 파일을 고친다** (`.claude/rules/shared-component-changes.md`). 예: `dialog.tsx`는 여백을 flex 래퍼의 `p-4`(padding)로, 너비를 팝업의 `sm:max-w-*`로 분리해 호출부 오버라이드가 서로 침범하지 않게 했다.
 - cms.api의 nullable 필드도 실제 DB는 NOT NULL일 수 있으므로 `null` 대신 `[]`/`0`/`false`를 보낸다.
 - Swiper `loop` + `centeredSlides`는 슬라이드가 적으면 멈춘다 → 슬라이드 배열 자체를 반복. SSR 직후 FOUC는 `onSwiper` 전까지 `opacity-0`.
@@ -97,6 +99,8 @@ Client Component ─ axiosInstance ─┘
 ## 기타 주의
 
 - `next.config.mjs`의 `images.unoptimized: true`는 Vercel Image Optimization 402 임시 우회 (결제수단 등록 후 원복 여부 결정 대기).
+- 가격표(`components/marketing/pricingData.ts`)를 고치면 견적 챗봇 `components/quote/chat/chatFlow.ts`의 선택지 라벨도 함께 맞춘다(이 규칙은 `chatFlow.ts` 주석에도 있다). "노출 보장"처럼 결과를 약속하는 문구는 쓰지 않고 "세팅·점검" 같은 작업 표현을 쓴다.
+- `public/llms.txt`(AI 크롤러용 사이트 요약)는 사이트 정체성·소개가 바뀔 때 `lib/siteMetadata.ts`의 `SITE_DESCRIPTION`, README와 함께 갱신한다.
 - 이 저장소에서 cms.api 쪽 DB 스키마/공유 테이블(profiles 등 5개)은 변경 불가. DB 변경은 cms.api 저장소에서만.
 - 커밋 요청 시 `code-reviewer` 에이전트가 먼저 APPROVED를 내야 한다. `git-commit-pusher` 에이전트는 Bash가 없어 실제 커밋을 못 한다 → 리뷰(APPROVED) 후 메인 세션이 직접 커밋/푸시하고 `git log`로 검증.
 - `pkill -f "next dev"`는 형제 저장소(cms.api) 서버까지 죽인다 → `lsof -i :포트`로 PID 지정.

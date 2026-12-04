@@ -68,6 +68,16 @@
 - shadcn/ui는 base-nova(`@base-ui/react`) 기반이다. **`asChild` 금지.** 링크 버튼은
   `<Link className={buttonVariants({ variant })}>`로 만든다.
 - 토스트는 `sonner`. `components/ui/form.tsx`는 수작업 구현이다.
+- **`npx shadcn add`로 받은 파일은 그대로 커밋하지 않는다.** CLI가 `cn`을 npm 패키지 `"cn"`에서
+  import해 `package.json`·`yarn.lock`을 오염시키고, 인라인 `style=`·Tailwind v4 문법·Radix 속성
+  (`data-[state=on]`)을 섞는다. 추가 전에 두 파일이 깨끗한 상태여야 하고(아니면 다른 미커밋
+  변경까지 되돌아간다), 추가 직후 `git checkout package.json yarn.lock` →
+  `yarn install --frozen-lockfile`, `cn`은 `@/lib/utils`로, base-ui 눌림 상태는 `data-[pressed]`로
+  고치고 새 파일에만 `prettier --write`를 돌린다.
+- 선택 전환 UI: 항상 하나가 켜지는 필터·구분 전환은 `ui/toggle-group`(`aria-pressed`, 단일 선택이면
+  `onValueChange`의 빈 배열을 무시), 탭과 패널을 연결하는 `role="tab"` 구조는 `ui/Tab`
+  (`variant`: underline·segment)을 쓴다. `Tab`의 활성/비활성 색은 배경별 팔레트가 달라 호출부가
+  `className`으로 넘기지만, 크기·형태는 `variant`로 정의 파일에서 분리한다.
 - 루트 레이아웃에 상주하는 모달(`BatchPaymentModal` 등)은 페이지 이동만 하지 말고 **모든 종료
   액션에서 `onClose`를 호출**한다.
 - `LayerShell`을 쓰는 새 페이지를 추가하면 `layerNav.ts`의 `LAYER_NAV_ITEMS`에 등록한다(안 하면 고아
