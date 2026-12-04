@@ -24,6 +24,7 @@ const OFFICIAL_NAV_ITEMS = [
   { href: "/introduce", linkHref: "/introduce", label: "소개" },
   { href: "/guide", linkHref: "/guide", label: "이용가이드" },
   { href: "/blog", linkHref: "/blog", label: "블로그" },
+  { href: "/notice", linkHref: "/notice", label: "공지사항" },
 ];
 
 interface NavPopoverProps {

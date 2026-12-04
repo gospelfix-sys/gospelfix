@@ -14,6 +14,7 @@ const HIDE_REFUND_PATHS = ["/layer"];
 const FOOTER_LINKS = [
   { href: "/introduce", label: "서비스소개" },
   { href: "/blog", label: "블로그" },
+  { href: "/notice", label: "공지사항" },
 ];
 
 const FEED_LINKS = [
@@ -47,7 +48,8 @@ export default function Footer() {
     pathname === "/" ||
     pathname.startsWith("/resources") ||
     pathname.startsWith("/introduce") ||
-    pathname.startsWith("/blog");
+    pathname.startsWith("/blog") ||
+    pathname.startsWith("/notice");
 
   const showRefund = !HIDE_REFUND_PATHS.includes(pathname);
 

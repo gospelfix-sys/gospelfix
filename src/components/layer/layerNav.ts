@@ -1,4 +1,4 @@
-import { BookOpen, CloudDownload, Home, Info, type LucideIcon } from "lucide-react";
+import { BookOpen, CloudDownload, Home, Info, Megaphone, type LucideIcon } from "lucide-react";
 
 // 활성 판정에 필요한 현재 위치 정보
 export interface LayerNavContext {
@@ -35,6 +35,12 @@ export const LAYER_NAV_ITEMS: LayerNavItem[] = [
     label: "BLOG",
     icon: BookOpen,
     isActive: ({ pathname }) => pathname === "/blog" || pathname.startsWith("/blog/"),
+  },
+  {
+    href: "/notice",
+    label: "NOTICE",
+    icon: Megaphone,
+    isActive: ({ pathname }) => pathname === "/notice",
   },
   {
     href: "/introduce",
