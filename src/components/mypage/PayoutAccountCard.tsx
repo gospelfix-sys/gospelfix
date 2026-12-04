@@ -7,6 +7,7 @@ import { Info } from "lucide-react";
 import axiosInstance from "@/lib/axios/instance";
 import { getErrorMessage } from "@/lib/axios/getErrorMessage";
 import { PAYOUT_BANKS } from "@/lib/payoutBanks";
+import { getSellerFeeRate } from "@/lib/sellerFee";
 import type { PayoutAccount } from "@/types/payout.types";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -30,6 +31,7 @@ interface PayoutAccountCardProps {
 // 서버는 이 화면에 전체 번호를 돌려주지 않으므로 수정할 때 번호는 새로 입력해야 한다.
 export function PayoutAccountCard({ account }: PayoutAccountCardProps) {
   const router = useRouter();
+  const feeRate = getSellerFeeRate();
   const [editing, setEditing] = useState(account === null);
   const [bankName, setBankName] = useState(account?.bankName ?? "");
   const [accountHolder, setAccountHolder] = useState(account?.accountHolder ?? "");
@@ -112,6 +114,9 @@ export function PayoutAccountCard({ account }: PayoutAccountCardProps) {
               가스펄픽스가 입금을 확인한 뒤, 수수료를 뺀 금액을 이 계좌로 정산해 드려요. 이 계좌는
               구매자에게 보이지 않아요.
             </p>
+            {feeRate !== null && (
+              <p className="font-medium">판매 수수료는 판매 금액의 {feeRate}%예요.</p>
+            )}
             <p>예금주는 판매자 본인(사업자는 사업자 명의)이어야 합니다.</p>
             <p className="text-muted-foreground">
               계좌번호는 암호화해 저장하며, 화면에는 끝 4자리만 표시해요. 정산 계좌 정보는 판매대금
