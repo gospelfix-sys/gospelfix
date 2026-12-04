@@ -3,8 +3,9 @@
 > 브랜딩 디자인 소재 마켓 — CI 로고·목업·홈페이지·대시보드·이커머스 템플릿·광고 소재(PSD/AI)를 판매하는 Next.js 14 사용자 앱
 
 가스펄픽스는 브랜딩에 들어가는 디자인 소재를 판매하는 마켓플레이스입니다. 이 저장소는 사용자 앱 하나만 담당하며,
-관리자 기능과 데이터베이스는 별도 저장소 `gospelfix.cms.api`에 있습니다. 코딩 규칙과 작업 방식의 단일 출처는
-[`CLAUDE.md`](CLAUDE.md)와 `.claude/rules/`이고, 이 문서는 구조를 빠르게 파악하기 위한 요약입니다.
+관리자 기능과 데이터베이스는 별도 저장소 `gospelfix.cms.api`에 있습니다. 코딩 규칙, 인증 흐름, 작업 방식의
+단일 출처는 [`CLAUDE.md`](CLAUDE.md)와 `.claude/rules/`이고, 이 문서는 구조를 빠르게 파악하기 위한 요약입니다.
+세부 목록(API 엔드포인트, 쿠키, 라우트 이력)은 코드와 어긋나기 쉬워 일부러 적지 않았습니다.
 
 공개 사이트용 요약은 [`public/llms.txt`](public/llms.txt)(`/llms.txt`로 서빙)에 있습니다.
 
@@ -26,6 +27,9 @@ Client Component ─ axiosInstance ─┘
   보안 경계상 합치지 않습니다.
 - `src/lib/api/*` — `serverFetch`를 감싼 서버측 getter (`getMe()`는 실패 시 `null`).
 
+Handler 관례: `getAccessToken()` → 없으면 401 → 수동 검증(400) → `cmsApiFetch` → `catch`에서 `CmsApiError`는 같은
+status로, 그 외는 `console.error("[api/xxx]")` + 500(한국어 메시지). handler에서는 zod를 쓰지 않습니다.
+
 패키지 매니저는 yarn입니다. 설치는 `yarn install --frozen-lockfile`.
 
 ## 기술 스택
@@ -39,53 +43,31 @@ motion · Recoil · axios · Tiptap · Swiper · sanitize-html · PostHog (쿠�
 src/app/
 ├── layout.tsx            PostHogProvider > RecoilProvider > AuthProvider > CartProvider, CookieConsentBanner
 ├── login/, register/     페이지가 아니라 openAuthModal()을 열고 /로 replace (?next=는 sanitizeInternalPath로 검증)
+├── pay/                  송금 안내 (noindex)
 ├── (public)/
 │   ├── page.tsx          / — 디자인 소재 마켓 홈
 │   ├── detail/[slug]/    소재 상세 (목록에서는 @modal 인터셉트로 모달, 직접 진입하면 풀 페이지)
 │   ├── blog/, blog/[slug]/  블로그 (상세도 @modal 인터셉트)
-│   ├── layer/, introduce/, upload/(작품 업로드 에디터)
-│   ├── resources/, guide/  현재 "콘텐츠를 준비 중입니다" 자리표시 페이지
+│   ├── layer/, introduce/, resources/, guide/, upload/(작품 업로드 에디터)
 │   └── @modal/           병렬 라우트: (.)detail/[slug], (.)blog/[slug] → RouteModal
 ├── (mypage)/mypage/      orders, products, reviews, settings (force-dynamic 서버 레이아웃, 로그인 필요)
-└── api/                  BFF Route Handler (아래 참고)
+├── (reelsfactory)/       개인 포트폴리오 페이지 (noindex, 링크 공유용)
+└── api/                  BFF Route Handler (auth, products, orders, cart, my-products, quotes 등)
 ```
 
 - `LayerShell`(`components/layer/`)을 쓰는 페이지는 `layerNav.ts`의 `LAYER_NAV_ITEMS`에 등록해야 합니다.
-- 옛 경로는 `next.config.mjs`가 리다이렉트합니다: `/growth` → `/layer`, `/mall` → `/`, `/quote` → `/`.
+- 옛 경로는 `next.config.mjs`의 `redirects()`가 처리합니다.
 
-## API Route Handler (`src/app/api/`)
+## 인증·결제
 
-`auth/*`(login, logout, signup, me, password, avatar, refresh, seller-request, email/send-code, email/verify-code,
-kakao, kakao/callback) · `products`, `products/[slug]`, `products/like` · `news`, `news/[slug]` ·
-`portfolios` · `categories`, `sub-categories` · `cart`, `cart/add`, `cart/[cartItemId]` · `coupons` ·
-`orders`, `orders/create`, `orders/create-batch`, `orders/pending`, `orders/notify-payment`,
-`orders/notify-payment-batch` · `downloads/[productId]` · `reviews`, `reviews/me` · `my-products`,
-`my-products/[id]`, `my-products/files`, `my-products/images` · `referral-banners`
-
-Handler 관례: `getAccessToken()` → 없으면 401 → 수동 검증(400) → `cmsApiFetch` → `catch`에서 `CmsApiError`는 같은
-status로, 그 외는 `console.error("[api/xxx]")` + 500(한국어 메시지). handler에서는 zod를 쓰지 않습니다.
-
-## 인증
-
-- 쿠키(`src/lib/cmsApi/cookies.ts`): `gf_at`(access), `gf_rt`(refresh, 30일), `gf_exp`(만료 unix초),
-  `gf_kakao_oauth`(state, 5분). httpOnly, sameSite=lax. Edge middleware도 import하므로 `next/headers` 금지.
-  서버 쿠키 헬퍼는 `session.ts`.
-- `src/middleware.ts` — 보호 경로는 `/mypage`뿐. 만료 300초 미만이면 cms.api `/auth/refresh`를 직접 호출
-  (1.5초 타임아웃). matcher가 `/api`를 제외해 `serverFetch` 자기호출이 중복 refresh를 일으키지 않게 합니다.
-- 그 외 refresh는 `/api/auth/refresh` (AuthProvider가 마운트 시 fire-and-forget 호출).
-- 로그인은 카카오(scope `account_email`만) 또는 이메일 + 인증 코드 가입.
-
-## 결제 (계좌이체 + 관리자 수동 확인)
-
-구매 → `POST /api/orders/create`(또는 장바구니 일괄 `create-batch`) → 계좌이체 안내 모달(은행·계좌·예금주는
-주문 생성 후 `GET /api/orders/[orderId]/payout-account`로 해당 상품 **판매자가 등록한 계좌**를 그 구매자에게만
-조회) → "입금했어요" → `POST /api/orders/notify-payment`는 입금 **신고**만 합니다. 이 방식은 cms.api의
-`SELLER_DIRECT_TRANSFER_ENABLED=true`일 때만 동작하며, 꺼져 있으면 유료 주문 생성이 막힙니다.
-승인(status → paid)은 cms.api의 관리자 앱에서 수동으로 처리하고, 승인 후 `downloads/[productId]`로 내려받습니다.
+- 로그인은 구글·카카오 소셜이 첫 화면이고 이메일 + 인증 코드 방식도 있습니다. 쿠키는 `src/lib/cmsApi/cookies.ts`,
+  보호 경로(`/mypage`)와 토큰 갱신은 `src/middleware.ts`가 맡습니다. 상세는 `CLAUDE.md`의 "인증" 절.
+- 결제는 계좌이체 후 입금 신고, 관리자가 cms.api 관리자 앱에서 수동 승인하는 방식입니다. 승인 후
+  `downloads/[productId]`로 내려받습니다.
 
 ## 상태·타입·훅
 
-- Recoil: `src/store/atoms/{auth,user,ui,cart,coupon}Atom.ts`, `src/store/selectors/{auth,cart}Selector.ts`.
+- Recoil: `src/store/atoms/<domain>Atom.ts`, `src/store/selectors/<domain>Selector.ts`.
   서버 데이터는 Recoil에 복제하지 않고 서버 컴포넌트에서 props로 내립니다.
 - 훅은 `src/hooks/`(모두 `"use client"`), 타입은 `src/types/<domain>.types.ts`.
 

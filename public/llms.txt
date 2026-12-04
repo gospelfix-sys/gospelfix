@@ -2,7 +2,7 @@
 
 > 브랜딩에 들어가는 디자인 소재를 판매하는 마켓플레이스. CI 로고·목업·홈페이지·대시보드·이커머스 템플릿·광고 소재(PSD/AI)를 둘러보고 구매할 수 있습니다.
 
-가스펄픽스(GOSPELFIX)는 브랜드를 만드는 데 필요한 디자인 소재를 한곳에서 고르는 마켓입니다. 로그인은 카카오 또는 이메일(인증 코드) 방식이며, 결제는 계좌이체 후 관리자가 입금을 확인하는 방식입니다. 사용자 앱은 Next.js 14 (App Router) · Tailwind CSS · shadcn/ui · Recoil로 만들었고, 상품·주문·회원 데이터는 별도 백엔드(`gospelfix.cms.api`)가 관리합니다.
+가스펄픽스(GOSPELFIX)는 브랜드를 만드는 데 필요한 디자인 소재를 한곳에서 고르는 마켓입니다. 로그인은 구글·카카오 소셜 로그인 또는 이메일(인증 코드) 방식이며, 결제는 계좌이체 후 관리자가 입금을 확인하는 방식입니다. 사용자 앱은 Next.js 14 (App Router) · Tailwind CSS · shadcn/ui · Recoil로 만들었고, 상품·주문·회원 데이터는 별도 백엔드(`gospelfix.cms.api`)가 관리합니다.
 
 ## 주요 페이지
 
@@ -10,11 +10,12 @@
 - [소재 상세](https://gospelfix-ashy.vercel.app/detail/[slug]): 소재 소개, 코드·이미지 미리보기, 구매 옵션, 리뷰
 - [블로그](https://gospelfix-ashy.vercel.app/blog): 소식과 제작 이야기 (상세는 `/blog/[slug]`)
 - [소개](https://gospelfix-ashy.vercel.app/introduce): 서비스 소개
+- [제작 서비스](https://gospelfix-ashy.vercel.app/layer): 로고·목업·배너·상세페이지·홈페이지·쇼핑몰 등 제작 서비스 소개와 구축·유지보수 가격표
 - [마이페이지](https://gospelfix-ashy.vercel.app/mypage): 주문 내역, 내 작품, 리뷰, 계정 설정 (로그인 필요)
 
 `/resources`(리소스), `/guide`(이용가이드)는 현재 콘텐츠를 준비 중인 페이지입니다.
 
-로그인과 회원가입은 별도 페이지가 아니라 모달로 열립니다. `/login`, `/register`로 접근하면 홈으로 이동하면서 모달이 열립니다.
+로그인과 회원가입은 별도 페이지가 아니라 모달로 열립니다. `/login`, `/register`로 접근하면 홈으로 이동하면서 모달이 열립니다. 모달의 첫 화면은 구글·카카오 로그인이고, 이메일 로그인은 "다른 방법으로 로그인"에서 선택합니다.
 
 ## 구매 흐름
 
