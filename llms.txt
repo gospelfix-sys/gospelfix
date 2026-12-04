@@ -81,6 +81,7 @@ KAKAO_REDIRECT_URI=            # 카카오 콜백 URL (/api/auth/kakao/callback)
 GOOGLE_CLIENT_ID=              # 구글 OAuth 웹 클라이언트 ID (Secret은 cms.api에만 둔다)
 GOOGLE_REDIRECT_URI=           # 구글 콜백 URL (/api/auth/google/callback)
 NEXT_PUBLIC_SITE_URL=          # 사이트 절대 URL (OG 메타데이터 등)
+NEXT_PUBLIC_NAVER_SITE_VERIFICATION=  # 선택, 네이버 서치어드바이저 소유 확인 메타태그 값
 NEXT_PUBLIC_POSTHOG_KEY=       # 선택, 쿠키 동의 후에만 초기화
 NEXT_PUBLIC_POSTHOG_HOST=
 ```

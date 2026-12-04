@@ -118,7 +118,7 @@ CMS_API_BASE_URL=http://localhost:3001   # gospelfix.cms.api 서버 주소
 CMS_API_KEY=...                          # gospelfix.cms.api의 INTERNAL_API_KEY와 동일한 값
 ```
 
-나머지 변수(`KAKAO_*`, `NEXT_PUBLIC_*`)는 [`llms.txt`](./llms.txt)의 환경변수 목록을 참고한다.
+나머지 변수(`KAKAO_*`, `GOOGLE_*`, `NEXT_PUBLIC_*`)는 [`llms.txt`](./llms.txt)의 환경변수 목록을 참고한다.
 
 ### 실행
 
