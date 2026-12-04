@@ -22,12 +22,17 @@ const FEED_LINKS = [
 ];
 
 // TODO: cms.api 연동 후 serverFetch로 조회한 값으로 교체
+// [ ] 값은 확정 전 자리표시자다. 사이버몰 운영자 표시 항목이라 실제 값으로 채운 뒤 배포한다.
 const BUSINESS_INFO = [
+  { label: "상호", value: "가스펄픽스" },
   { label: "사업자 등록번호", value: "815-34-01726" },
   { label: "대표자명", value: "소윤호" },
   { label: "운영시간", value: "AM 09:00 - PM 18:00" },
   { label: "고객센터", value: "10:00 - 17:00" },
   { label: "통신판매업신고", value: "2026-GANGNAM-SEOUL-04440" },
+  { label: "사업장 주소", value: "[사업장 주소]" },
+  { label: "이메일", value: "gospelfix.sys@gmail.com" },
+  { label: "호스팅서비스 제공자", value: "Vercel Inc." },
 ];
 
 export default function Footer() {
@@ -135,6 +140,14 @@ export default function Footer() {
             )}
           </nav>
         </div>
+
+        {/* 통신판매중개자 고지(전자상거래법 제20조①). 사업자 정보 패널은 접혀 있어 "쉽게 알 수
+            있게"를 충족하지 못하므로 항상 보이는 줄에 둔다 */}
+        <p className="pb-2 text-[11px] leading-relaxed text-gf-gray2">
+          가스펄픽스는 통신판매중개자로서 통신판매의 당사자가 아닙니다. 상품 정보와 거래에 관한
+          의무와 책임은 각 판매자에게 있으며, 구매 대금 수령·환불·판매대금 정산은 가스펄픽스가
+          처리합니다.
+        </p>
       </div>
     </footer>
   );
