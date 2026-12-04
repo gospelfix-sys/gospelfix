@@ -63,7 +63,7 @@ export const CHAT_STEPS: Record<
     options: [
       { label: "Care Basic (호스팅·도메인·백업)" },
       { label: "Care Standard (챗봇 답변 업데이트·문의 월간 요약)" },
-      { label: "Care Plus (광고 통계 리포트·광고소재 제작)" },
+      { label: "Care Plus (광고 통계 리포트·광고소재 제작·AI 검색 언급 여부 월간 점검)" },
       { label: "필요 없어요" },
     ],
   },
