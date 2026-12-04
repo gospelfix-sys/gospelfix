@@ -1,19 +1,16 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { ShieldAlert } from "lucide-react";
+import { Info } from "lucide-react";
 import axiosInstance from "@/lib/axios/instance";
 import { getErrorMessage } from "@/lib/axios/getErrorMessage";
 import { PAYOUT_BANKS } from "@/lib/payoutBanks";
-import { buildTransferQr } from "@/lib/transferQr";
 import type { PayoutAccount } from "@/types/payout.types";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
-import { QrCode } from "@/components/ui/QrCode";
-import { PayoutAccountQr } from "@/components/mypage/PayoutAccountQr";
 import {
   Select,
   SelectContent,
@@ -27,9 +24,9 @@ interface PayoutAccountCardProps {
   account: PayoutAccount | null;
 }
 
-// 판매자 전용 "입금 계좌" 카드. 구매자는 이 계좌로 판매자에게 직접 입금하며, 입금 안내 화면에서
-// 은행·계좌번호 전체·예금주가 구매자에게 보인다. 그래서 제3자 제공 동의를 필수로 받고, 구매자에게
-// 알려져도 괜찮은 판매 전용 계좌를 쓰도록 안내를 가장 먼저 보여준다.
+// 판매자 전용 "정산 계좌" 카드. 구매자는 가스펄픽스 계좌로 입금하고, 회사가 입금을 확인한 뒤
+// 수수료를 뺀 금액을 이 계좌로 정산한다. 계좌는 구매자에게 보이지 않는다.
+// 정산 조건(수수료 차감·정산 일정·환불 상계)은 별도 계약 동의라 동의 사실이 기록돼야 한다.
 // 서버는 이 화면에 전체 번호를 돌려주지 않으므로 수정할 때 번호는 새로 입력해야 한다.
 export function PayoutAccountCard({ account }: PayoutAccountCardProps) {
   const router = useRouter();
@@ -40,8 +37,7 @@ export function PayoutAccountCard({ account }: PayoutAccountCardProps) {
   const [accountNumberConfirm, setAccountNumberConfirm] = useState("");
   const [confirmedOwner, setConfirmedOwner] = useState(false);
   const [consented, setConsented] = useState(false);
-  // 확인한 QR의 입력값 키. 은행·번호·예금주 중 하나라도 바뀌면 키가 달라져 확인이 자동으로 풀린다
-  const [confirmedQrKey, setConfirmedQrKey] = useState<string | null>(null);
+  const [confirmedInput, setConfirmedInput] = useState(false);
   const [saving, setSaving] = useState(false);
 
   const cleanNumber = accountNumber.replace(/[\s-]/g, "");
@@ -51,28 +47,12 @@ export function PayoutAccountCard({ account }: PayoutAccountCardProps) {
   const numberValid = /^\d{8,20}$/.test(cleanNumber);
   const numberMatches = cleanConfirm !== "" && cleanConfirm === cleanNumber;
 
-  // 구매자에게 보일 QR과 같은 값으로 만든다. 번호를 두 번 같게 입력했을 때만 만들어 오타가 QR로 굳지 않게 한다.
-  const qrMatrix = useMemo(() => {
-    if (typeof window === "undefined") return null;
-    if (bankName === "" || !holderValid || !numberValid || !numberMatches) return null;
-    return buildTransferQr(window.location.origin, {
-      bankName,
-      accountNumber: cleanNumber,
-      accountHolder: accountHolder.trim(),
-    });
-  }, [bankName, holderValid, numberValid, numberMatches, cleanNumber, accountHolder]);
-
-  // 입력이 바뀌면 이전에 확인한 QR은 더 이상 유효하지 않다. 현재 QR의 키와 같을 때만 확인으로 인정한다
-  const qrKey = qrMatrix ? `${bankName}|${cleanNumber}|${accountHolder.trim()}` : null;
-  const qrConfirmed = qrKey !== null && confirmedQrKey === qrKey;
-
   const canSave =
     bankName !== "" &&
     holderValid &&
     numberValid &&
     numberMatches &&
-    qrMatrix !== null &&
-    qrConfirmed &&
+    confirmedInput &&
     confirmedOwner &&
     consented;
 
@@ -91,7 +71,7 @@ export function PayoutAccountCard({ account }: PayoutAccountCardProps) {
       setAccountNumberConfirm("");
       setConfirmedOwner(false);
       setConsented(false);
-      setConfirmedQrKey(null);
+      setConfirmedInput(false);
       setEditing(false);
       router.refresh();
     } catch (error) {
@@ -120,31 +100,22 @@ export function PayoutAccountCard({ account }: PayoutAccountCardProps) {
   return (
     <Card>
       <CardHeader className="pb-2">
-        <CardDescription>입금 계좌</CardDescription>
-        <CardTitle className="text-base">구매자가 입금할 계좌</CardTitle>
+        <CardDescription>정산 계좌</CardDescription>
+        <CardTitle className="text-base">정산받을 계좌</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
-        <div
-          role="alert"
-          className="flex gap-3 rounded-xl border-2 border-gf-orange bg-gf-orange-bg p-4"
-        >
-          <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-gf-orange" aria-hidden />
+        <div className="flex gap-3 rounded-xl border border-border bg-muted/60 p-4">
+          <Info className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground" aria-hidden />
           <div className="space-y-1.5 text-sm">
-            <p className="text-base font-bold text-gf-orange">
-              이 계좌는 내 상품을 주문한 구매자에게 그대로 보여요
+            <p className="font-medium">구매자는 가스펄픽스 계좌로 입금해요</p>
+            <p>
+              가스펄픽스가 입금을 확인한 뒤, 수수료를 뺀 금액을 이 계좌로 정산해 드려요. 이 계좌는
+              구매자에게 보이지 않아요.
             </p>
-            <p className="text-gf-black">
-              주문한 구매자에게는 입금 안내 화면에서 은행, <strong>계좌번호 전체</strong>, 예금주가
-              표시됩니다. 상품 페이지나 목록에는 보이지 않아요.
-            </p>
-            <p className="text-gf-black">
-              구매자에게 알려도 괜찮은 <strong>판매 전용 계좌</strong>를 등록해주세요. 예금주는
-              판매자 본인(사업자는 사업자 명의)이어야 합니다.
-            </p>
+            <p>예금주는 판매자 본인(사업자는 사업자 명의)이어야 합니다.</p>
             <p className="text-muted-foreground">
-              계좌번호는 암호화해 저장하며, 화면에는 끝 4자리만 표시해요. 단, 송금 QR에는 계좌번호
-              전체가 담겨 있어요. 구매자에게 한 번 안내된
-              계좌번호는 계좌를 바꾸거나 삭제해도 되돌릴 수 없어요.
+              계좌번호는 암호화해 저장하며, 화면에는 끝 4자리만 표시해요. 정산 계좌 정보는 판매대금
+              정산 목적으로만 쓰고, 판매 계약이 끝난 뒤에도 관련 법령이 정한 기간 동안 보관해요.
             </p>
           </div>
         </div>
@@ -153,14 +124,11 @@ export function PayoutAccountCard({ account }: PayoutAccountCardProps) {
           <div className="space-y-3">
             {!account.consented && (
               <p role="alert" className="rounded-lg bg-gf-orange-bg p-3 text-sm text-gf-orange">
-                구매자에게 계좌를 보여주는 것에 아직 동의하지 않았어요. 동의하고 다시 저장하기
-                전까지는 내 상품의 새 주문을 받을 수 없어요.
+                정산 조건에 동의해야 판매대금을 받을 수 있어요. 동의하고 다시 저장해주세요.
               </p>
             )}
-            {/* QR은 계좌 정보 박스 밖 왼쪽에 둔다(좁은 화면에서는 위로 쌓는다) */}
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
-              <PayoutAccountQr updatedAt={account.updatedAt} />
-              <dl className="min-w-0 flex-1 divide-y divide-border rounded-xl border border-border p-4 text-sm">
+            <div>
+              <dl className="min-w-0 divide-y divide-border rounded-xl border border-border p-4 text-sm">
                 <div className="flex items-center justify-between gap-3 py-2 first:pt-0">
                   <dt className="text-xs text-muted-foreground">은행</dt>
                   <dd className="font-medium">{account.bankName}</dd>
@@ -280,46 +248,14 @@ export function PayoutAccountCard({ account }: PayoutAccountCardProps) {
                 onChange={(e) => setAccountHolder(e.target.value)}
               />
             </div>
-            <div className="space-y-3 rounded-xl border border-border p-4">
-              <p className="text-sm font-medium">송금 QR 확인 (필수)</p>
-              {qrMatrix ? (
-                <div className="flex flex-col items-center gap-2">
-                  <QrCode matrix={qrMatrix} className="border border-border" />
-                  {/* QR은 사람이 읽을 수 없으니, QR에 담긴 값을 글자로 함께 보여줘 번호까지 눈으로 확인하게 한다 */}
-                  <dl className="w-full divide-y divide-border rounded-lg bg-muted/60 px-3 text-sm">
-                    <div className="flex justify-between gap-3 py-2">
-                      <dt className="text-xs text-muted-foreground">은행</dt>
-                      <dd className="font-medium">{bankName}</dd>
-                    </div>
-                    <div className="flex justify-between gap-3 py-2">
-                      <dt className="text-xs text-muted-foreground">계좌번호</dt>
-                      <dd className="font-medium tabular-nums">{cleanNumber}</dd>
-                    </div>
-                    <div className="flex justify-between gap-3 py-2">
-                      <dt className="text-xs text-muted-foreground">예금주</dt>
-                      <dd className="font-medium">{accountHolder.trim()}</dd>
-                    </div>
-                  </dl>
-                  <p className="text-center text-xs text-muted-foreground">
-                    구매자에게는 이 QR이 입금 안내 화면에 함께 보여요. QR에는 계좌번호 전체가 담겨
-                    있으니 다른 곳에 공유하지 마세요.
-                  </p>
-                </div>
-              ) : (
-                <p className="text-xs text-muted-foreground">
-                  은행, 계좌번호(두 번 같게), 예금주를 모두 입력하면 송금 QR이 만들어져요.
-                </p>
-              )}
-              <label className="flex items-start gap-2.5 text-sm">
-                <Checkbox
-                  checked={qrConfirmed}
-                  disabled={qrMatrix === null}
-                  onCheckedChange={(checked) => setConfirmedQrKey(checked === true ? qrKey : null)}
-                  className="mt-0.5"
-                />
-                <span>위 은행·계좌번호·예금주가 내 계좌와 정확히 같은지 확인했어요.</span>
-              </label>
-            </div>
+            <label className="flex items-start gap-2.5 text-sm">
+              <Checkbox
+                checked={confirmedInput}
+                onCheckedChange={(checked) => setConfirmedInput(checked === true)}
+                className="mt-0.5"
+              />
+              <span>입력한 은행, 계좌번호, 예금주가 내 계좌와 정확히 같은지 확인했어요.</span>
+            </label>
             <label className="flex items-start gap-2.5 text-sm">
               <Checkbox
                 checked={confirmedOwner}
@@ -335,10 +271,9 @@ export function PayoutAccountCard({ account }: PayoutAccountCardProps) {
                 className="mt-0.5"
               />
               <span>
-                [필수] 개인정보 제3자 제공 동의 제공받는 자: 내 상품을 주문한 구매자 / 목적: 주문
-                대금 입금 / 항목: 은행명, 계좌번호, 예금주 / 기간: 해당 주문의 입금 대기 기간 동안
-                화면에 표시하며, 구매자가 따로 기록한 정보는 회사가 회수할 수 없습니다. 동의하지
-                않을 수 있으나, 동의하지 않으면 계좌이체 판매를 할 수 없습니다.
+                [필수] 판매대금은 가스펄픽스 계좌로 먼저 입금되고, 입금 확인 뒤 수수료를 뺀 금액이
+                정산되며, 정산 후 환불된 금액은 다음 정산금에서 뺄 수 있다는 정산 조건(이용약관
+                제7조의2)을 확인하고 동의해요.
               </span>
             </label>
             <div className="flex justify-end gap-2">
@@ -352,7 +287,7 @@ export function PayoutAccountCard({ account }: PayoutAccountCardProps) {
                     setAccountNumberConfirm("");
                     setConfirmedOwner(false);
                     setConsented(false);
-                    setConfirmedQrKey(null);
+                    setConfirmedInput(false);
                     setEditing(false);
                   }}
                   disabled={saving}

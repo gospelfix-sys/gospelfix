@@ -10,7 +10,6 @@ import PaymentAmountBox from "@/components/orders/PaymentAmountBox";
 
 interface BatchPaymentModalProps {
   orderIds: string[];
-  payoutOrderId: string | null;
   itemCount: number;
   amount: number;
   vatAmount: number;
@@ -20,7 +19,6 @@ interface BatchPaymentModalProps {
 
 export function BatchPaymentModal({
   orderIds,
-  payoutOrderId,
   itemCount,
   amount,
   vatAmount,
@@ -57,7 +55,7 @@ export function BatchPaymentModal({
 
   return (
     <PaymentInstructionModal
-      payoutOrderId={payoutOrderId}
+      requiresDeposit={amount > 0}
       done={done}
       loading={loading}
       onConfirm={handleConfirm}

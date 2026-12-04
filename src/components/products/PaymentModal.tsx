@@ -42,12 +42,13 @@ export default function PaymentModal({ orderId, productName, amount, vatAmount, 
   }
 
   function handleGoToMypage() {
+    onClose();
     router.push("/mypage");
   }
 
   return (
     <PaymentInstructionModal
-      payoutOrderId={orderId}
+      requiresDeposit
       done={done}
       loading={loading}
       onConfirm={handleConfirm}

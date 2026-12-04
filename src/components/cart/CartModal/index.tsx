@@ -16,12 +16,11 @@ import { useCart } from "@/hooks/useCart";
 import axiosInstance from "@/lib/axios/instance";
 import { getErrorMessage } from "@/lib/axios/getErrorMessage";
 import { formatPrice } from "@/lib/utils";
+import { getCompanyAccount } from "@/lib/companyAccount";
 import { calcVat } from "@/lib/vat";
 
 interface BatchOrderState {
   orderIds: string[];
-  // 판매자 입금 계좌를 조회할 유료 주문(전부 무료면 null)
-  payoutOrderId: string | null;
   amount: number;
   vatAmount: number;
   itemCount: number;
@@ -82,6 +81,11 @@ export default function CartModal() {
 
   async function handleCheckout() {
     if (selectedIds.size === 0 || !agreedToWithdrawalNotice) return;
+    // 회사 입금 계좌가 아직 없으면 주문을 만들기 전에 막아 입금할 곳 없는 주문이 쌓이지 않게 한다
+    if (selectedTotal > 0 && !getCompanyAccount()) {
+      setPreparingNotice(true);
+      return;
+    }
     setIsCheckingOut(true);
     try {
       const orderItems = selectedItems.map((item) => ({
@@ -92,11 +96,8 @@ export default function CartModal() {
         items: orderItems,
         agreedToWithdrawalNotice,
       });
-      // orderIds는 요청한 items와 같은 순서이므로, 무료 상품 주문은 건너뛰고 유료 첫 주문을 고른다
-      const paidIndex = selectedItems.findIndex((item) => item.price > 0);
       setBatchOrder({
         orderIds: data.orderIds,
-        payoutOrderId: paidIndex >= 0 ? (data.orderIds[paidIndex] ?? null) : null,
         amount: selectedTotal,
         vatAmount: selectedItems.reduce(
           (sum, item) => sum + calcVat(item.price, item.vatApplicable).vat,
@@ -255,7 +256,6 @@ export default function CartModal() {
       {batchOrder && (
         <BatchPaymentModal
           orderIds={batchOrder.orderIds}
-          payoutOrderId={batchOrder.payoutOrderId}
           itemCount={batchOrder.itemCount}
           amount={batchOrder.amount}
           vatAmount={batchOrder.vatAmount}

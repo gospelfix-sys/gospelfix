@@ -14,6 +14,7 @@ import { DownloadButton } from "@/components/products/DownloadButton";
 import PaymentPreparingDialog from "@/components/orders/PaymentPreparingDialog";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { NoticeDialog } from "@/components/ui/notice-dialog";
+import { getCompanyAccount } from "@/lib/companyAccount";
 import { isPaymentPreparingError } from "@/lib/paymentPreparing";
 import PaymentModal from "./PaymentModal";
 
@@ -70,6 +71,12 @@ export function BuyButton({
 
     if (!isAuthenticated) {
       openAuthModal("login", `/detail/${productSlug}`);
+      return;
+    }
+
+    // 회사 입금 계좌가 아직 없으면 주문을 만들기 전에 막아 입금할 곳 없는 주문이 쌓이지 않게 한다
+    if (price > 0 && !getCompanyAccount()) {
+      setPreparingNotice(true);
       return;
     }
 

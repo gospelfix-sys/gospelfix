@@ -5,11 +5,11 @@ import { CheckCircle, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import AccountTransferCard from "@/components/orders/AccountTransferCard";
-import { useOrderPayoutAccount } from "@/hooks/useOrderPayoutAccount";
+import { getCompanyAccount } from "@/lib/companyAccount";
 
 interface PaymentInstructionModalProps {
-  // 판매자 입금 계좌를 조회할 주문 ID(묶음 결제는 판매자가 같으므로 유료 첫 주문). 입금이 필요 없으면 null
-  payoutOrderId: string | null;
+  // 입금이 필요한 유료 주문인지. 전부 무료면 계좌를 보여주지 않는다
+  requiresDeposit: boolean;
   done: boolean;
   loading: boolean;
   onConfirm: () => void;
@@ -19,7 +19,7 @@ interface PaymentInstructionModalProps {
 }
 
 export default function PaymentInstructionModal({
-  payoutOrderId,
+  requiresDeposit,
   done,
   loading,
   onConfirm,
@@ -27,11 +27,8 @@ export default function PaymentInstructionModal({
   onGoToMypage,
   children,
 }: PaymentInstructionModalProps) {
-  const {
-    account,
-    loading: accountLoading,
-    error: accountError,
-  } = useOrderPayoutAccount(payoutOrderId);
+  // 회사 계좌는 환경변수 값이라 조회 없이 바로 쓴다. 비어 있으면 입금 대신 준비 중 안내를 보여준다
+  const account = requiresDeposit ? getCompanyAccount() : null;
 
   return (
     // 완료 화면·요청 처리 중에는 바깥 클릭·Esc로 닫히지 않게 해 마이페이지 안내 버튼만 남긴다
@@ -54,17 +51,17 @@ export default function PaymentInstructionModal({
               입금 안내
             </DialogTitle>
             <DialogDescription className="mb-4 text-center text-[13px] text-gray-500">
-              판매자 계좌로 직접 입금한 뒤 &lsquo;입금했어요&rsquo;를 눌러주세요
+              가스펄픽스 계좌로 입금한 뒤 &lsquo;입금했어요&rsquo;를 눌러주세요
             </DialogDescription>
 
-            {payoutOrderId === null ? null : account ? (
+            {!requiresDeposit ? null : account ? (
               <AccountTransferCard account={account} />
             ) : (
               <div
-                role={accountError ? "alert" : "status"}
+                role="alert"
                 className="mb-4 rounded-xl border border-gray-100 bg-gray-50 px-4 py-6 text-center text-[13px] text-gray-500"
               >
-                {accountLoading ? "입금 계좌를 불러오는 중이에요..." : accountError}
+                입금 계좌를 준비 중이에요. 잠시 후 다시 이용해주세요.
               </div>
             )}
 
@@ -73,7 +70,7 @@ export default function PaymentInstructionModal({
             <div className="flex flex-col gap-2">
               <Button
                 onClick={onConfirm}
-                disabled={loading || (payoutOrderId !== null && !account)}
+                disabled={loading || (requiresDeposit && !account)}
                 className="h-12 w-full bg-black text-base text-gf-orange hover:bg-black/90"
                 size="lg"
               >
