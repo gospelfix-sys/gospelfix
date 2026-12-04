@@ -214,7 +214,7 @@ export default function PrivacyContent() {
             본 개인정보처리방침의 내용 추가·삭제·수정이 있을 경우 시행 전 본 페이지를 통해
             공지합니다.
           </p>
-          <p className="text-sm font-bold text-gf-black">시행일: [개정 시행일]</p>
+          <p className="text-sm font-bold text-gf-black">시행일: 2027년 1월 5일</p>
           <p className="mt-1 text-sm text-gf-gray2">이전 처리방침 시행일: 2026년 6월 18일</p>
         </LegalSection>
       </div>

@@ -162,7 +162,7 @@ export default function RefundContent() {
 
         {/* 시행일 */}
         <section>
-          <p className="text-sm font-bold text-gf-black">시행일: [개정 시행일]</p>
+          <p className="text-sm font-bold text-gf-black">시행일: 2027년 1월 5일</p>
           <p className="mt-1 text-sm text-gf-gray2">이전 환불정책 시행일: 2026년 6월 18일</p>
         </section>
       </div>
