@@ -30,7 +30,10 @@ const BUSINESS_INFO = [
   { label: "운영시간", value: "AM 09:00 - PM 18:00" },
   { label: "고객센터", value: "10:00 - 17:00" },
   { label: "통신판매업신고", value: "2026-GANGNAM-SEOUL-04440" },
-  { label: "사업장 주소", value: "[사업장 주소]" },
+  {
+    label: "사업장 주소",
+    value: "서울특별시 강남구 봉은사로 317, 논현동 2층 2432호(논현동, 아모제논현빌딩)",
+  },
   { label: "이메일", value: "gospelfix.sys@gmail.com" },
   { label: "호스팅서비스 제공자", value: "Vercel Inc." },
 ];
