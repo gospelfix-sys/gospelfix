@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Tab } from "@/components/ui/Tab";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { cn } from "@/lib/utils";
 import { PRICING_TABS, type PricingTabKey } from "@/components/marketing/pricingData";
 
@@ -39,29 +39,29 @@ export function PricingSection() {
           </p>
         </div>
 
-        <div
-          role="tablist"
+        {/* 단일 선택 토글: 이미 선택된 항목을 다시 눌러 빈 배열이 되면 무시해 항상 하나가 켜져 있게 한다 */}
+        <ToggleGroup
           aria-label="가격 구분"
-          className="mx-auto mb-8 flex w-fit justify-center border-b border-gf-border"
+          value={[activeKey]}
+          onValueChange={(value) => {
+            const next = PRICING_TABS.find((tab) => tab.key === value[0]);
+            if (next) setActiveKey(next.key);
+          }}
+          className="mx-auto mb-8 gap-1 rounded-full border border-gf-border bg-gf-white p-1"
         >
           {PRICING_TABS.map((tab) => (
-            <Tab
+            <ToggleGroupItem
               key={tab.key}
-              active={tab.key === activeKey}
-              onClick={() => setActiveKey(tab.key)}
-              className={cn(
-                "px-8",
-                tab.key === activeKey
-                  ? "border-gf-orange text-gf-orange"
-                  : "border-transparent text-gf-gray2 hover:text-gf-black",
-              )}
+              value={tab.key}
+              // 가격 구분은 이 섹션의 첫 선택이라 일반 토글보다 크고 굵게, 켜진 쪽은 주황으로 채운다
+              className="h-12 rounded-full px-8 text-sm font-extrabold text-gf-gray2 data-[pressed]:bg-gf-orange data-[pressed]:text-white sm:px-12 sm:text-base"
             >
               {tab.label}
-            </Tab>
+            </ToggleGroupItem>
           ))}
-        </div>
+        </ToggleGroup>
 
-        <div role="tabpanel" className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {activeTab.plans.map((plan) => (
             <div
               key={plan.name}
