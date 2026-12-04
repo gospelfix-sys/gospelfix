@@ -64,7 +64,8 @@ export default function IntroducePage() {
       <section className="flex flex-col items-center gap-5 px-6 py-20 text-center">
         <h2 className="gf-section-title">지금 만든 작품, 가스펄픽스에서 시작해보세요</h2>
         <p className="max-w-[480px] leading-relaxed text-gf-gray2">
-          업로드한 소재는 검토 후 마켓에 노출되며, 판매될 때마다 정산됩니다.
+          업로드한 소재는 검토 후 마켓에 노출됩니다. 판매되면 가스펄픽스가 구매자의 입금을 확인한
+          날부터 영업일 기준 3일 이내에 수수료를 뺀 금액을 정산해 드립니다.
         </p>
         <Link
           href="/upload"

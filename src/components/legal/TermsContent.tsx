@@ -9,6 +9,7 @@ const SECTIONS = [
   { id: "article-5", title: "제5조 (회원가입)" },
   { id: "article-6", title: "제6조 (회원 탈퇴 및 자격 상실)" },
   { id: "article-7", title: "제7조 (구매 계약 체결)" },
+  { id: "article-7-2", title: "제7조의2 (판매대금 수령과 정산)" },
   { id: "article-8", title: "제8조 (디지털 콘텐츠 환불 및 청약철회)" },
   { id: "article-9", title: "제9조 (저작권 및 이용 제한)" },
   { id: "article-10", title: "제10조 (책임 제한)" },
@@ -22,9 +23,20 @@ export default function TermsContent() {
     <>
       <p className="text-sm text-gf-gray1 mb-8 leading-relaxed">
         {
-          "GOSPELFIX(이하 '회사')가 제공하는 서비스 이용에 관한 약관입니다. 서비스 이용 전 반드시 읽어주세요."
+          "가스펄픽스(GOSPELFIX, 이하 '회사')가 제공하는 서비스 이용에 관한 약관입니다. 서비스 이용 전 반드시 읽어주세요."
         }
       </p>
+
+      {/* 통신판매중개자 고지(전자상거래법 제20조①). 약관에도 넣어 청약 전에 확인할 수 있게 한다 */}
+      <div className="mb-8 rounded-xl border border-gf-line bg-gf-orange-bg px-6 py-5 text-sm text-gf-gray1 leading-relaxed">
+        <p className="font-semibold text-gf-black mb-2">통신판매중개자 고지</p>
+        <p>
+          회사는 판매자와 구매자 사이의 거래를 중개하는 통신판매중개자로서 통신판매의 당사자가
+          아닙니다. 상품 정보와 거래에 관한 의무와 책임은 각 상품을 등록한 판매자에게 있습니다. 다만
+          이 약관에서 회사가 직접 하기로 정한 구매 대금 수령, 환불, 판매대금 정산 업무는 회사가
+          책임지고 처리합니다.
+        </p>
+      </div>
 
       {/* 목차 */}
       <nav aria-label="목차" className="mb-12 rounded-2xl border border-gf-border bg-gf-bg p-6">
@@ -49,7 +61,7 @@ export default function TermsContent() {
           <p className="text-sm text-gf-gray1 leading-relaxed">
             이 약관은 GOSPELFIX(이하 &ldquo;회사&rdquo;)가 운영하는 모다(MODA)(이하
             &ldquo;몰&rdquo;)에서 제공하는 인터넷 관련 서비스(이하 &ldquo;서비스&rdquo;)를 이용함에
-            있어 회사와 이용자의 권리·의무 및 책임 사항을 규정함을 목적으로 합니다.
+            있어 회사, 판매자, 구매자 등 이용자의 권리·의무 및 책임 사항을 규정함을 목적으로 합니다.
           </p>
         </LegalSection>
 
@@ -59,9 +71,10 @@ export default function TermsContent() {
             <li className="flex gap-2">
               <span className="shrink-0">①</span>
               <span>
-                <strong className="text-gf-black">&ldquo;몰&rdquo;</strong>이란 회사가 재화 또는
-                용역(이하 &ldquo;재화 등&rdquo;)을 이용자에게 제공하기 위하여 컴퓨터 등
-                정보통신설비를 이용하여 재화 등을 거래할 수 있도록 설정한 가상의 영업장을 말합니다.
+                <strong className="text-gf-black">&ldquo;몰&rdquo;</strong>이란 회사가 판매자와
+                구매자 사이에 재화 또는 용역(이하 &ldquo;재화 등&rdquo;)의 거래를 중개하기 위하여
+                컴퓨터 등 정보통신설비를 이용하여 재화 등을 거래할 수 있도록 설정한 가상의 영업장을
+                말합니다.
               </span>
             </li>
             <li className="flex gap-2">
@@ -82,8 +95,30 @@ export default function TermsContent() {
             <li className="flex gap-2">
               <span className="shrink-0">④</span>
               <span>
-                <strong className="text-gf-black">&ldquo;디지털 콘텐츠&rdquo;</strong>란 회사가
-                제작하여 제공하는 웹 템플릿 등 디지털 형태의 결과물 및 관련 소스코드를 말합니다.
+                <strong className="text-gf-black">&ldquo;디지털 콘텐츠&rdquo;</strong>란 판매자가
+                몰에 등록하여 제공하는 웹 템플릿·디자인 소재 등 디지털 형태의 결과물 및 관련
+                소스코드를 말합니다.
+              </span>
+            </li>
+            <li className="flex gap-2">
+              <span className="shrink-0">⑤</span>
+              <span>
+                <strong className="text-gf-black">&ldquo;판매자&rdquo;</strong>란 몰에 디지털
+                콘텐츠를 등록하여 판매하는 회원을 말합니다.
+              </span>
+            </li>
+            <li className="flex gap-2">
+              <span className="shrink-0">⑥</span>
+              <span>
+                <strong className="text-gf-black">&ldquo;구매자&rdquo;</strong>란 몰에서 디지털
+                콘텐츠를 구매하는 이용자를 말합니다.
+              </span>
+            </li>
+            <li className="flex gap-2">
+              <span className="shrink-0">⑦</span>
+              <span>
+                <strong className="text-gf-black">&ldquo;정산&rdquo;</strong>이란 회사가 구매자에게
+                받은 판매대금에서 수수료를 뺀 금액을 판매자에게 지급하는 것을 말합니다.
               </span>
             </li>
           </ul>
@@ -124,15 +159,19 @@ export default function TermsContent() {
           <ul className="flex flex-col gap-2 text-sm text-gf-gray1">
             <li className="flex gap-2">
               <span className="shrink-0">•</span>
-              <span>웹 템플릿 등 디지털 콘텐츠의 제작 및 판매 서비스</span>
+              <span>판매자와 구매자 사이의 디지털 콘텐츠 거래를 위한 몰 운영(통신판매중개)</span>
             </li>
             <li className="flex gap-2">
               <span className="shrink-0">•</span>
-              <span>재화 및 용역에 관한 정보 제공과 구매 계약 체결</span>
+              <span>판매자가 등록한 재화 등에 관한 정보 게재와 구매 신청 접수</span>
             </li>
             <li className="flex gap-2">
               <span className="shrink-0">•</span>
-              <span>구매가 확정된 건에 대한 제작 진행 및 결과물 전달</span>
+              <span>구매 대금 수령, 환불, 판매자에 대한 판매대금 정산(제7조의2)</span>
+            </li>
+            <li className="flex gap-2">
+              <span className="shrink-0">•</span>
+              <span>입금이 확인된 주문의 판매자 전달과 결과물 전달에 필요한 기능 제공</span>
             </li>
             <li className="flex gap-2">
               <span className="shrink-0">•</span>
@@ -230,8 +269,101 @@ export default function TermsContent() {
             <li className="flex gap-2">
               <span className="shrink-0">②</span>
               <span>
-                결제 완료 시점에 구매 계약이 체결되며, 회사는 이메일 또는 서비스 내 알림을 통해 주문
-                확인 내역을 발송합니다.
+                구매 계약은 구매자와 판매자 사이에 체결되며, 구매자가 회사가 안내한 가스펄픽스 명의
+                계좌로 주문 금액을 입금하고 회사가 입금을 확인한 때에 체결됩니다. 회사는 이메일 또는
+                서비스 내 알림을 통해 주문 확인 내역을 발송합니다.
+              </span>
+            </li>
+            <li className="flex gap-2">
+              <span className="shrink-0">③</span>
+              <span>
+                회사는 판매자를 대신하여 구매 대금을 받습니다. 구매자가 가스펄픽스 명의 계좌로
+                입금한 대금은 판매자에게 지급한 것으로 봅니다.
+              </span>
+            </li>
+            <li className="flex gap-2">
+              <span className="shrink-0">④</span>
+              <span>
+                구매자는 판매자 개인 계좌 등 회사가 안내하지 않은 계좌로 대금을 보내지 않아야
+                합니다. 이 경우 회사가 입금 사실을 확인할 수 없어 주문이 처리되지 않습니다.
+              </span>
+            </li>
+          </ul>
+        </LegalSection>
+
+        {/* 제7조의2 판매대금 수령과 정산 — 정산 계좌 카드의 동의 문구가 이 조를 가리킨다 */}
+        <LegalSection id="article-7-2" title="제7조의2 (판매대금 수령과 정산)">
+          <ul className="flex flex-col gap-3 text-sm text-gf-gray1">
+            <li className="flex gap-2">
+              <span className="shrink-0">①</span>
+              <span>
+                판매자는 정산 계좌를 등록할 때 이 조의 정산 조건에 동의합니다. 동의하지 않으면
+                판매대금을 정산받을 수 없습니다.
+              </span>
+            </li>
+            <li className="flex gap-2">
+              <span className="shrink-0">②</span>
+              <span>
+                구매자가 낸 판매대금은 가스펄픽스 명의 계좌로 먼저 입금됩니다. 회사는 입금을 확인한
+                날부터 영업일 기준 3일 이내에 판매대금에서 수수료를 뺀 금액을 판매자가 등록한 정산
+                계좌로 지급하며, 입금 확인 순서에 따라 순차적으로 정산합니다. 영업일은 토요일,
+                일요일, 공휴일을 제외한 날을 말합니다.
+              </span>
+            </li>
+            <li className="flex gap-2">
+              <span className="shrink-0">③</span>
+              <span>
+                수수료율과 부과 기준은 판매자 신청을 승인할 때 이메일로 따로 알리며, 판매자는 정산
+                계좌를 등록하기 전에 이를 확인할 수 있습니다. 수수료를 올리는 등 판매자에게 불리하게
+                바꾸는 경우에는 제3조에 따라 적용 30일 전부터 공지합니다.
+              </span>
+            </li>
+            <li className="flex gap-2">
+              <span className="shrink-0">④</span>
+              <span>
+                정산 계좌의 예금주는 판매자 본인(사업자는 사업자 명의)이어야 합니다. 등록한 계좌
+                정보가 사실과 다르거나 예금주가 판매자와 다르면 확인될 때까지 정산이 보류될 수
+                있습니다.
+              </span>
+            </li>
+            <li className="flex gap-2">
+              <span className="shrink-0">⑤</span>
+              <span>
+                이미 정산된 주문에 대해 제8조에 따라 환불이 확정되면, 회사가 구매자에게 먼저
+                환불하고, 그 주문으로 판매자가 실제로 정산받은 금액(수수료를 뺀 금액) 중 환불된
+                비율만큼을 해당 판매자의 다음 정산금에서 뺍니다(상계). 상계 금액은 판매자가 그
+                주문으로 실제로 정산받은 금액을 넘지 않습니다.
+              </span>
+            </li>
+            <li className="flex gap-2">
+              <span className="shrink-0">⑥</span>
+              <span>
+                다음 정산금이 없거나 뺄 금액보다 적으면, 회사는 판매자에게 부족한 금액의 반환을
+                요청할 수 있으며 판매자는 요청을 받은 날부터 7일 이내에 반환합니다.
+              </span>
+            </li>
+            <li className="flex gap-2">
+              <span className="shrink-0">⑦</span>
+              <span>
+                쿠폰 할인액은 회사가 부담합니다. 판매자는 쿠폰 적용 여부와 관계없이 할인 전 판매가를
+                기준으로 수수료를 계산한 정산금을 받으며, 쿠폰 할인 때문에 정산금이 줄지 않습니다.
+                쿠폰이 적용된 주문이 정산 후 환불되면 구매자에게는 실제로 낸 금액을 환불하고,
+                판매자의 정산금에서는 ⑤에 따라 판매자가 그 주문으로 실제로 정산받은 금액의
+                범위에서만 뺍니다.
+              </span>
+            </li>
+            <li className="flex gap-2">
+              <span className="shrink-0">⑧</span>
+              <span>
+                판매자가 이메일로 요청하면 회사는 주문별 판매 금액, 수수료, 정산 금액, 상계 금액을
+                이메일로 알려 드립니다.
+              </span>
+            </li>
+            <li className="flex gap-2">
+              <span className="shrink-0">⑨</span>
+              <span>
+                판매대금에 대한 세금 신고와 납부는 판매자가 합니다. 회사는 수수료에 대하여 관련
+                법령에 따른 증빙을 발행합니다.
               </span>
             </li>
           </ul>
@@ -284,8 +416,8 @@ export default function TermsContent() {
             <li className="flex gap-2">
               <span className="shrink-0">③</span>
               <span>
-                콘텐츠 또는 결과물 자체의 결함(회사 귀책 사유)으로 인한 경우에는 제작 진행 여부와
-                관계없이 환불이 가능합니다.
+                콘텐츠 또는 결과물 자체의 결함 등 판매자 또는 회사의 귀책 사유로 인한 경우에는 제작
+                진행 여부와 관계없이 환불이 가능합니다.
               </span>
             </li>
             <li className="flex gap-2">
@@ -300,7 +432,16 @@ export default function TermsContent() {
                 >
                   카카오 채널
                 </a>
-                로 주문 번호와 함께 문의하시면 영업일 기준 3일 이내에 처리됩니다.
+                로 주문 번호와 함께 문의해 주세요. 회사는 판매자에게 제작 진행 상황을 확인한 뒤 환불
+                가능 여부를 안내합니다.
+              </span>
+            </li>
+            <li className="flex gap-2">
+              <span className="shrink-0">⑤</span>
+              <span>
+                환불은 회사가 구매자에게 직접 합니다. 환불이 확정되면 회사는 확정일부터 영업일 기준
+                3일 이내에 구매자(입금자) 명의 계좌로 환불 금액을 입금합니다. 판매자에게 이미 정산된
+                주문도 같으며, 이 경우 판매자와의 정산은 제7조의2에 따릅니다.
               </span>
             </li>
           </ul>
@@ -373,6 +514,29 @@ export default function TermsContent() {
                 자료로 인한 손해에 관하여 책임을 지지 않습니다.
               </span>
             </li>
+            <li className="flex gap-2">
+              <span className="shrink-0">④</span>
+              <span>
+                회사는 통신판매중개자로서 통신판매의 당사자가 아니며, 판매자가 등록한 상품 정보의
+                정확성과 상품의 품질·적법성에 대한 책임은 판매자에게 있습니다. 다만 회사는 이
+                약관에서 직접 하기로 정한 구매 대금 수령, 환불, 판매대금 정산 업무에 대해서는 책임을
+                집니다.
+              </span>
+            </li>
+            <li className="flex gap-2">
+              <span className="shrink-0">⑤</span>
+              <span>
+                제1항부터 제4항까지의 규정에도 불구하고 회사의 고의 또는 과실로 이용자에게 손해가
+                생긴 경우 회사는 관련 법령에 따라 책임을 집니다.
+              </span>
+            </li>
+            <li className="flex gap-2">
+              <span className="shrink-0">⑥</span>
+              <span>
+                회사는 몰 이용과 관련한 불만이나 분쟁이 생기면 그 원인과 피해를 파악하는 등 필요한
+                조치를 신속히 합니다.
+              </span>
+            </li>
           </ul>
         </LegalSection>
 
@@ -413,7 +577,8 @@ export default function TermsContent() {
 
         {/* 시행일 */}
         <section>
-          <p className="text-sm font-bold text-gf-black">시행일: 2026년 6월 18일</p>
+          <p className="text-sm font-bold text-gf-black">시행일: [개정 시행일]</p>
+          <p className="mt-1 text-sm text-gf-gray2">이전 약관 시행일: 2026년 6월 18일</p>
         </section>
       </div>
     </>

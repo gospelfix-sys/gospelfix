@@ -50,6 +50,13 @@ export function PriceFields({
           부가세 별도 금액입니다. 일반과세자로 확인된 판매자의 상품에만 구매 시 부가세 10%가 더해져
           표시·결제됩니다.
         </p>
+        {/* 정산 조건은 이용약관 제7조의2가 기준이다. 수수료율 수치는 공개 저장소라 쓰지 않는다 */}
+        {priceType === "paid" && (
+          <p className="text-xs text-gf-gray2">
+            구매자는 가스펄픽스 계좌로 입금하고, 가스펄픽스가 입금을 확인한 날부터 영업일 기준 3일
+            이내에 수수료를 뺀 금액을 정산 계좌로 보내 드립니다(이용약관 제7조의2).
+          </p>
+        )}
         <div className="flex gap-2">
           <Button
             type="button"
@@ -93,8 +100,8 @@ export function PriceFields({
             <span className="text-sm text-gf-black">
               쿠폰 적용 허용{" "}
               <span className="text-gf-gray2">
-                (구매자가 가입 쿠폰 등 할인 쿠폰을 이 상품에 쓸 수 있습니다. 쿠폰 할인액만큼 판매
-                금액이 줄어듭니다.)
+                (구매자가 가입 쿠폰 등 할인 쿠폰을 이 상품에 쓸 수 있습니다. 쿠폰 할인액은
+                가스펄픽스가 부담하므로 정산 금액은 줄지 않습니다.)
               </span>
             </span>
           </label>

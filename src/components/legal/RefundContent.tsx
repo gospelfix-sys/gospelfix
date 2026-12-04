@@ -6,7 +6,7 @@ export default function RefundContent() {
     <>
       <p className="text-sm text-gf-gray1 mb-12 leading-relaxed">
         {
-          "GOSPELFIX(이하 '회사')의 디지털 콘텐츠 및 제작 용역에 대한 환불·청약철회 기준을 안내합니다."
+          "가스펄픽스(GOSPELFIX, 이하 '회사')는 판매자와 구매자 사이의 거래를 중개하는 통신판매중개자입니다. 몰에서 판매되는 디지털 콘텐츠 및 제작 용역의 환불·청약철회 기준과, 회사가 직접 처리하는 환불 절차를 안내합니다."
         }
       </p>
 
@@ -93,10 +93,10 @@ export default function RefundContent() {
         </LegalSection>
 
         {/* 5. 회사 귀책 사유로 인한 환불 */}
-        <LegalSection title="5. 회사 귀책 사유로 인한 환불">
+        <LegalSection title="5. 판매자 또는 회사 귀책 사유로 인한 환불">
           <p className="text-sm text-gf-gray1 leading-relaxed">
-            콘텐츠 또는 결과물 자체의 결함(회사 귀책 사유)으로 인한 경우에는 제작 진행 여부와
-            관계없이 환불이 가능합니다.
+            콘텐츠 또는 결과물 자체의 결함 등 판매자 또는 회사의 귀책 사유로 인한 경우에는 제작 진행
+            여부와 관계없이 환불이 가능합니다. 이 경우에도 환불은 회사가 구매자에게 직접 진행합니다.
           </p>
         </LegalSection>
 
@@ -120,11 +120,14 @@ export default function RefundContent() {
             </li>
             <li className="flex gap-2">
               <span className="shrink-0">②</span>
-              <span>회사는 접수된 요청 건에 대해 제작 진행 상황을 확인 후 환불 가능 여부를 안내합니다.</span>
+              <span>
+                회사는 접수된 요청 건에 대해 판매자에게 제작 진행 상황을 확인한 뒤 환불 가능 여부를
+                안내합니다.
+              </span>
             </li>
             <li className="flex gap-2">
               <span className="shrink-0">③</span>
-              <span>환불이 확정되면 영업일 기준 3일 이내에 처리됩니다.</span>
+              <span>환불이 확정되면 회사가 확정일부터 영업일 기준 3일 이내에 처리합니다.</span>
             </li>
           </ul>
         </LegalSection>
@@ -132,8 +135,10 @@ export default function RefundContent() {
         {/* 7. 환불 방법 */}
         <LegalSection title="7. 환불 방법">
           <p className="text-sm text-gf-gray1 leading-relaxed">
-            결제는 카카오페이로 이루어지며, 환불 역시 결제 시 이용한 카카오페이 계정으로
-            환불금을 재입금하는 방식으로 처리됩니다.
+            결제는 구매자가 가스펄픽스 명의 계좌로 주문 금액을 입금하는 계좌이체 방식입니다. 환불은
+            회사가 구매자(입금자) 명의 계좌로 환불 금액을 입금하는 방식으로 처리하며, 이를 위해
+            환불받을 은행·계좌번호·예금주를 요청할 수 있습니다. 판매자에게 이미 정산된 주문도 회사가
+            구매자에게 먼저 환불합니다.
           </p>
         </LegalSection>
 
@@ -157,7 +162,8 @@ export default function RefundContent() {
 
         {/* 시행일 */}
         <section>
-          <p className="text-sm font-bold text-gf-black">시행일: 2026년 6월 18일</p>
+          <p className="text-sm font-bold text-gf-black">시행일: [개정 시행일]</p>
+          <p className="mt-1 text-sm text-gf-gray2">이전 환불정책 시행일: 2026년 6월 18일</p>
         </section>
       </div>
     </>
