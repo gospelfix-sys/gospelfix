@@ -6,12 +6,12 @@
 
 ## 주요 페이지
 
-- [소재 마켓](https://gospelfix-ashy.vercel.app/): 전체 디자인 소재 목록과 카테고리 탐색
-- [소재 상세](https://gospelfix-ashy.vercel.app/detail/[slug]): 소재 소개, 코드·이미지 미리보기, 구매 옵션, 리뷰
-- [블로그](https://gospelfix-ashy.vercel.app/blog): 소식과 제작 이야기 (상세는 `/blog/[slug]`)
-- [소개](https://gospelfix-ashy.vercel.app/introduce): 서비스 소개
-- [제작 서비스](https://gospelfix-ashy.vercel.app/layer): 로고·목업·배너·상세페이지·홈페이지·쇼핑몰 등 제작 서비스 소개와 구축·유지보수 가격표
-- [마이페이지](https://gospelfix-ashy.vercel.app/mypage): 주문 내역, 내 작품, 리뷰, 계정 설정 (로그인 필요)
+- [소재 마켓](https://xn--o39aj34ba393o94b.com/): 전체 디자인 소재 목록과 카테고리 탐색
+- [소재 상세](https://xn--o39aj34ba393o94b.com/detail/[slug]): 소재 소개, 코드·이미지 미리보기, 구매 옵션, 리뷰
+- [블로그](https://xn--o39aj34ba393o94b.com/blog): 소식과 제작 이야기 (상세는 `/blog/[slug]`)
+- [소개](https://xn--o39aj34ba393o94b.com/introduce): 서비스 소개
+- [제작 서비스](https://xn--o39aj34ba393o94b.com/layer): 로고·목업·배너·상세페이지·홈페이지·쇼핑몰 등 제작 서비스 소개와 구축·유지보수 가격표
+- [마이페이지](https://xn--o39aj34ba393o94b.com/mypage): 주문 내역, 내 작품, 리뷰, 계정 설정 (로그인 필요)
 
 `/resources`(리소스), `/guide`(이용가이드)는 현재 콘텐츠를 준비 중인 페이지입니다.
 
@@ -34,4 +34,4 @@
 
 ## Optional
 
-- [Vercel 배포](https://gospelfix-ashy.vercel.app): 프로덕션 환경
+- [가스펄픽스 사이트](https://xn--o39aj34ba393o94b.com): 프로덕션 환경
