@@ -17,7 +17,9 @@ export const metadata: Metadata = {
   title: "GOSPELFIX",
   description: SITE_DESCRIPTION,
   metadataBase: new URL(SITE_URL),
-  alternates: { types: { "application/rss+xml": "/rss.xml" } },
+  // "./"는 페이지마다 자기 경로(쿼리 제외)로 풀려, 홈의 ?category=·?sort= 변형과
+  // gospelfix-ashy.vercel.app 중복 문서를 정식 도메인 URL 하나로 모은다
+  alternates: { canonical: "./", types: { "application/rss+xml": "/rss.xml" } },
   ...(NAVER_SITE_VERIFICATION && {
     other: { "naver-site-verification": NAVER_SITE_VERIFICATION },
   }),
