@@ -28,7 +28,7 @@ npx tsc --noEmit  # 타입 체크
 yarn pretty       # src 전체 prettier --write (아래 주의 참고)
 ```
 
-테스트 스위트는 없다. 검증은 `tsc --noEmit` + `yarn lint` + `yarn build`로 한다. 환경변수는 `.env.example` 참고 (`CMS_API_BASE_URL`, `CMS_API_KEY`, `KAKAO_*`, `NEXT_PUBLIC_*`).
+테스트 스위트는 없다. 검증은 `tsc --noEmit` + `yarn lint` + `yarn build`로 한다. 환경변수는 `.env`에 둔다 (`CMS_API_BASE_URL`, `CMS_API_KEY`, `KAKAO_*`, `NEXT_PUBLIC_*`). `.env.example`은 저장소에 없다(로컬 전용, 커밋 금지).
 
 의존성 설치는 `yarn install --frozen-lockfile`을 쓴다. 락파일이 재생성되면 `@types/react`가 두 벌 설치돼 `ReactNode` 타입 에러(`bigint is not assignable to ReactNode`)가 난다(`package.json`의 `resolutions`로 `@types/react-syntax-highlighter`만 18.3.28에 고정). `git diff --stat yarn.lock`이 크게 바뀌었다면 되돌린다.
 

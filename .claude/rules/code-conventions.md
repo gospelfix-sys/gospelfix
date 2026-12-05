@@ -156,7 +156,7 @@ export async function POST(request: NextRequest) {
 ## 11. 보안·공개 저장소
 
 - 이 저장소는 **공개**다. 시크릿(`CMS_API_KEY` 등)은 `.env`에만 두고 커밋하지 않는다
-  (`.env.example`만 허용).
+  (`.env.example`도 커밋하지 않는다. 로컬 전용이며 `.gitignore` 대상이다).
 - `.claude/memory/`, `.claude/plans/`는 `.gitignore` 대상이다. 사업·결제·수수료 같은 내부 정보를 담으므로
   사용자의 명시적 확인 없이 커밋하거나 푸시하지 않는다.
 - 환경변수를 바꾸면 Vercel 재배포가 필요하다. `CMS_API_BASE_URL`은 호스트까지만 넣는다(코드가
