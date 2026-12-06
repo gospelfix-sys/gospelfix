@@ -40,7 +40,10 @@ export default async function OfficialHomePage() {
   const rawPortfolios = await serverFetch<PortfolioListItem[]>("/api/portfolios");
   const portfolios = rawPortfolios.map((item) => ({
     ...item,
-    description: item.description ? sanitizeContentHtml(item.description) : item.description,
+    // CMS 본문의 "[<a>SERVICE</a>]" 대괄호는 링크를 버튼으로 보여주는 지금 디자인에 불필요해 걷어낸다
+    description: item.description
+      ? sanitizeContentHtml(item.description).replace(/\[\s*(<a\b[^>]*>.*?<\/a>)\s*\]/g, "$1")
+      : item.description,
   }));
 
   return (
