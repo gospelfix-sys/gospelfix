@@ -103,6 +103,11 @@ type: feedback
 - 징후: 판매자 입력(칩 라벨 등)으로 `Record<string, X>[userInput] ?? fallback`을 하면 `"constructor"`/`"toString"` 같은 프로토타입 키가 함수로 잡혀 렌더가 깨진다(`ProductInfoChips.tsx`의 `LABEL_ICONS[chip.label]`, 2026-11 리뷰 지적). 사용자 값 → 키 매핑은 `Map` 또는 `Object.hasOwn` 가드를 쓴다.
 - 연관: 사용자 입력 라벨을 React `key`로 쓰면 중복 입력 시 key 충돌. id나 index를 섞는다. 같은 기본 문구 목록이 표시 폴백(`ProductInfoChips`)과 폼 기본값(`createDefaultInfoChips`)에 이중 정의돼 있어 드리프트 위험이 있다.
 
+### 22. 마케팅 카피: 근거 없는 사실·가짜 희소성·참고 사이트 문구 복제 (Major)
+- 징후(2026-12 `/layer` 개편): 카피 모듈 주석은 "pricingData.ts에 있는 사실만"이라 해놓고 실제로는 참고 사이트(23studio)의 항목(무료 8종, "49만 원 상당", 퍼널·카피 기획 포함, 소유권 문구)을 그대로 이식. "이번 달 마감까지 N일"을 `new Date()`로 매월 자동 갱신 + "N곳 남음"을 수동 상수로 고정 → 실제 정책 근거 없는 상시 긴박 표시(표시광고 리스크). 소유권·라이선스 문구는 `license-counsel` 대상.
+- 방법: 카피 수치·약속이 pricingData/약관/실제 서비스 범위에 있는지 대조하고, 없으면 사용자 확인을 요구한다. 참고 문서(`docs/`)의 "그대로 옮기지 않는다" 규칙 위반(구문 일치)도 확인. 경쟁사 관리자 URL 등을 공개 저장소 문서에 적지 않는다.
+- 같은 개편에서 `LayerFaq`가 "ui에 아코디언이 없다"는 주석으로 raw `<button>`을 정당화 → #1 재발. 필요한 원자가 없으면 `ui/`에 먼저 만든다. 섹션 교체 시 `loading.tsx` 스켈레톤·고아 컴포넌트(`ReservationAiShowcase`)도 확인(#12).
+
 ## B. 아키텍처 메모
 
 ### BFF 데이터 흐름
