@@ -108,6 +108,8 @@ type: feedback
 - 방법: 카피 수치·약속이 pricingData/약관/실제 서비스 범위에 있는지 대조하고, 없으면 사용자 확인을 요구한다. 참고 문서(`docs/`)의 "그대로 옮기지 않는다" 규칙 위반(구문 일치)도 확인. 경쟁사 관리자 URL 등을 공개 저장소 문서에 적지 않는다.
 - 같은 개편에서 `LayerFaq`가 "ui에 아코디언이 없다"는 주석으로 raw `<button>`을 정당화 → #1 재발. 필요한 원자가 없으면 `ui/`에 먼저 만든다. 섹션 교체 시 `loading.tsx` 스켈레톤·고아 컴포넌트(`ReservationAiShowcase`)도 확인(#12).
 
+- 후속(2026-12-06): "마감까지 N일" 말풍선은 삭제됨, 선착순은 `LAYER_OPEN_SPECIAL`(total 10, remaining 8 수동값)만 남음. 견적 챗봇 선택지(`chatFlow.ts`)의 "(프로)" 표기는 `pricingData.ts` 범위(DB 기반 기능)에 쇼핑몰이 명시되지 않아 근거가 약하다. 접수 요약은 `endsWith(": ")` 빈 줄 필터에 의존하고, 브랜딩 전용도 `selectedCategories: ["homepage"]` 고정이다.
+
 ## B. 아키텍처 메모
 
 ### BFF 데이터 흐름
