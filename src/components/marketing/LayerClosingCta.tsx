@@ -21,7 +21,7 @@ export function LayerClosingCta() {
           선착순 {LAYER_OPEN_SPECIAL.total}분께만 최저시급 수준의 10만 원 정찰제로 제작해 드립니다.
         </h2>
 
-        <div className="relative w-full">
+        <div className="w-full">
           <div className="flex flex-col items-start gap-6 rounded-[2rem] bg-gf-orange p-8 text-white shadow-xl md:flex-row md:items-center md:justify-between md:rounded-full md:px-12 md:py-8">
             <p className="text-xl font-extrabold sm:text-3xl">오픈특가 10만 원 제작</p>
 
