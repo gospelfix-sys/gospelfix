@@ -9,7 +9,7 @@ export interface LayerFeatureItem {
 export const LAYER_FEATURES: LayerFeatureItem[] = [
   {
     keyword: "10만 원~",
-    description: "오픈 특가로 선착순 5곳께만 진행합니다. 모든 가격은 세전(부가세 별도)입니다.",
+    description: "오픈 특가로 선착순 10곳께만 진행합니다. 모든 가격은 세전(부가세 별도)입니다.",
   },
   {
     keyword: "정찰제",
@@ -118,7 +118,7 @@ export const LAYER_PROMISE_ITEMS: LayerPromiseItem[] = [
   },
   {
     title: "특가 조건 공개",
-    description: "오픈 특가는 선착순 5곳 한정이며, 이후 가격은 오를 수 있습니다.",
+    description: "오픈 특가는 선착순 10곳 한정이며, 이후 가격은 오를 수 있습니다.",
   },
   {
     title: "유지보수 플랜 선택",
@@ -136,7 +136,7 @@ export const LAYER_FAQ_ITEMS: LayerFaqItem[] = [
   {
     question: "왜 10만 원인가요?",
     answer:
-      "신규 서비스 런칭과 대표 포트폴리오 확보를 위해 선착순 5분께만 최저시급 수준의 정찰제로 진행합니다. 포트폴리오가 쌓이면 가격은 오를 수 있습니다.",
+      "신규 서비스 런칭과 대표 포트폴리오 확보를 위해 선착순 10분께만 최저시급 수준의 정찰제로 진행합니다. 포트폴리오가 쌓이면 가격은 오를 수 있습니다.",
   },
   {
     question: "정적 웹사이트와 동적 웹사이트는 뭐가 다른가요?",
@@ -162,6 +162,6 @@ export const LAYER_FAQ_ITEMS: LayerFaqItem[] = [
 
 // 오픈 특가 선착순 현황. 접수가 차면 remaining만 고친다 (실시간 집계가 아니라 수동 관리 값)
 export const LAYER_OPEN_SPECIAL = {
-  total: 5,
-  remaining: 2,
+  total: 10,
+  remaining: 8,
 };

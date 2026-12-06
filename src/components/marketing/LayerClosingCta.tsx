@@ -1,26 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { QuoteChatModal } from "@/components/quote/chat/QuoteChatModal";
 import { LAYER_OPEN_SPECIAL } from "@/components/marketing/layerContent";
 
-// 이번 달 마지막 날까지 남은 일수(오늘 포함). 서버 렌더 시점 값이 캐시에 굳지 않도록 마운트 후 계산한다
-function getDaysLeftInMonth(): number {
-  const now = new Date();
-  const lastDay = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
-  return lastDay - now.getDate() + 1;
-}
-
 // 마지막 전환 섹션. 서버 페이지에서 모달 상태를 들 수 없어 이 컴포넌트가 직접 챗봇을 연다
 export function LayerClosingCta() {
   const [chatOpen, setChatOpen] = useState(false);
-  const [daysLeft, setDaysLeft] = useState<number | null>(null);
-
-  useEffect(() => {
-    setDaysLeft(getDaysLeftInMonth());
-  }, []);
 
   const digits = String(LAYER_OPEN_SPECIAL.remaining).padStart(3, "0").split("");
 
@@ -34,16 +22,6 @@ export function LayerClosingCta() {
         </h2>
 
         <div className="relative w-full">
-          {daysLeft !== null && (
-            <div className="absolute -top-5 right-4 z-10 rounded-full bg-gf-white px-5 py-2 text-xs font-bold text-gf-black shadow-md sm:right-10 sm:text-sm">
-              이번 달 마감까지 <span className="text-gf-orange">{daysLeft}</span>일
-              <span
-                className="absolute -bottom-1 right-8 h-3 w-3 rotate-45 bg-gf-white"
-                aria-hidden="true"
-              />
-            </div>
-          )}
-
           <div className="flex flex-col items-start gap-6 rounded-[2rem] bg-gf-orange p-8 text-white shadow-xl md:flex-row md:items-center md:justify-between md:rounded-full md:px-12 md:py-8">
             <p className="text-xl font-extrabold sm:text-3xl">오픈특가 10만 원 제작</p>
 

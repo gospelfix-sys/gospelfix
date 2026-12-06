@@ -29,13 +29,13 @@ export const PRICING_TABS: PricingTab[] = [
   {
     key: "build",
     label: "구축",
-    caption: "일회성 비용이며, 오픈 특가는 선착순 5곳 한정입니다.",
+    caption: "일회성 비용이며, 오픈 특가는 선착순 10곳 한정입니다.",
     plans: [
       {
         name: "베이직",
         price: "10만",
         priceUnit: "원",
-        badge: "오픈 특가 · 선착순 5곳",
+        badge: "오픈 특가 · 선착순 10곳",
         tagline: "만든 그대로 보여주는 홈페이지",
         features: [
           { label: "방식", value: "정적 웹사이트" },
@@ -48,7 +48,7 @@ export const PRICING_TABS: PricingTab[] = [
         price: "20만",
         priceUnit: "원",
         recommended: true,
-        badge: "오픈 특가 · 선착순 5곳",
+        badge: "오픈 특가 · 선착순 10곳",
         tagline: "방문자 데이터를 저장하고 관리합니다.",
         features: [
           { label: "방식", value: "동적 웹사이트 · DB" },
