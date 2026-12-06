@@ -389,9 +389,17 @@
   }
 }
 
+/* 포트폴리오 설명 안의 링크(SERVICE 등)는 CMS 본문이라 클래스를 못 붙이므로 버튼 모양을 여기서 입힌다 */
 .description a {
-  color: var(--gf-orange2);
-  text-decoration: underline;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 9999px;
+  background-color: var(--gf-orange2);
+  color: #fff;
+  font-weight: 700;
+  line-height: 1.5;
+  text-decoration: none;
 }
 
 /* CMS 본문(dangerouslySetInnerHTML)의 빈 문단은 줄바꿈 용도이므로 고정 여백만 부여한다.
