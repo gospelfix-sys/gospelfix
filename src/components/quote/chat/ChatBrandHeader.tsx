@@ -3,7 +3,7 @@ import { DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 
 const BRAND_NAME = "GOSPELFIX";
-const BRAND_TAGLINE = "빠르고 정확한 홈페이지 제작";
+const BRAND_TAGLINE = "브랜딩부터 홈페이지까지 한 번에";
 
 interface ChatBrandHeaderProps {
   className?: string;

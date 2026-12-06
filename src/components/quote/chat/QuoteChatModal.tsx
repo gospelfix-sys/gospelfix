@@ -20,6 +20,7 @@ import {
   getNextStep,
   PRO_ONLY_OPTION_LABELS,
   SITE_LABEL_BASIC,
+  skipsHomepageSteps,
   type ChatStepId,
 } from "@/components/quote/chat/chatFlow";
 
@@ -137,7 +138,7 @@ export function QuoteChatModal({ open, onOpenChange }: QuoteChatModalProps) {
     }
     setAnswers(updatedAnswers);
 
-    const nextStepId = getNextStep(step);
+    const nextStepId = getNextStep(step, updatedAnswers);
     setStep(nextStepId);
 
     setTurns((prev) => [...prev, { id: nextTurnId("user"), role: "user", text: label }]);
@@ -245,7 +246,7 @@ export function QuoteChatModal({ open, onOpenChange }: QuoteChatModalProps) {
         {!started ? (
           <div key="intro" className="flex min-h-0 flex-1 flex-col justify-between p-5">
             <p className="whitespace-pre-line text-lg font-bold leading-relaxed text-gf-black">
-              {`안녕하세요 👋\n홈페이지 제작이 궁금하신가요?\n\n몇 가지만 선택하면 담당 매니저가 더 빠르고\n정확하게 상담해드릴 수 있어요.\n약 30초 정도면 충분해요!`}
+              {`안녕하세요 👋\n브랜딩부터 홈페이지까지 궁금하신가요?\n\n몇 가지만 선택하면 담당 매니저가 더 빠르고\n정확하게 상담해드릴 수 있어요.\n약 30초 정도면 충분해요!`}
             </p>
             <Button
               type="button"
@@ -310,12 +311,12 @@ export function QuoteChatModal({ open, onOpenChange }: QuoteChatModalProps) {
                       <p>
                         <span className="font-semibold text-gf-black">수집 목적</span>
                         <br />
-                        홈페이지 제작 간편 견적 상담 안내
+                        브랜딩·홈페이지 제작 간편 견적 상담 안내
                       </p>
                       <p>
                         <span className="font-semibold text-gf-black">수집 항목</span>
                         <br />
-                        이름, 휴대전화번호, 사업장 상황, 홈페이지 형태, 응대 방식, 브랜딩 범위,
+                        이름, 휴대전화번호, 필요 서비스, 홈페이지 형태, 응대 방식, 브랜딩 범위,
                         유지보수, 필요 기능
                       </p>
                       <p>
@@ -334,7 +335,7 @@ export function QuoteChatModal({ open, onOpenChange }: QuoteChatModalProps) {
                 </div>
 
                 <div className="rounded-xl bg-gf-bg p-4">
-                  <p className="mb-2 text-xs font-semibold text-gf-gray2">내 홈페이지 예상 구성</p>
+                  <p className="mb-2 text-xs font-semibold text-gf-gray2">내 예상 구성</p>
                   <div className="flex flex-col gap-1">
                     {summaryLines.map((line) => (
                       <p key={line} className="text-sm font-bold text-gf-orange">
@@ -352,7 +353,7 @@ export function QuoteChatModal({ open, onOpenChange }: QuoteChatModalProps) {
                   <Button
                     type="button"
                     variant="outline"
-                    onClick={() => setStep("features")}
+                    onClick={() => setStep(skipsHomepageSteps(answers) ? "branding" : "features")}
                     disabled={submitting}
                     aria-label="이전 단계로 돌아가기"
                     className="h-14 shrink-0 gap-1 rounded-2xl px-5 text-base font-bold"

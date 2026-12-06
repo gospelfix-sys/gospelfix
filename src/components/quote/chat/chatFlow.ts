@@ -18,9 +18,22 @@ export interface ChatStepConfig {
   options: ChatOption[];
 }
 
+// target 단계에서 브랜딩 디자인만 고른 경우. 홈페이지 관련 질문(형태·문의 응대·유지보수·기능)은 건너뛴다
+export const TARGET_LABEL_BRANDING_ONLY = "브랜딩 디자인만 필요해요 (CI 로고·목업·배너·광고소재)";
+
 // site 단계의 두 선택지. 유지보수 단계에서 어떤 플랜을 보여줄지 이 답변으로 가른다
-export const SITE_LABEL_BASIC = "정적 웹사이트 (베이직)";
-export const SITE_LABEL_PRO = "동적 웹사이트·DB (프로)";
+export const SITE_LABEL_BASIC = "소개·문의만 받는 간단한 홈페이지 (베이직)";
+export const SITE_LABEL_PRO = "로그인·게시판 등 기능이 있는 홈페이지 (프로)";
+export const SITE_LABEL_SHOP = "상품을 판매하는 쇼핑몰 (프로)";
+export const SITE_LABEL_NONE = "홈페이지는 필요 없어요";
+
+// 브랜딩 전용이거나 홈페이지가 필요 없다고 답한 경우 — 문의 응대·유지보수·기능 질문을 건너뛴다
+export function skipsHomepageSteps(answers: {
+  target: string | null;
+  site: string | null;
+}): boolean {
+  return answers.target === TARGET_LABEL_BRANDING_ONLY || answers.site === SITE_LABEL_NONE;
+}
 
 // 프로로 구축한 고객에게만 제공하는 유지보수 선택지
 export const PRO_ONLY_CARE_LABELS = [
@@ -42,17 +55,23 @@ export const CHAT_STEPS: Record<
 > = {
   target: {
     id: "target",
-    question: "어떤 상황의 사업장이신가요?",
+    question: "어떤 서비스가 필요하신가요?",
     options: [
-      { label: "소개·문의용 홈페이지가 필요한 가게" },
-      { label: "로그인·커뮤니티 등 DB 기능이 필요한 업체" },
+      { label: TARGET_LABEL_BRANDING_ONLY },
+      { label: "홈페이지·쇼핑몰이 필요해요 (예약 챗봇·알림·예약관리)" },
+      { label: "브랜딩부터 홈페이지까지 한 번에 필요해요" },
       { label: "아직 잘 모르겠어요" },
     ],
   },
   site: {
     id: "site",
     question: "어떤 형태의 홈페이지를 생각하고 계세요?",
-    options: [{ label: SITE_LABEL_BASIC }, { label: SITE_LABEL_PRO }],
+    options: [
+      { label: SITE_LABEL_BASIC },
+      { label: SITE_LABEL_PRO },
+      { label: SITE_LABEL_SHOP },
+      { label: SITE_LABEL_NONE },
+    ],
   },
   response: {
     id: "response",
@@ -99,16 +118,20 @@ export const CHAT_STEPS: Record<
 // 단독 선택지라 — 하나를 고르면 나머지 선택(구체적 기능 포함)이 모두 해제된다.
 export const EXCLUSIVE_FEATURE_LABELS = ["잘 모르겠어요", "필요 없어요"];
 
-export function getNextStep(current: ChatStepId): ChatStepId {
+// answers를 넘기면 홈페이지가 필요 없는 경우 site·response를 건너뛰고, branding 다음에 바로 결과로 간다
+export function getNextStep(
+  current: ChatStepId,
+  answers?: { target: string | null; site: string | null },
+): ChatStepId {
   switch (current) {
     case "target":
-      return "site";
+      return answers?.target === TARGET_LABEL_BRANDING_ONLY ? "branding" : "site";
     case "site":
-      return "response";
+      return answers?.site === SITE_LABEL_NONE ? "branding" : "response";
     case "response":
       return "branding";
     case "branding":
-      return "care";
+      return answers && skipsHomepageSteps(answers) ? "result" : "care";
     case "care":
       return "features";
     case "features":

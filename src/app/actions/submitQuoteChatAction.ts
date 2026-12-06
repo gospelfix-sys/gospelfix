@@ -21,13 +21,16 @@ export async function submitQuoteChatAction(answers: ChatQuoteAnswers): Promise<
   const referer = hdrs.get("referer") ?? null;
 
   const projectSummary = [
-    `대상: ${answers.target}`,
+    `필요 서비스: ${answers.target}`,
     `홈페이지: ${answers.site}`,
     `응대: ${answers.response}`,
     `브랜딩: ${answers.branding}`,
     `유지보수: ${answers.care}`,
     `필요 기능: ${answers.features.join(", ")}`,
-  ].join("\n");
+  ]
+    // 브랜딩 전용 선택은 홈페이지 관련 답변이 비어 있어 해당 줄을 뺀다
+    .filter((line) => !line.endsWith(": "))
+    .join("\n");
 
   const { id } = await serverFetch<{ id: string }>("/api/quotes", {
     method: "POST",
