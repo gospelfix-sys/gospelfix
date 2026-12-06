@@ -21,6 +21,9 @@ export interface ChatStepConfig {
 // target 단계에서 브랜딩 디자인만 고른 경우. 홈페이지 관련 질문(형태·문의 응대·유지보수·기능)은 건너뛴다
 export const TARGET_LABEL_BRANDING_ONLY = "브랜딩 디자인만 필요해요 (CI 로고·목업·배너·광고소재)";
 
+// 브랜딩과 홈페이지를 함께 고른 경우. 접수 카테고리를 둘 다 붙이는 기준이다
+export const TARGET_LABEL_BOTH = "브랜딩부터 홈페이지까지 한 번에 필요해요";
+
 // site 단계의 두 선택지. 유지보수 단계에서 어떤 플랜을 보여줄지 이 답변으로 가른다
 export const SITE_LABEL_BASIC = "소개·문의만 받는 간단한 홈페이지 (베이직)";
 export const SITE_LABEL_PRO = "로그인·게시판 등 기능이 있는 홈페이지 (프로)";
@@ -59,7 +62,7 @@ export const CHAT_STEPS: Record<
     options: [
       { label: TARGET_LABEL_BRANDING_ONLY },
       { label: "홈페이지·쇼핑몰이 필요해요 (예약 챗봇·알림·예약관리)" },
-      { label: "브랜딩부터 홈페이지까지 한 번에 필요해요" },
+      { label: TARGET_LABEL_BOTH },
       { label: "아직 잘 모르겠어요" },
     ],
   },

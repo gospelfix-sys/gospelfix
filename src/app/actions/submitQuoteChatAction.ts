@@ -2,6 +2,7 @@
 
 import { headers } from "next/headers";
 import { serverFetch } from "@/lib/serverFetch";
+import { skipsHomepageSteps, TARGET_LABEL_BOTH } from "@/components/quote/chat/chatFlow";
 
 export interface ChatQuoteAnswers {
   target: string;
@@ -32,10 +33,17 @@ export async function submitQuoteChatAction(answers: ChatQuoteAnswers): Promise<
     .filter((line) => !line.endsWith(": "))
     .join("\n");
 
+  // 브랜딩 전용·홈페이지 불필요는 branding, 둘 다 필요하면 branding+homepage로 분류한다
+  const selectedCategories = skipsHomepageSteps(answers)
+    ? ["branding"]
+    : answers.target === TARGET_LABEL_BOTH
+      ? ["branding", "homepage"]
+      : ["homepage"];
+
   const { id } = await serverFetch<{ id: string }>("/api/quotes", {
     method: "POST",
     body: JSON.stringify({
-      selectedCategories: ["homepage"],
+      selectedCategories,
       selectedItems: [],
       schedule: null,
       stylePreferences: [],

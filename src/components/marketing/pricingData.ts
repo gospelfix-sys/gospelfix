@@ -53,7 +53,7 @@ export const PRICING_TABS: PricingTab[] = [
         features: [
           { label: "방식", value: "동적 웹사이트 · DB" },
           { label: "범위", value: "소개 · 문의 · 랜딩페이지 +" },
-          { label: "추가 기능", value: "로그인, 커뮤니티, 댓글 등 DB 기반 기능 구현 가능" },
+          { label: "추가 기능", value: "로그인, 커뮤니티, 댓글, 쇼핑몰 등 DB 기반 기능 구현 가능" },
         ],
       },
     ],
