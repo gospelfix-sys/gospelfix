@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Sparkles, Coffee, Stethoscope, GraduationCap } from "lucide-react";
-import { FeatureCard } from "@/components/marketing/FeatureCard";
 import { HeroRollingWord } from "@/components/marketing/hero/HeroRollingWord";
 import { QuoteFloatingButton } from "@/components/marketing/QuoteFloatingButton";
-import { ReservationAiShowcase } from "@/components/marketing/reservation-showcase/ReservationAiShowcase";
+import { LayerClosingCta } from "@/components/marketing/LayerClosingCta";
+import { LayerCompare } from "@/components/marketing/LayerCompare";
+import { LayerFaq } from "@/components/marketing/LayerFaq";
+import { LayerFeatures } from "@/components/marketing/LayerFeatures";
+import { LayerIncluded } from "@/components/marketing/LayerIncluded";
+import { LayerPromise } from "@/components/marketing/LayerPromise";
+import { LayerQuality } from "@/components/marketing/LayerQuality";
 import { PricingSection } from "@/components/marketing/PricingSection";
 import PortfolioSwiper from "@/components/marketing/PortfolioSwiper";
 import { serverFetch } from "@/lib/serverFetch";
@@ -31,30 +35,6 @@ const HERO_ROLLING_WORDS = [
   "쇼핑몰",
   "AI검색",
 ] as const;
-
-const AUDIENCE = [
-  {
-    icon: Sparkles,
-    title: "뷰티·헬스·필라테스를 운영 중이라면",
-    description:
-      "밤 11시에 온 예약 문의도 AI 챗봇이 즉시 응대합니다. 잠든 사이 놓치는 예약이 없어집니다.",
-  },
-  {
-    icon: Coffee,
-    title: "카페·요식업을 운영 중이라면",
-    description: "메뉴 소개부터 예약, 주문 안내까지 AI가 24시간 손님을 맞이합니다.",
-  },
-  {
-    icon: Stethoscope,
-    title: "병원·한의원·치과를 운영 중이라면",
-    description: "신뢰감 있는 첫인상과 정확한 안내를 함께 설계합니다.",
-  },
-  {
-    icon: GraduationCap,
-    title: "학원·교육 기관을 운영 중이라면",
-    description: "상담 문의와 수강 신청까지 AI가 안내합니다. 신뢰감을 주는 디자인으로 완성합니다.",
-  },
-];
 
 export default async function OfficialHomePage() {
   const rawPortfolios = await serverFetch<PortfolioListItem[]>("/api/portfolios");
@@ -104,32 +84,14 @@ export default async function OfficialHomePage() {
         </div>
       </section>
 
-      {/* 추천 대상 */}
-      <section className="px-6 pt-20 pb-24 bg-gf-white border-b border-gf-border">
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-12">
-            <span className="gf-section-label">For You</span>
-            <h2 className="gf-section-title">이런 업종의 사장님께 추천드립니다</h2>
-            <p className="text-gf-gray2 text-sm mt-2">
-              SNS는 하고 있지만 홈페이지가 없거나 허름한 상태라면, 지금이 시작할 때입니다.
-            </p>
-          </div>
+      {/* 핵심 특징 */}
+      <LayerFeatures />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {AUDIENCE.map((item) => (
-              <FeatureCard
-                key={item.title}
-                icon={item.icon}
-                title={item.title}
-                description={item.description}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* 일반 제작업체 vs 가스펄픽스 */}
+      <LayerCompare />
 
-      {/* 예약 통합 AI 쇼케이스 — 가스펄픽스 단독 기능 */}
-      <ReservationAiShowcase />
+      {/* 퀄리티 자기증명 */}
+      <LayerQuality />
 
       {/* 포트폴리오 */}
       <section className="pt-20 pb-24 bg-gf-white overflow-hidden">
@@ -142,6 +104,18 @@ export default async function OfficialHomePage() {
 
       {/* 가격 — 구축/유지보수 탭 */}
       <PricingSection />
+
+      {/* 구축 플랜 포함 항목 */}
+      <LayerIncluded />
+
+      {/* 약속 */}
+      <LayerPromise />
+
+      {/* 자주 묻는 질문 */}
+      <LayerFaq />
+
+      {/* 마감 CTA */}
+      <LayerClosingCta />
       <QuoteFloatingButton />
     </div>
   );

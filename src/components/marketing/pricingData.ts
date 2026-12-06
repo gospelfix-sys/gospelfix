@@ -6,6 +6,8 @@ export interface PricingPlan {
   // 구축은 일회성, 유지보수는 월 구독이라 단위 문구를 플랜에서 들고 있는다
   priceUnit: string;
   recommended?: boolean;
+  // 오픈 특가 같은 한정 판매 안내. 값이 있으면 이름 옆에 알약으로 표시한다
+  badge?: string;
   // 구축 3단계를 한 문장으로 묶는 메시지
   tagline?: string;
   // 하위 플랜을 포함하는 상위 플랜에서 "무엇 + 추가분"인지 강조하는 문구
@@ -27,53 +29,31 @@ export const PRICING_TABS: PricingTab[] = [
   {
     key: "build",
     label: "구축",
-    caption: "일회성 비용입니다.",
+    caption: "일회성 비용이며, 오픈 특가는 선착순 5곳 한정입니다.",
     plans: [
       {
-        name: "Basic",
-        price: "80만",
+        name: "베이직",
+        price: "10만",
         priceUnit: "원",
-        tagline: "문의를 받습니다.",
+        badge: "오픈 특가 · 선착순 5곳",
+        tagline: "만든 그대로 보여주는 홈페이지",
         features: [
-          { label: "대상", value: "홈페이지가 없는 1인 가게" },
-          { label: "브랜딩", value: "로고·컬러·폰트 간이 가이드" },
-          { label: "홈페이지", value: "모바일 1페이지형" },
-          { label: "응대", value: "문의·예약 폼 + 하단 고정 바" },
-          { label: "수정", value: "2회" },
-          { label: "기간", value: "5~7일" },
+          { label: "방식", value: "정적 웹사이트" },
+          { label: "범위", value: "소개 · 문의 · 랜딩페이지" },
+          { label: "제외", value: "DB, 로그인 기능 없음" },
         ],
       },
       {
-        name: "Standard",
-        price: "150만",
+        name: "프로",
+        price: "20만",
         priceUnit: "원",
         recommended: true,
-        tagline: "문의를 놓치지 않고 정리합니다 (챗봇 + 사장님 화면).",
+        badge: "오픈 특가 · 선착순 5곳",
+        tagline: "방문자 데이터를 저장하고 관리합니다.",
         features: [
-          { label: "대상", value: "홈페이지 문의·예약을 놓치는 가게" },
-          { label: "브랜딩", value: "로고 + 정식 브랜딩 가이드" },
-          { label: "홈페이지", value: "멀티페이지 + 챗봇 연동" },
-          { label: "AI 검색", value: "AI 검색이 읽기 좋은 구조화 데이터 기본 세팅" },
-          { label: "응대", value: "챗봇 24시간 + 문의 내역 확인" },
-          { label: "수정", value: "3회" },
-          { label: "기간", value: "10~14일" },
-        ],
-      },
-      {
-        name: "Advanced",
-        price: "300만",
-        priceUnit: "원",
-        tagline: "성과를 보고 키웁니다 (챗봇 + 통계 + 광고소재).",
-        features: [
-          { label: "대상", value: "쇼핑몰·결제·가맹 문의가 있는 업체" },
-          { label: "브랜딩", value: "정식 브랜딩 가이드 + 광고소재 초기 세트" },
-          { label: "홈페이지", value: "멀티페이지 + 챗봇 연동 + 관리자 화면" },
-          { label: "상세페이지", value: "상품 상세페이지 제작" },
-          { label: "AI 검색", value: "AI 검색이 읽기 좋은 구조화 데이터 기본 세팅" },
-          { label: "응대", value: "챗봇 24시간 + 결제·쇼핑몰 기능" },
-          { label: "성과 확인", value: "광고·유입 통계 리포트" },
-          { label: "수정", value: "5회" },
-          { label: "기간", value: "3~4주" },
+          { label: "방식", value: "동적 웹사이트 · DB" },
+          { label: "범위", value: "소개 · 문의 · 랜딩페이지 +" },
+          { label: "추가 기능", value: "로그인, 커뮤니티, 댓글 등 DB 기반 기능 구현 가능" },
         ],
       },
     ],
@@ -85,7 +65,7 @@ export const PRICING_TABS: PricingTab[] = [
     plans: [
       {
         name: "Care Basic",
-        price: "5만",
+        price: "8만",
         priceUnit: "원 / 월",
         features: [
           { label: "포함", value: "호스팅·도메인 관리" },
@@ -99,6 +79,7 @@ export const PRICING_TABS: PricingTab[] = [
         price: "12만",
         priceUnit: "원 / 월",
         recommended: true,
+        badge: "프로 구축 고객 전용",
         includes: "Care Basic 전체 포함 +",
         features: [
           {
@@ -114,6 +95,7 @@ export const PRICING_TABS: PricingTab[] = [
         name: "Care Plus",
         price: "20만",
         priceUnit: "원 / 월",
+        badge: "프로 구축 고객 전용",
         includes: "Care Standard 전체 포함 +",
         features: [
           {

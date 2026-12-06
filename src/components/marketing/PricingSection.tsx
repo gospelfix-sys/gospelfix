@@ -61,7 +61,13 @@ export function PricingSection() {
           ))}
         </ToggleGroup>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div
+          className={cn(
+            "grid grid-cols-1 gap-4",
+            // 구축 탭은 플랜이 2개라 가운데 정렬된 2열로 둔다
+            activeTab.plans.length === 2 ? "mx-auto max-w-3xl md:grid-cols-2" : "md:grid-cols-3",
+          )}
+        >
           {activeTab.plans.map((plan) => (
             <div
               key={plan.name}
@@ -78,6 +84,11 @@ export function PricingSection() {
                   {plan.recommended && (
                     <span className="rounded-full bg-gf-orange-bg px-2 py-0.5 text-[11px] font-extrabold text-gf-orange">
                       추천
+                    </span>
+                  )}
+                  {plan.badge && (
+                    <span className="rounded-full bg-gf-orange px-2 py-0.5 text-[11px] font-extrabold text-white">
+                      {plan.badge}
                     </span>
                   )}
                 </div>
