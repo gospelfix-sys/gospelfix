@@ -41,7 +41,7 @@ export function skipsHomepageSteps(answers: {
 // 프로로 구축한 고객에게만 제공하는 유지보수 선택지
 export const PRO_ONLY_CARE_LABELS = [
   "Care Standard (프로 전용 · 챗봇 답변 업데이트·문의 월간 요약)",
-  "Care Plus (프로 전용 · 광고 통계 리포트·광고소재 제작·AI 검색 언급 여부 월간 점검)",
+  "Care Plus (프로 전용 · 광고 통계 리포트·광고소재 제작(월 횟수 상담)·AI 검색 언급 여부 월간 점검)",
 ];
 
 // 문의 내역 저장·결제처럼 DB가 있어야 하는 문의 응대 선택지

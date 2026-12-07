@@ -100,7 +100,11 @@ export const PRICING_TABS: PricingTab[] = [
         features: [
           {
             label: "추가 포함",
-            value: ["광고 통계 리포트", "광고소재 제작", "AI 검색 언급 여부 월간 점검"],
+            value: [
+              "광고 통계 리포트",
+              "광고소재 제작 (월 횟수는 상담 후 결정)",
+              "AI 검색 언급 여부 월간 점검",
+            ],
           },
           { label: "성과 점검", value: "월간 리포트 기반 개선 제안" },
           { label: "장애 대응", value: "최우선 대응" },
