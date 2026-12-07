@@ -8,3 +8,4 @@
 - [Reelsfactory motion](project_reelsfactory_motion.md) — whileInView 프리셋 위치, style= 없이 useAnimate 포인터 추적, 글자 reveal a11y, 스크롤 복원 착시
 - [layoutId vs scroll lock](project_layoutid_scroll_lock_pitfalls.md) — 모달 닫힘 시 body fixed 해제로 scrollY만큼 세로 보간, 모달 중 searchParams 소실
 - [Loading skeleton structure](project_loading_skeleton_structure.md) — 정적 Skeleton+SkeletonPulse 구조, Preload 트릭 실패, LayerShellLoading fallback
+- [Highlight mark in-view](project_highlight_mark_inview.md) — scaleX 0 요소는 IO 트리거 불가(부모가 whileInView), /layer엔 MotionConfig 없음, smooth scroll 측정 함정
