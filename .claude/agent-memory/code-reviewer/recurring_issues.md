@@ -110,6 +110,8 @@ type: feedback
 
 - 후속(2026-12-06): "마감까지 N일" 말풍선은 삭제됨, 선착순은 `LAYER_OPEN_SPECIAL`(total 10, remaining 8 수동값)만 남음. 견적 챗봇 선택지(`chatFlow.ts`)의 "(프로)" 표기는 `pricingData.ts` 범위(DB 기반 기능)에 쇼핑몰이 명시되지 않아 근거가 약하다. 접수 요약은 `endsWith(": ")` 빈 줄 필터에 의존하고, 브랜딩 전용도 `selectedCategories: ["homepage"]` 고정이다.
 
+- 후속(2026-12-07): `ui/HighlightMark`(HighlightMark/HighlightedText) 도입 리뷰 APPROVED(조건부). `HighlightedText`는 구간 미발견 시 원문 폴백, 바깥 `motion.mark`가 whileInView 트리거. 잔여 Minor: `PricingSection.EmphasizedText`와 indexOf+slice 로직 중복, "선착순 10곳" 문구가 `LAYER_OPEN_SPECIAL.total`과 별개 하드코딩(드리프트 위험).
+
 ## B. 아키텍처 메모
 
 ### BFF 데이터 흐름
