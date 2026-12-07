@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { HighlightedText } from "@/components/ui/HighlightMark";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { cn } from "@/lib/utils";
 import { PRICING_TABS, type PricingTabKey } from "@/components/marketing/pricingData";
@@ -35,7 +36,8 @@ export function PricingSection() {
           <span className="gf-section-label">Pricing</span>
           <h2 className="gf-section-title">구축부터 유지보수까지, 단계별로 선택하세요</h2>
           <p className="mt-2 text-sm text-gf-gray2">
-            {activeTab.caption} 모든 가격은 세전(부가세 별도)입니다.
+            <HighlightedText text={activeTab.caption} highlight={activeTab.captionHighlight} /> 모든
+            가격은 세전(부가세 별도)입니다.
           </p>
         </div>
 

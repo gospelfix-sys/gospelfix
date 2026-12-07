@@ -1,10 +1,12 @@
+import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface FeatureCardProps {
   icon?: LucideIcon;
   title: string;
-  description: string;
+  // 일부 구간을 강조해야 하는 카드가 있어 문자열 외 노드도 받는다
+  description: ReactNode;
   className?: string;
 }
 

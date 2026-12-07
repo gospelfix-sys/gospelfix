@@ -105,6 +105,8 @@ export const LAYER_INCLUDED_ITEMS: LayerIncludedItem[] = [
 export interface LayerPromiseItem {
   title: string;
   description: string;
+  // description 안에서 형광펜으로 강조할 구간. description에 그대로 들어 있어야 한다
+  highlight?: string;
 }
 
 export const LAYER_PROMISE_ITEMS: LayerPromiseItem[] = [
@@ -119,6 +121,7 @@ export const LAYER_PROMISE_ITEMS: LayerPromiseItem[] = [
   {
     title: "특가 조건 공개",
     description: "오픈 특가는 선착순 10곳 한정이며, 이후 가격은 오를 수 있습니다.",
+    highlight: "선착순 10곳 한정",
   },
   {
     title: "유지보수 플랜 선택",

@@ -22,6 +22,8 @@ export interface PricingTab {
   key: PricingTabKey;
   label: string;
   caption: string;
+  // caption 안에서 형광펜으로 강조할 구간. caption에 그대로 들어 있어야 한다
+  captionHighlight?: string;
   plans: PricingPlan[];
 }
 
@@ -30,6 +32,7 @@ export const PRICING_TABS: PricingTab[] = [
     key: "build",
     label: "구축",
     caption: "일회성 비용이며, 오픈 특가는 선착순 10곳 한정입니다.",
+    captionHighlight: "선착순 10곳 한정",
     plans: [
       {
         name: "베이직",

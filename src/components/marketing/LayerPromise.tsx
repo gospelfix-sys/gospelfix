@@ -2,6 +2,7 @@ import { CalendarClock, ListChecks, Receipt, Wrench } from "lucide-react";
 import { FeatureCard } from "@/components/marketing/FeatureCard";
 import { LayerSectionHeader } from "@/components/marketing/LayerSectionHeader";
 import { LAYER_PROMISE_ITEMS } from "@/components/marketing/layerContent";
+import { HighlightedText } from "@/components/ui/HighlightMark";
 
 // 약속 항목 순서와 1:1로 대응하는 아이콘
 const PROMISE_ICONS = [ListChecks, CalendarClock, Receipt, Wrench] as const;
@@ -18,7 +19,7 @@ export function LayerPromise() {
               key={item.title}
               icon={PROMISE_ICONS[index]}
               title={item.title}
-              description={item.description}
+              description={<HighlightedText text={item.description} highlight={item.highlight} />}
             />
           ))}
         </div>
