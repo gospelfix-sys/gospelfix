@@ -5,6 +5,7 @@ export type ChatStepId =
   | "branding"
   | "care"
   | "features"
+  | "budget"
   | "result"
   | "done";
 
@@ -117,11 +118,23 @@ export const CHAT_STEPS: Record<
   },
 };
 
+// 예산은 선택지가 아니라 숫자 입력이라 CHAT_STEPS에 넣지 않고 따로 둔다
+export const BUDGET_QUESTION = "예산은 어느 정도로 생각하고 계세요?";
+export const BUDGET_SKIP_LABEL = "아직 잘 모르겠어요";
+
+// 입력 단위는 만원이다. DB 컬럼(integer)이 담을 수 있는 범위 안에서 10억원까지만 받는다
+export const BUDGET_MAX_MAN_WON = 100_000;
+export const WON_PER_MAN_WON = 10_000;
+
+export function getStepQuestion(step: Exclude<ChatStepId, "result" | "done">): string {
+  return step === "budget" ? BUDGET_QUESTION : CHAT_STEPS[step].question;
+}
+
 // "features" 단계는 다중 선택이다. 이 두 라벨은 구체적 기능 선택과 양립할 수 없는
 // 단독 선택지라 — 하나를 고르면 나머지 선택(구체적 기능 포함)이 모두 해제된다.
 export const EXCLUSIVE_FEATURE_LABELS = ["잘 모르겠어요", "필요 없어요"];
 
-// answers를 넘기면 홈페이지가 필요 없는 경우 site·response를 건너뛰고, branding 다음에 바로 결과로 간다
+// answers를 넘기면 홈페이지가 필요 없는 경우 site·response를 건너뛰고, branding 다음에 바로 예산으로 간다
 export function getNextStep(
   current: ChatStepId,
   answers?: { target: string | null; site: string | null },
@@ -134,10 +147,12 @@ export function getNextStep(
     case "response":
       return "branding";
     case "branding":
-      return answers && skipsHomepageSteps(answers) ? "result" : "care";
+      return answers && skipsHomepageSteps(answers) ? "budget" : "care";
     case "care":
       return "features";
     case "features":
+      return "budget";
+    case "budget":
       return "result";
     case "result":
       return "done";

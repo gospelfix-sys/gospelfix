@@ -15,14 +15,21 @@ import { cn } from "@/lib/utils";
 import { ChatBrandHeader } from "@/components/quote/chat/ChatBrandHeader";
 import { TypingBubble } from "@/components/quote/chat/TypingBubble";
 import {
+  BUDGET_MAX_MAN_WON,
+  BUDGET_QUESTION,
+  BUDGET_SKIP_LABEL,
   CHAT_STEPS,
   EXCLUSIVE_FEATURE_LABELS,
   getNextStep,
+  getStepQuestion,
   PRO_ONLY_OPTION_LABELS,
   SITE_LABEL_BASIC,
-  skipsHomepageSteps,
+  WON_PER_MAN_WON,
   type ChatStepId,
 } from "@/components/quote/chat/chatFlow";
+
+// 예산 답변 말풍선은 고정 id로 둬서 결과 화면에서 돌아와 다시 답해도 하나만 남긴다
+const BUDGET_TURN_ID = "user-budget";
 
 // 휴대폰 번호만 받는 단순한 입력이라 Step04ContactInfo.tsx의 카카오 ID 분기는 가져오지
 // 않고, 숫자만 추출해 010-1234-5678 형태로 포맷팅하는 부분만 재사용한다.
@@ -75,6 +82,8 @@ export function QuoteChatModal({ open, onOpenChange }: QuoteChatModalProps) {
   const [step, setStep] = useState<ChatStepId>("target");
   const [answers, setAnswers] = useState<ChatAnswers>(INITIAL_ANSWERS);
   const [selectedFeatures, setSelectedFeatures] = useState<string[]>([]);
+  // 만원 단위 숫자 문자열. 빈 문자열이면 미입력(건너뜀)
+  const [budgetInput, setBudgetInput] = useState("");
   const [nameValue, setNameValue] = useState("");
   const [phoneValue, setPhoneValue] = useState("");
   const [agreedPrivacy, setAgreedPrivacy] = useState(false);
@@ -106,6 +115,7 @@ export function QuoteChatModal({ open, onOpenChange }: QuoteChatModalProps) {
     setStep("target");
     setAnswers(INITIAL_ANSWERS);
     setSelectedFeatures([]);
+    setBudgetInput("");
     setNameValue("");
     setPhoneValue("");
     setAgreedPrivacy(false);
@@ -145,7 +155,34 @@ export function QuoteChatModal({ open, onOpenChange }: QuoteChatModalProps) {
 
     if (nextStepId === "done" || nextStepId === "result") return;
 
-    queueAiTurn(CHAT_STEPS[nextStepId].question);
+    queueAiTurn(getStepQuestion(nextStepId));
+  }
+
+  function handleFeaturesDone() {
+    if (typing) return;
+    setStep(getNextStep("features"));
+    queueAiTurn(BUDGET_QUESTION);
+  }
+
+  function handleBudgetChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const digits = e.target.value.replace(/\D/g, "").slice(0, 6);
+    setBudgetInput(digits ? String(Math.min(Number(digits), BUDGET_MAX_MAN_WON)) : "");
+  }
+
+  function submitBudget(skip: boolean) {
+    if (typing) return;
+    const text = skip ? BUDGET_SKIP_LABEL : `${Number(budgetInput).toLocaleString("ko-KR")}만원`;
+    if (skip) setBudgetInput("");
+    setTurns((prev) => [
+      ...prev.filter((turn) => turn.id !== BUDGET_TURN_ID),
+      { id: BUDGET_TURN_ID, role: "user", text },
+    ]);
+    setStep(getNextStep("budget"));
+  }
+
+  function handleBudgetSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (canSubmitBudget) submitBudget(false);
   }
 
   // 바로 답하지 않고 "작성 중" 말풍선을 보여준 뒤 AI 말풍선을 추가한다.
@@ -185,6 +222,8 @@ export function QuoteChatModal({ open, onOpenChange }: QuoteChatModalProps) {
     setPhoneValue(formatPhoneNumber(e.target.value.replace(/\D/g, "")));
   }
 
+  const canSubmitBudget = Number(budgetInput) > 0;
+
   const phoneDigits = phoneValue.replace(/\D/g, "");
   const canSubmitResult =
     nameValue.trim().length > 0 && phoneDigits.length >= 10 && agreedPrivacy && !submitting;
@@ -201,6 +240,7 @@ export function QuoteChatModal({ open, onOpenChange }: QuoteChatModalProps) {
         branding: answers.branding ?? "",
         care: answers.care ?? "",
         features: selectedFeatures,
+        budgetWon: budgetInput ? Number(budgetInput) * WON_PER_MAN_WON : null,
         contactName: nameValue.trim(),
         contactValue: phoneValue,
       });
@@ -234,6 +274,7 @@ export function QuoteChatModal({ open, onOpenChange }: QuoteChatModalProps) {
     answers.branding,
     answers.care,
     selectedFeatures.length > 0 ? selectedFeatures.join(", ") : null,
+    budgetInput ? `예산 ${Number(budgetInput).toLocaleString("ko-KR")}만원` : null,
   ].filter((line): line is string => Boolean(line));
 
   const chatActive = started && step !== "result" && step !== "done";
@@ -317,7 +358,7 @@ export function QuoteChatModal({ open, onOpenChange }: QuoteChatModalProps) {
                         <span className="font-semibold text-gf-black">수집 항목</span>
                         <br />
                         이름, 휴대전화번호, 필요 서비스, 홈페이지 형태, 응대 방식, 브랜딩 범위,
-                        유지보수, 필요 기능
+                        유지보수, 필요 기능, 희망 예산(선택)
                       </p>
                       <p>
                         <span className="font-semibold text-gf-black">동의 거부</span>
@@ -353,7 +394,7 @@ export function QuoteChatModal({ open, onOpenChange }: QuoteChatModalProps) {
                   <Button
                     type="button"
                     variant="outline"
-                    onClick={() => setStep(skipsHomepageSteps(answers) ? "branding" : "features")}
+                    onClick={() => setStep("budget")}
                     disabled={submitting}
                     aria-label="이전 단계로 돌아가기"
                     className="h-14 shrink-0 gap-1 rounded-2xl px-5 text-base font-bold"
@@ -447,12 +488,43 @@ export function QuoteChatModal({ open, onOpenChange }: QuoteChatModalProps) {
                   </div>
                   <Button
                     type="button"
-                    onClick={() => setStep(getNextStep("features"))}
+                    onClick={handleFeaturesDone}
                     disabled={selectedFeatures.length === 0}
                     className="h-14 w-full rounded-2xl text-base font-bold"
                   >
-                    예상 견적 확인하기
+                    다음
                   </Button>
+                </div>
+              )}
+
+              {step === "budget" && !typing && (
+                <div className="flex flex-col gap-3 pl-10">
+                  <form onSubmit={handleBudgetSubmit} className="flex items-center gap-2">
+                    <Input
+                      value={budgetInput ? Number(budgetInput).toLocaleString("ko-KR") : ""}
+                      onChange={handleBudgetChange}
+                      inputMode="numeric"
+                      placeholder="예: 300"
+                      aria-label="희망 예산 (만원)"
+                      className="h-11 min-w-0 flex-1"
+                    />
+                    <span className="shrink-0 text-sm font-bold text-gf-black">만원</span>
+                    <Button
+                      type="submit"
+                      disabled={!canSubmitBudget}
+                      className="h-11 shrink-0 rounded-xl px-5 text-sm font-bold"
+                    >
+                      다음
+                    </Button>
+                  </form>
+                  <div className="flex flex-wrap gap-2">
+                    <Chip
+                      onClick={() => submitBudget(true)}
+                      className="shrink-0 rounded-full border-gf-border bg-gf-white px-4 py-2.5 text-sm font-bold text-gf-black hover:border-gf-orange hover:text-gf-orange"
+                    >
+                      {BUDGET_SKIP_LABEL}
+                    </Chip>
+                  </div>
                 </div>
               )}
             </div>

@@ -9,6 +9,8 @@ const MAX_CONTACT_LENGTH = 100;
 const MAX_SUMMARY_LENGTH = 2000;
 const MAX_META_LENGTH = 500;
 const MAX_LIST_LENGTH = 50;
+// 챗봇 입력 한도(10억원)와 같다. cms.api 컬럼이 integer라 그 범위를 넘지 않게 막는다
+const MAX_CUSTOMER_ESTIMATE = 1_000_000_000;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -54,6 +56,15 @@ export async function POST(request: NextRequest) {
       ? body.estimatedTotal
       : 0;
 
+  // 선택 필드라 범위를 벗어난 값은 요청을 막지 않고 미입력(null)으로 처리한다
+  const customerEstimate =
+    typeof body.customerEstimate === "number" &&
+    Number.isInteger(body.customerEstimate) &&
+    body.customerEstimate >= 0 &&
+    body.customerEstimate <= MAX_CUSTOMER_ESTIMATE
+      ? body.customerEstimate
+      : null;
+
   try {
     // 로그인 여부는 cms.api가 Bearer 토큰으로 선택적으로 확인한다 (없어도 공개 제출 가능)
     const accessToken = await getAccessToken();
@@ -76,6 +87,7 @@ export async function POST(request: NextRequest) {
         projectSummary: optionalString(body.projectSummary, MAX_SUMMARY_LENGTH),
         referenceUrls: stringList(body.referenceUrls),
         estimatedTotal,
+        customerEstimate,
         shopIndustry: optionalString(body.shopIndustry, MAX_META_LENGTH),
         shopStatus: optionalString(body.shopStatus, MAX_META_LENGTH),
         productionScope: optionalString(body.productionScope, MAX_META_LENGTH),

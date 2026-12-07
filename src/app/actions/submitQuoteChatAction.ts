@@ -2,7 +2,11 @@
 
 import { headers } from "next/headers";
 import { serverFetch } from "@/lib/serverFetch";
-import { skipsHomepageSteps, TARGET_LABEL_BOTH } from "@/components/quote/chat/chatFlow";
+import {
+  skipsHomepageSteps,
+  TARGET_LABEL_BOTH,
+  WON_PER_MAN_WON,
+} from "@/components/quote/chat/chatFlow";
 
 export interface ChatQuoteAnswers {
   target: string;
@@ -11,6 +15,8 @@ export interface ChatQuoteAnswers {
   branding: string;
   care: string;
   features: string[];
+  /** 고객이 입력한 희망 예산(원). 모르겠다고 건너뛰었으면 null */
+  budgetWon: number | null;
   contactName: string;
   contactValue: string;
 }
@@ -28,6 +34,9 @@ export async function submitQuoteChatAction(answers: ChatQuoteAnswers): Promise<
     `브랜딩: ${answers.branding}`,
     `유지보수: ${answers.care}`,
     `필요 기능: ${answers.features.join(", ")}`,
+    ...(answers.budgetWon !== null
+      ? [`예산: ${(answers.budgetWon / WON_PER_MAN_WON).toLocaleString("ko-KR")}만원`]
+      : []),
   ]
     // 브랜딩 전용 선택은 홈페이지 관련 답변이 비어 있어 해당 줄을 뺀다
     .filter((line) => !line.endsWith(": "))
@@ -55,6 +64,7 @@ export async function submitQuoteChatAction(answers: ChatQuoteAnswers): Promise<
       projectSummary,
       referenceUrls: [],
       estimatedTotal: 0,
+      customerEstimate: answers.budgetWon,
       shopIndustry: null,
       shopStatus: null,
       productionScope: null,
