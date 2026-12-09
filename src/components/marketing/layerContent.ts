@@ -54,7 +54,7 @@ export const LAYER_QUALITY_POINTS: string[] = [
 export interface LayerIncludedItem {
   title: string;
   description: string;
-  // 카드 상단 알약. 모든 항목이 무료 제공이라 "무료"를 기본으로 쓰고 예외만 다르게 둔다
+  // 카드 상단 알약. 모든 항목이 무료 제공이라 "무료"를 단다
   tag: string;
 }
 
@@ -95,11 +95,6 @@ export const LAYER_INCLUDED_ITEMS: LayerIncludedItem[] = [
     description: "제공",
     tag: "무료",
   },
-  {
-    title: "광고 컨설팅",
-    description: "무료 제공 · 49만 원 상당",
-    tag: "무료",
-  },
 ];
 
 export interface LayerPromiseItem {
@@ -126,7 +121,7 @@ export const LAYER_PROMISE_ITEMS: LayerPromiseItem[] = [
   {
     title: "유지보수 플랜 선택",
     description:
-      "구축 후 Care Basic·Standard·Plus 중 필요한 월 구독을 선택할 수 있습니다. Standard·Plus는 프로 구축 고객 전용입니다.",
+      "구축 후 Care Basic·Standard·Plus 중 필요한 플랜을 선택해 1년 또는 2년 단위로 계약합니다. Standard·Plus는 프로 구축 고객 전용입니다.",
   },
 ];
 
@@ -149,12 +144,17 @@ export const LAYER_FAQ_ITEMS: LayerFaqItem[] = [
   {
     question: "가격은 어떻게 구성되어 있나요?",
     answer:
-      "구축은 일회성 비용으로 오픈 특가 베이직 10만 원, 프로 20만 원입니다. 유지보수는 Care Basic 월 8만 원, Standard 월 12만 원, Plus 월 20만 원의 월 구독입니다. 모든 가격은 세전(부가세 별도)입니다.",
+      "구축은 일회성 비용으로 오픈 특가 베이직 10만 원, 프로 20만 원입니다. 유지보수는 Care Basic 월 15만 원, Standard 월 20만 원, Plus 월 30만 원이며 1년 또는 2년 단위 계약으로 진행하며, 2년 계약 시 월 요금이 10% 할인됩니다. 모든 가격은 세전(부가세 별도)입니다.",
   },
   {
     question: "유지보수는 구축 비용에 포함되나요?",
     answer:
-      "아니요, 유지보수는 월 구독이며 구축 비용과 별도입니다. 구축 후 필요한 Care 플랜을 선택하실 수 있으며, Care Standard와 Care Plus는 프로로 구축하신 분께만 제공됩니다.",
+      "아니요, 유지보수는 1년 또는 2년 단위 계약이며 구축 비용과 별도입니다. 구축 후 필요한 Care 플랜을 선택하실 수 있으며, Care Standard와 Care Plus는 프로로 구축하신 분께만 제공됩니다.",
+  },
+  {
+    question: "유지보수의 '수정 1회'는 어디까지인가요?",
+    answer:
+      "텍스트·이미지 교체 기준으로 1회를 셉니다. 페이지 신규 제작이나 기능 추가는 별도 견적이며, 남은 수정 횟수와 소재 제작 건수는 다음 달로 이월되지 않습니다.",
   },
   {
     question: "상담이나 견적은 어떻게 받나요?",

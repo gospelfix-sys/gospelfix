@@ -133,6 +133,20 @@ export function PricingSection() {
             </div>
           ))}
         </div>
+
+        {activeTab.promo && (
+          <p className="mx-auto mt-5 w-fit max-w-full rounded-lg bg-gf-orange-bg px-3 py-2 text-center text-xs font-bold text-gf-orange sm:text-sm">
+            {activeTab.promo}
+          </p>
+        )}
+
+        {activeTab.footnotes && (
+          <ul className="mx-auto mt-6 flex max-w-3xl flex-col gap-1 text-xs text-gf-gray2">
+            {activeTab.footnotes.map((note) => (
+              <li key={note}>※ {note}</li>
+            ))}
+          </ul>
+        )}
       </div>
     </section>
   );

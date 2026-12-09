@@ -3,7 +3,7 @@ export type PricingTabKey = "build" | "care";
 export interface PricingPlan {
   name: string;
   price: string;
-  // 구축은 일회성, 유지보수는 월 구독이라 단위 문구를 플랜에서 들고 있는다
+  // 구축은 일회성, 유지보수는 1~2년 계약에 월 단위로 납부해서 단위 문구를 플랜에서 들고 있는다
   priceUnit: string;
   recommended?: boolean;
   // 오픈 특가 같은 한정 판매 안내. 값이 있으면 이름 옆에 알약으로 표시한다
@@ -25,6 +25,10 @@ export interface PricingTab {
   // caption 안에서 형광펜으로 강조할 구간. caption에 그대로 들어 있어야 한다
   captionHighlight?: string;
   plans: PricingPlan[];
+  // 카드 바로 아래에 눈에 띄게 붙이는 혜택 안내(계약 할인 등)
+  promo?: string;
+  // 카드 아래에 작게 붙이는 기준 안내. 항목마다 한 줄씩 표시한다
+  footnotes?: string[];
 }
 
 export const PRICING_TABS: PricingTab[] = [
@@ -64,22 +68,34 @@ export const PRICING_TABS: PricingTab[] = [
   {
     key: "care",
     label: "유지보수",
-    caption: "월 구독이며 구축 비용과 별도입니다.",
+    caption: "1년 또는 2년 단위 계약으로 진행하며, 구축 비용과 별도입니다.",
+    captionHighlight: "1년 또는 2년 단위 계약",
+    promo:
+      "2년 계약 시 월 요금이 10% 할인됩니다. (Care Basic 월 13.5만 원 / Standard 월 18만 원 / Plus 월 27만 원)",
+    footnotes: [
+      "구축 가격은 오픈 특가이며, 유지보수에는 호스팅·도메인 관리, 백업, 수정, 장애 대응이 플랜별로 포함됩니다.",
+      "장애 대응 시간은 영업일 기준 접수 확인 시간이며, 해결 시간을 보장하는 것은 아닙니다.",
+      "수정 1회는 텍스트·이미지 교체 기준입니다. 페이지 신규 제작이나 기능 추가는 별도 견적입니다.",
+      "남은 수정 횟수와 소재 제작 건수는 다음 달로 이월되지 않습니다.",
+    ],
     plans: [
       {
         name: "Care Basic",
-        price: "8만",
+        price: "15만",
         priceUnit: "원 / 월",
         features: [
           { label: "포함", value: "호스팅·도메인 관리" },
           { label: "관리", value: "SSL 인증서 갱신 · 정기 백업" },
-          { label: "장애 대응", value: "접수 순서대로 대응" },
-          { label: "수정", value: "월 1회", emphasis: "월" },
+          {
+            label: "장애 대응",
+            value: ["접수 순서대로 대응", "영업일 24시간 이내 접수 확인"],
+          },
+          { label: "수정", value: "월 2회", emphasis: "월" },
         ],
       },
       {
         name: "Care Standard",
-        price: "12만",
+        price: "20만",
         priceUnit: "원 / 월",
         recommended: true,
         badge: "프로 구축 고객 전용",
@@ -87,16 +103,23 @@ export const PRICING_TABS: PricingTab[] = [
         features: [
           {
             label: "추가 포함",
-            value: ["챗봇 답변 내용 업데이트", "문의·예약 현황 월간 요약"],
+            value: [
+              "AI 검색용 브랜드 정보 세팅",
+              "문의·예약 현황 월간 요약",
+              "브랜드 가이드에 맞춘 배너·SNS 이미지 월 1건",
+            ],
           },
           { label: "점검", value: "접속 장애·오류 정기 점검" },
-          { label: "장애 대응", value: "우선 대응" },
+          {
+            label: "장애 대응",
+            value: ["우선 대응", "영업일 12시간 이내 접수 확인", "주문·결제 오류 우선 확인"],
+          },
           { label: "수정", value: "월 3회", emphasis: "월" },
         ],
       },
       {
         name: "Care Plus",
-        price: "20만",
+        price: "30만",
         priceUnit: "원 / 월",
         badge: "프로 구축 고객 전용",
         includes: "Care Standard 전체 포함 +",
@@ -105,12 +128,15 @@ export const PRICING_TABS: PricingTab[] = [
             label: "추가 포함",
             value: [
               "광고 통계 리포트",
-              "광고소재 제작 (월 횟수는 상담 후 결정)",
-              "AI 검색 언급 여부 월간 점검",
+              "광고소재 제작 월 2건 (Standard의 배너·SNS 이미지 월 1건 포함)",
+              "AI(ChatGPT) 검색 언급 여부 월간 점검",
             ],
           },
           { label: "성과 점검", value: "월간 리포트 기반 개선 제안" },
-          { label: "장애 대응", value: "최우선 대응" },
+          {
+            label: "장애 대응",
+            value: ["최우선 대응", "영업일 4시간 이내 접수 확인", "주문·결제 오류 최우선 확인"],
+          },
           { label: "수정", value: "월 5회", emphasis: "월" },
         ],
       },
