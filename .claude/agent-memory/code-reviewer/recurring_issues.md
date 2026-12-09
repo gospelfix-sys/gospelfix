@@ -112,6 +112,8 @@ type: feedback
 
 - 후속(2026-12-07): `ui/HighlightMark`(HighlightMark/HighlightedText) 도입 리뷰 APPROVED(조건부). `HighlightedText`는 구간 미발견 시 원문 폴백, 바깥 `motion.mark`가 whileInView 트리거. 잔여 Minor: `PricingSection.EmphasizedText`와 indexOf+slice 로직 중복, "선착순 10곳" 문구가 `LAYER_OPEN_SPECIAL.total`과 별개 하드코딩(드리프트 위험).
 
+- 후속(2026-12-09): Care 15/20/30만·2년 10% 할인 개편 리뷰. 가격↔chatFlow 라벨·할인 계산(13.5/18/27)은 일치. 지적: "AI(ChatGPT)에 브랜드 등록"은 실제로 존재하지 않는 절차를 암시(작업 표현이어도 사실성 근거 필요), `LayerIncluded`에서 "무료" 알약만 빼고 섹션 제목("모든 패키지에 무료로 포함")·"49만 원 상당"(23studio 복제)은 그대로 남아 메시지 모순. 카피 변경 리뷰 때는 알약·배지 같은 부분 삭제가 섹션 제목·주석과 어긋나는지 본다.
+
 ## B. 아키텍처 메모
 
 ### BFF 데이터 흐름
