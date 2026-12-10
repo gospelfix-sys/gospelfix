@@ -15,7 +15,13 @@ export interface PricingPlan {
   // 값이 없는 항목은 카드에서 생략한다
   // 배열이면 항목마다 한 줄씩 표시한다
   // emphasis는 value 안에서 굵게 강조할 부분 문자열(문자열 value에만 적용)
-  features: { label: string; value: string | string[]; emphasis?: string }[];
+  // extraEditPrices는 true면 마지막 줄 옆에 초과 수정 단가 팝업 버튼을 붙인다
+  features: {
+    label: string;
+    value: string | string[];
+    emphasis?: string;
+    extraEditPrices?: boolean;
+  }[];
 }
 
 export interface PricingTab {
@@ -30,6 +36,19 @@ export interface PricingTab {
   // 카드 아래에 작게 붙이는 기준 안내. 항목마다 한 줄씩 표시한다
   footnotes?: string[];
 }
+
+export interface ExtraEditPrice {
+  type: string;
+  price: string;
+}
+
+// 월 수정 횟수를 넘겼을 때의 건당 단가. 유지보수 카드 "수정" 항목의 단가 보기 팝업에서 보여준다
+export const EXTRA_EDIT_PRICES: ExtraEditPrice[] = [
+  { type: "텍스트·이미지 교체 (기본 1회 기준)", price: "3만 원" },
+  { type: "레이아웃 조정·섹션 단위 수정", price: "5만 원~ (견적)" },
+  { type: "긴급 수정 (당일 접수·우선 착수 · 텍스트·이미지 교체 기준)", price: "4만 5천 원" },
+  { type: "신규 페이지·기능 추가", price: "별도 견적" },
+];
 
 export const PRICING_TABS: PricingTab[] = [
   {
@@ -77,6 +96,8 @@ export const PRICING_TABS: PricingTab[] = [
       "장애 대응 시간은 영업일 기준 접수 확인 시간이며, 해결 시간을 보장하는 것은 아닙니다.",
       "수정 1회는 텍스트·이미지 교체 기준입니다. 페이지 신규 제작이나 기능 추가는 별도 견적입니다.",
       "남은 수정 횟수와 소재 제작 건수는 다음 달로 이월되지 않습니다.",
+      "월 수정 횟수를 넘는 추가 수정은 건당 단가로 청구되며, 작업 범위에 따라 견적이 달라질 수 있습니다. 긴급 수정은 당일 접수·우선 착수를 뜻하며 당일 처리를 보장하지는 않습니다.",
+      "프로모션 콘텐츠 1건은 상세페이지 1페이지, 이벤트 페이지 1개, 배너·이미지 1종 기준이며, 초과 분량은 별도 견적입니다.",
     ],
     plans: [
       {
@@ -90,7 +111,12 @@ export const PRICING_TABS: PricingTab[] = [
             label: "장애 대응",
             value: ["접수 순서대로 대응", "영업일 24시간 이내 접수 확인"],
           },
-          { label: "수정", value: "월 2회", emphasis: "월" },
+          {
+            label: "수정",
+            value: ["월 2회", "초과 시 건당 추가"],
+            emphasis: "월",
+            extraEditPrices: true,
+          },
         ],
       },
       {
@@ -105,16 +131,21 @@ export const PRICING_TABS: PricingTab[] = [
             label: "추가 포함",
             value: [
               "AI 검색용 브랜드 정보 세팅",
-              "문의·예약 현황 월간 요약",
-              "브랜드 가이드에 맞춘 배너·SNS 이미지 월 1건",
+              "브랜드 가이드에 맞춘 프로모션 콘텐츠 디자인 월 1건",
+              "(배너·SNS 이미지·이벤트 페이지·상세페이지 중 택 1)",
             ],
           },
-          { label: "점검", value: "접속 장애·오류 정기 점검" },
+          { label: "점검", value: ["접속 장애·오류 정기 점검", "월간 요약"] },
           {
             label: "장애 대응",
             value: ["우선 대응", "영업일 12시간 이내 접수 확인", "주문·결제 오류 우선 확인"],
           },
-          { label: "수정", value: "월 3회", emphasis: "월" },
+          {
+            label: "수정",
+            value: ["월 3회", "초과 시 건당 추가"],
+            emphasis: "월",
+            extraEditPrices: true,
+          },
         ],
       },
       {
@@ -128,7 +159,9 @@ export const PRICING_TABS: PricingTab[] = [
             label: "추가 포함",
             value: [
               "광고 통계 리포트",
-              "광고소재 제작 월 2건 (Standard의 배너·SNS 이미지 월 1건 포함)",
+              "광고소재·프로모션 콘텐츠 디자인 월 2건",
+              "(Standard의 월 1건 포함)",
+              "시즌별 기획전·신규 캠페인 페이지 제작 분기 1회",
               "AI(ChatGPT) 검색 언급 여부 월간 점검",
             ],
           },
@@ -137,7 +170,12 @@ export const PRICING_TABS: PricingTab[] = [
             label: "장애 대응",
             value: ["최우선 대응", "영업일 4시간 이내 접수 확인", "주문·결제 오류 최우선 확인"],
           },
-          { label: "수정", value: "월 5회", emphasis: "월" },
+          {
+            label: "수정",
+            value: ["월 5회", "초과 시 건당 추가"],
+            emphasis: "월",
+            extraEditPrices: true,
+          },
         ],
       },
     ],
