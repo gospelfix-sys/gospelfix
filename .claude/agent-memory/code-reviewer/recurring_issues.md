@@ -114,6 +114,8 @@ type: feedback
 
 - 후속(2026-12-09): Care 15/20/30만·2년 10% 할인 개편 리뷰. 가격↔chatFlow 라벨·할인 계산(13.5/18/27)은 일치. 지적: "AI(ChatGPT)에 브랜드 등록"은 실제로 존재하지 않는 절차를 암시(작업 표현이어도 사실성 근거 필요), `LayerIncluded`에서 "무료" 알약만 빼고 섹션 제목("모든 패키지에 무료로 포함")·"49만 원 상당"(23studio 복제)은 그대로 남아 메시지 모순. 카피 변경 리뷰 때는 알약·배지 같은 부분 삭제가 섹션 제목·주석과 어긋나는지 본다.
 
+- 후속(2026-12-10): 초과 수정 단가 팝업(`ExtraEditPriceDialog`)·`PricingPlanCard`/`PricingPlanSlider` 분리 리뷰. 카드·footnote는 "초과 시 별도 견적"인데 팝업은 고정 단가(3만/4.5만 원)라 문구 모순, "당일 긴급 수정"은 이행 약속이라 사용자 확인 필요. 새 팝업·카드를 붙일 때는 기존 문구(카드 텍스트·footnotes·`layerContent.ts` FAQ)와 모순 여부를 grep으로 확인. `ui/badge`가 없어 `rounded-full bg-gf-orange(-bg) px-2 py-0.5` 알약 span이 3곳(LayerIncluded, PricingPlanCard x2) 반복 중. Swiper(overflow hidden) 안 카드의 큰 box-shadow는 잘린다. 모바일 Swiper와 데스크톱 그리드를 `md:hidden`/`hidden md:grid`로 둘 다 렌더하므로 카드·Dialog 인스턴스가 2벌이다(동작 문제 없음).
+
 ## B. 아키텍처 메모
 
 ### BFF 데이터 흐름
