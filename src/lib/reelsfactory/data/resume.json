@@ -35,18 +35,34 @@
     ],
     "figmaShots": [
       {
-        "src": "/reelsfactory/deartintsanta-figma-system.webp",
-        "alt": "Figma 디자인 시스템 보드. 로고, 아이콘, 컬러 팔레트, PC GNB, 버튼, 페이지네이션을 정리한 화면",
-        "caption": "화면을 그리기 전에 로고·컬러·GNB·버튼·페이지네이션부터 공통 기준으로 정리한 보드",
-        "width": 1800,
-        "height": 1269
+        "src": "/reelsfactory/deartintsanta-style-guide.webp",
+        "alt": "디어틴트산타 Identity Style Guide. 로고와 보이스, 컬러, 타이포그래피, 간격·라운드·레이아웃, 컴포넌트, Do & Don't, 브랜드 에센스를 7개 섹션으로 정리한 문서",
+        "caption": "브랜드의 고유한 아이덴티티를 살릴 수 있도록, 화면을 그리기 전에 로고·컬러·타이포·간격·컴포넌트·Do & Don't를 담은 스타일 가이드를 먼저 만든 문서",
+        "width": 1440,
+        "height": 3917
       },
       {
-        "src": "/reelsfactory/deartintsanta-figma-detail.webp",
-        "alt": "Figma 상세페이지 시안. PC 1920px과 모바일 375px 화면",
-        "caption": "PC(1920px)·모바일(375px) 상세페이지에서 할인 혜택과 장바구니·바로구매 동선을 고민한 시안",
-        "width": 1800,
-        "height": 1142
+        "src": "/reelsfactory/deartintsanta-pc-detail.webp",
+        "alt": "PC 상품상세 화면(1920px). 좌측 카테고리 메뉴, 상품 이미지, 가격과 할인율, 장바구니·바로구매·N pay 구매 버튼을 배치한 시안",
+        "caption": "PC(1920px) 상품상세. 이미지는 크게, 가격·할인율·구매 버튼은 한 화면 안에서 바로 닿도록 정리",
+        "width": 1920,
+        "height": 1359
+      },
+      {
+        "src": "/reelsfactory/deartintsanta-mo-detail.webp",
+        "alt": "모바일 상품상세 화면(375px). 상품 이미지, 가격과 할인율, INFO, 쿠폰 다운로드 버튼과 하단 고정 구매하기 버튼",
+        "caption": "모바일(375px) 상품상세. 스크롤 중에도 하단 고정 '구매하기' 버튼으로 구매 동선이 끊기지 않게 구성",
+        "width": 375,
+        "height": 1252,
+        "device": "mobile"
+      },
+      {
+        "src": "/reelsfactory/deartintsanta-mo-option-sheet.webp",
+        "alt": "모바일 옵션 선택 바텀시트(375px). 수량 조절, 총 상품금액, 장바구니·바로구매, N pay 구매, 옵션 선택 닫기 버튼",
+        "caption": "모바일(375px) 옵션 바텀시트. 수량·총 금액·장바구니·바로구매를 한 시트에 모으고 닫기 버튼으로 마무리",
+        "width": 375,
+        "height": 812,
+        "device": "mobile"
       }
     ],
     "links": [

@@ -31,6 +31,8 @@ export interface FeaturedFigmaShot {
   /** next/image가 레이아웃 시프트 없이 비율을 잡도록 원본 픽셀 크기를 적는다 */
   width: number;
   height: number;
+  /** "mobile"이면 375px 화면이라 확대하지 않고 다른 모바일 시안과 나란히 둔다. JSON import라 리터럴 유니온으로 못 좁힌다 */
+  device?: string;
 }
 
 /** 최상단 대표 프로젝트. 공고의 "대표 프로젝트 3칸" 형식을 따른다. 값이 없는 항목은 그리지 않는다 */

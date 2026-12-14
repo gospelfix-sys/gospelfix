@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import type { WorkProject } from "@/types/reelsfactory.types";
+import type { FeaturedFigmaShot, WorkProject } from "@/types/reelsfactory.types";
 import { FEATURED_PROJECT } from "@/lib/reelsfactory/resumeContent";
 import SectionShell, { FOCUS_RING, TONE_CLASSES } from "@/components/reelsfactory/SectionShell";
 import SectionTitle from "@/components/reelsfactory/SectionTitle";
@@ -21,6 +21,36 @@ const BLOCKS = [
   { key: "result", title: "결과와 배운 점" },
 ] as const;
 
+interface FigmaShotFigureProps {
+  shot: FeaturedFigmaShot;
+  sizes: string;
+}
+
+function FigmaShotFigure({ shot, sizes }: FigmaShotFigureProps) {
+  return (
+    <figure className="flex flex-col gap-3">
+      {/* 화면 속 글씨가 작아서 원본 크기로 볼 수 있게 새 탭으로 연다 */}
+      <a
+        href={shot.src}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={cn("block overflow-hidden border", tone.rule, FOCUS_RING)}
+      >
+        <Image
+          src={shot.src}
+          alt={shot.alt}
+          width={shot.width}
+          height={shot.height}
+          sizes={sizes}
+          className="h-auto w-full"
+        />
+        <span className="sr-only"> (원본 이미지 새 탭에서 열림)</span>
+      </a>
+      <figcaption className={cn("text-sm leading-relaxed", tone.muted)}>{shot.caption}</figcaption>
+    </figure>
+  );
+}
+
 export default function FeaturedProjectSection({ work }: FeaturedProjectSectionProps) {
   const links = [
     ...(work.siteUrl ? [{ label: "쇼핑몰 보기", href: work.siteUrl }] : []),
@@ -28,6 +58,8 @@ export default function FeaturedProjectSection({ work }: FeaturedProjectSectionP
     ...(FEATURED_PROJECT.links ?? []),
   ];
   const figmaShots = FEATURED_PROJECT.figmaShots ?? [];
+  const wideShots = figmaShots.filter((shot) => shot.device !== "mobile");
+  const mobileShots = figmaShots.filter((shot) => shot.device === "mobile");
 
   return (
     // 바로 아래 More Work와 같은 배경이라 맞닿는 쪽 여백을 줄여 한 덩어리로 읽히게 한다
@@ -44,7 +76,8 @@ export default function FeaturedProjectSection({ work }: FeaturedProjectSectionP
           </RevealGroup>
         </div>
 
-        <RevealGroup className="flex max-w-2xl flex-col gap-10">
+        {/* Figma 시안이 길어 그룹 높이가 화면을 훨씬 넘으므로 한 픽셀만 보여도 시작하게 한다 */}
+        <RevealGroup amount="some" className="flex max-w-2xl flex-col gap-10">
           <RevealItem className="flex flex-col gap-2">
             {/* 영문·한글 이름을 한 줄에 두되, 좁은 화면에서는 줄바꿈되게 한다 */}
             <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
@@ -77,33 +110,22 @@ export default function FeaturedProjectSection({ work }: FeaturedProjectSectionP
             <RevealItem className={cn("flex flex-col gap-4 border-t pt-4", tone.rule)}>
               <h3 className="text-xl font-medium text-inherit">Figma에서 UX/UI를 고민한 흔적</h3>
               <ul className="flex flex-col gap-8">
-                {figmaShots.map((shot) => (
+                {wideShots.map((shot) => (
                   <li key={shot.src}>
-                    <figure className="flex flex-col gap-3">
-                      {/* 화면 속 글씨가 작아서 원본 크기로 볼 수 있게 새 탭으로 연다 */}
-                      <a
-                        href={shot.src}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={cn("block overflow-hidden border", tone.rule, FOCUS_RING)}
-                      >
-                        <Image
-                          src={shot.src}
-                          alt={shot.alt}
-                          width={shot.width}
-                          height={shot.height}
-                          sizes="(min-width: 1024px) 672px, 100vw"
-                          className="h-auto w-full"
-                        />
-                        <span className="sr-only"> (원본 이미지 새 탭에서 열림)</span>
-                      </a>
-                      <figcaption className={cn("text-sm leading-relaxed", tone.muted)}>
-                        {shot.caption}
-                      </figcaption>
-                    </figure>
+                    <FigmaShotFigure shot={shot} sizes="(min-width: 1024px) 672px, 100vw" />
                   </li>
                 ))}
               </ul>
+              {/* 375px 모바일 화면은 한 칸에 꽉 채우면 흐려지니 두 장을 나란히 둔다 */}
+              {mobileShots.length > 0 && (
+                <ul className="grid grid-cols-1 gap-8 sm:grid-cols-2">
+                  {mobileShots.map((shot) => (
+                    <li key={shot.src}>
+                      <FigmaShotFigure shot={shot} sizes="(min-width: 1024px) 328px, 50vw" />
+                    </li>
+                  ))}
+                </ul>
+              )}
             </RevealItem>
           )}
 

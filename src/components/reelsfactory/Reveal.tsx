@@ -29,12 +29,14 @@ interface RevealGroupProps {
   className?: string;
   /** 첫 자식이 움직이기 전 대기. 같은 화면에서 앞선 묶음 뒤에 이어지게 할 때만 늘린다 */
   delay?: number;
+  /** 화면에 보여야 시작하는 비율. 그룹이 화면보다 훨씬 길면 기본 20%를 못 채우므로 "some"(한 픽셀)으로 낮춘다 */
+  amount?: "some";
   children: ReactNode;
 }
 
 // 화면에 들어오면 한 번만, 자식 RevealItem을 순서대로 띄우는 stagger 컨테이너.
 // 섹션 파일은 서버 컴포넌트로 두고 움직이는 경계만 이 클라이언트 컴포넌트로 내린다.
-export function RevealGroup({ as = "div", className, delay, children }: RevealGroupProps) {
+export function RevealGroup({ as = "div", className, delay, amount, children }: RevealGroupProps) {
   const Tag = MOTION_TAGS[as];
   const variants: Variants =
     delay === undefined
@@ -49,7 +51,7 @@ export function RevealGroup({ as = "div", className, delay, children }: RevealGr
       variants={variants}
       initial="hidden"
       whileInView="shown"
-      viewport={REVEAL_VIEWPORT}
+      viewport={amount ? { ...REVEAL_VIEWPORT, amount } : REVEAL_VIEWPORT}
       className={className}
     >
       {children}

@@ -8,7 +8,8 @@ const REVEAL_TRANSITION = { duration: 0.35, ease: "easeOut" } satisfies Transiti
 export const REVEAL_STAGGER = 0.07;
 export const REVEAL_DELAY = 0.05;
 
-// 본문 묶음은 20%만 보여도 시작한다. 긴 목록이 화면보다 커도 트리거가 걸리게 낮게 잡았다.
+// 본문 묶음은 20%만 보여도 시작한다. 그룹이 화면 높이의 5배를 넘으면 20%도 못 채우니,
+// 그럴 때는 RevealGroup의 amount="some"을 쓴다.
 export const REVEAL_VIEWPORT = { once: true, amount: 0.2 } as const;
 
 export const REVEAL_CONTAINER_VARIANTS: Variants = {
