@@ -1,5 +1,4 @@
 import { ABOUT_HEADLINE, ABOUT_PARAGRAPHS } from "@/lib/reelsfactory/resumeContent";
-import HarnessDiagram from "@/components/reelsfactory/HarnessDiagram";
 import SectionShell, { TONE_CLASSES } from "@/components/reelsfactory/SectionShell";
 import SectionTitle from "@/components/reelsfactory/SectionTitle";
 import { cn } from "@/lib/utils";
@@ -39,9 +38,6 @@ export default function AboutSection() {
               </RevealItem>
             ))}
           </div>
-          <RevealItem as="div">
-            <HarnessDiagram />
-          </RevealItem>
         </RevealGroup>
       </div>
     </SectionShell>
