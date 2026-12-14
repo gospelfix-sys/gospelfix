@@ -166,5 +166,5 @@ export const LAYER_FAQ_ITEMS: LayerFaqItem[] = [
 // 오픈 특가 선착순 현황. 접수가 차면 remaining만 고친다 (실시간 집계가 아니라 수동 관리 값)
 export const LAYER_OPEN_SPECIAL = {
   total: 10,
-  remaining: 7,
+  remaining: 6,
 };
