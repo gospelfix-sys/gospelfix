@@ -16,4 +16,6 @@ metadata:
 
 4. 2026-12-07 가격표 caption(PricingSection)에도 같은 강조를 적용했다. 데이터에 선택 필드(`highlight`/`captionHighlight`) + 공용 `HighlightedText`로 구간만 감싸는 방식으로 통일했다. 가격표는 탭 전환 때 caption이 다시 마운트되므로 "구축" 탭으로 돌아올 때마다 띠가 다시 칠해진다. 내용이 바뀌어 새로 보이는 것이니 의도된 동작으로 두었다.
 
+5. (같은 날 마퀴로 교체되어 TestimonialsReveal은 삭제됨 — [[marquee-pitfalls]]) 2026-12-15 /layer 후기 카드(TestimonialsReveal) reveal도 같은 이유로 자체 `MotionConfig reducedMotion="user"`를 둔다. reelsfactory `Reveal.tsx`는 도메인 간 import가 어색해 재사용하지 않고 marketing 쪽에 작은 클라이언트 래퍼를 따로 뒀다. 세 번째 사용처가 생기면 `ui/`로 승격을 검토할 것. 검증 함정: cms.api가 꺼져 있으면 /layer 전체가 포트폴리오 조회 에러로 렌더되지 않으므로, 임시 라우트에 섹션만 올려서 측정하고 측정 후 삭제했다.
+
 관련: [[reelsfactory-motion]], [[home-layer-motion]], [[inline-text-rolling-pitfalls]]
