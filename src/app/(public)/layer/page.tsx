@@ -9,6 +9,7 @@ import { LayerFeatures } from "@/components/marketing/LayerFeatures";
 import { LayerIncluded } from "@/components/marketing/LayerIncluded";
 import { LayerPromise } from "@/components/marketing/LayerPromise";
 import { LayerQuality } from "@/components/marketing/LayerQuality";
+import { LayerTestimonials } from "@/components/marketing/LayerTestimonials";
 import { PricingSection } from "@/components/marketing/PricingSection";
 import PortfolioSwiper from "@/components/marketing/PortfolioSwiper";
 import { serverFetch } from "@/lib/serverFetch";
@@ -104,6 +105,9 @@ export default async function OfficialHomePage() {
           <p className="px-6 text-gf-gray2 text-sm">준비 중입니다.</p>
         )}
       </section>
+
+      {/* 고객 만족도 후기 */}
+      <LayerTestimonials />
 
       {/* 가격 — 구축/유지보수 탭 */}
       <PricingSection />
