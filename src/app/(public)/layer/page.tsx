@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { HeroRollingWord } from "@/components/marketing/hero/HeroRollingWord";
-import { QuoteFloatingButton } from "@/components/marketing/QuoteFloatingButton";
 import { LayerClosingCta } from "@/components/marketing/LayerClosingCta";
 import { LayerCompare } from "@/components/marketing/LayerCompare";
 import { LayerFaq } from "@/components/marketing/LayerFaq";
 import { LayerFeatures } from "@/components/marketing/LayerFeatures";
+import { LayerFloatingCta } from "@/components/marketing/LayerFloatingCta";
 import { LayerIncluded } from "@/components/marketing/LayerIncluded";
 import { LayerPromise } from "@/components/marketing/LayerPromise";
 import { LayerQuality } from "@/components/marketing/LayerQuality";
@@ -123,7 +123,7 @@ export default async function OfficialHomePage() {
 
       {/* 마감 CTA */}
       <LayerClosingCta />
-      <QuoteFloatingButton />
+      <LayerFloatingCta />
     </div>
   );
 }

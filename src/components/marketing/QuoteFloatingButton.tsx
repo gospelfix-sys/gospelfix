@@ -8,6 +8,7 @@ import type { Transition, Variants } from "motion/react";
 import { Button } from "@/components/ui/button";
 import {
   PANEL_ENTER_TRANSITION,
+  PANEL_EXIT_TRANSITION,
   PRESS_SCALE,
   PRESS_TRANSITION,
 } from "@/components/ui/motionPresets";
@@ -32,7 +33,12 @@ function getTodayKey() {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 
-export function QuoteFloatingButton() {
+interface QuoteFloatingButtonProps {
+  // 하단 고정 바 등에 가리지 않도록 카드를 위로 올릴 높이(px)
+  bottomOffset?: number;
+}
+
+export function QuoteFloatingButton({ bottomOffset = 0 }: QuoteFloatingButtonProps) {
   const [visible, setVisible] = useState<boolean | null>(null);
   const [chatOpen, setChatOpen] = useState(false);
   const consentStatus = useCookieConsent();
@@ -42,6 +48,20 @@ export function QuoteFloatingButton() {
     consentStatus === null && !COOKIE_BANNER_HIDDEN_PATHS.includes(pathname);
   // 움직임 감소 설정에서는 이동·스케일을 빼고 페이드만 남긴다.
   const shouldReduceMotion = useReducedMotion();
+  // 오프셋이 한 번이라도 바뀐 뒤에만 퇴장(easeIn) 타이밍을 쓴다. 첫 등장은 항상 감속 등장.
+  // (렌더 중 이전 props 비교로 상태를 맞추는 React 권장 패턴)
+  const [prevBottomOffset, setPrevBottomOffset] = useState(bottomOffset);
+  const [offsetChanged, setOffsetChanged] = useState(false);
+  if (prevBottomOffset !== bottomOffset) {
+    setPrevBottomOffset(bottomOffset);
+    setOffsetChanged(true);
+  }
+  // 하단 바가 오르내리는 것과 같은 PANEL 프리셋으로 맞물려 움직인다. 움직임 감소 시 즉시 이동
+  const offsetTransition = shouldReduceMotion
+    ? { duration: 0 }
+    : offsetChanged && bottomOffset === 0
+      ? PANEL_EXIT_TRANSITION
+      : PANEL_ENTER_TRANSITION;
 
   useEffect(() => {
     setVisible(window.localStorage.getItem(DISMISS_KEY) !== getTodayKey());
@@ -60,9 +80,11 @@ export function QuoteFloatingButton() {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={PANEL_ENTER_TRANSITION}
+      // 마운트 시점에 이미 오프셋이 있으면 그 위치 기준으로 등장해 y=16에서 튀어 오르지 않게 한다
+      initial={{ opacity: 0, y: -bottomOffset + (shouldReduceMotion ? 0 : 16) }}
+      // bottom 클래스는 정적이라 동적 px 값은 transform y로 올린다(인라인 style 금지)
+      animate={{ opacity: 1, y: -bottomOffset }}
+      transition={{ ...PANEL_ENTER_TRANSITION, y: offsetTransition }}
       className={cn(
         "fixed right-4 z-30 flex flex-col items-center gap-2 sm:bottom-[60px] sm:right-8",
         cookieBannerShown ? "bottom-36" : "bottom-4",
