@@ -25,6 +25,8 @@ export interface LayerCompareRow {
   label: string;
   generic: string;
   gospelfix: string;
+  // 표의 핵심 메시지라 가스펄픽스 칸을 크고 굵게 보여줄 행
+  emphasized?: boolean;
 }
 
 export const LAYER_COMPARE_ROWS: LayerCompareRow[] = [
@@ -32,6 +34,13 @@ export const LAYER_COMPARE_ROWS: LayerCompareRow[] = [
     label: "가격",
     generic: "홈페이지 하나에 수백만 원\n수정할 때마다 10만 원은 기본",
     gospelfix: "오픈 특가 베이직 10만 원·프로 20만 원(세전)을 사전 공개",
+    emphasized: true,
+  },
+  {
+    label: "브랜드 아이덴티티",
+    generic: "업체마다 다름",
+    gospelfix: "고유한 브랜드 아이덴티티를 정의하고 녹여냅니다",
+    emphasized: true,
   },
   {
     label: "퍼널 및 카피라이팅 기획",
@@ -190,7 +199,7 @@ export const LAYER_TESTIMONIALS: LayerTestimonial[] = [
       "처음 요청드린 내용을 꼼꼼하게 정리해서 확인해 주셔서 소통이 편했습니다. 약속한 일정에 맞춰 결과물을 받아볼 수 있었고, 완성된 홈페이지도 만족스럽습니다. 업종 특성을 이해하고 제안해 주셔서 저희가 놓친 부분까지 챙길 수 있었습니다.",
     images: [
       {
-        src: "/portfolio/gopoomgyeok-thumb.png",
+        src: "/portfolio/gopoomgyeok-thumb.webp",
         alt: "고품격대패 홈페이지 작업 화면",
         focus: "center",
       },
@@ -206,11 +215,12 @@ export const LAYER_TESTIMONIALS: LayerTestimonial[] = [
       "수정 요청에도 꼼꼼하게 대응해 주셔서 믿고 맡길 수 있었습니다. 저희가 말로 설명하기 어려웠던 분위기까지 잘 살려 주셔서 결과물이 만족스럽습니다. 작업 방향도 미리 공유해 주셔서 진행 상황을 늘 알 수 있었습니다.",
     images: [
       {
-        src: "/portfolio/yezakeumak-thumb.png",
+        src: "/portfolio/yezakeumak-thumb.webp",
         alt: "예작음악 신문사 홈페이지 작업 화면",
         focus: "center",
       },
     ],
+    visitInfo: ["홈페이지 제작"],
     keywords: ["수정 대응이 꼼꼼해요", "분위기를 잘 살려요"],
   },
   {
@@ -221,12 +231,12 @@ export const LAYER_TESTIMONIALS: LayerTestimonial[] = [
       "진행 과정을 중간중간 공유해 주셔서 불안하지 않았습니다. 결과물이 기대했던 느낌과 잘 맞아서 만족하고, 다음에 필요한 작업이 생기면 다시 의뢰할 생각입니다. 브랜드 분위기를 살리면서도 보기 편하게 구성해 주신 점이 특히 좋았습니다.",
     images: [
       {
-        src: "/portfolio/deartintsanta-thumb.png",
-        alt: "디어틴트산타 홈페이지 메인 화면",
+        src: "/portfolio/deartintsanta-thumb.webp",
+        alt: "디어틴트산타 쇼핑몰 메인 화면",
         focus: "center",
       },
     ],
-    visitInfo: ["홈페이지 제작"],
+    visitInfo: ["쇼핑몰 제작"],
     keywords: ["진행 공유가 잘돼요", "결과물이 만족스러워요", "재의뢰하고 싶어요"],
   },
   {
@@ -235,7 +245,14 @@ export const LAYER_TESTIMONIALS: LayerTestimonial[] = [
     role: "대표",
     quote:
       "일정도 잘 지켜 주셨고 궁금한 점은 바로바로 답해 주셔서 편하게 진행했습니다. 처음 해 보는 작업이라 걱정이 많았는데 차근차근 안내해 주셔서 안심하고 맡길 수 있었습니다. 다만 전문 용어는 조금 더 쉽게 풀어 설명해 주셨으면 하는 아쉬움이 있었습니다.",
-    // images: 부터 작업 화면 파일을 받으면 public/ 아래에 두고 { src, alt } 형태로 추가한다
+    images: [
+      {
+        src: "/portfolio/buter-thumb.webp",
+        alt: "부터 쇼핑몰 메인 화면",
+        focus: "center",
+      },
+    ],
+    visitInfo: ["쇼핑몰 제작"],
     keywords: ["일정을 잘 지켜요", "답변이 빨라요", "차근차근 안내해요"],
   },
 ];

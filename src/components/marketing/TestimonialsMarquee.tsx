@@ -10,6 +10,7 @@ import {
   useReducedMotion,
   type AnimationPlaybackControls,
   type Transition,
+  type Variants,
 } from "motion/react";
 import { cn } from "@/lib/utils";
 
@@ -28,9 +29,30 @@ const HOVER_STOP_TRANSITION = { duration: 0.15, ease: "easeOut" } satisfies Tran
 const HOVER_RESUME_TRANSITION = { duration: 0.4, ease: "easeIn" } satisfies Transition;
 const MIN_SPEED = 0.001;
 
-// 섹션 전체 진입 페이드. 카드가 계속 흐르므로 카드별 stagger 없이 묶음 하나로만 올린다
-const REVEAL_TRANSITION = { duration: 0.4, ease: "easeOut" } satisfies Transition;
+// 섹션 진입: 제목 → 1줄 → 2줄 순으로 한 번만 올린다. 카드는 계속 흐르며 가장자리에서 새로 들어오므로
+// 카드·칩 단위 stagger는 두지 않는다(들어올 때마다 따로 움직여 시선이 흩어진다).
+// 값은 /reelsfactory reveal(y 16, 0.35s, 간격 0.07)과 맞춰 전체 약 0.5초 안에 끝난다.
 const REVEAL_VIEWPORT = { once: true, amount: 0.2 } as const;
+const REVEAL_GROUP_VARIANTS = {
+  hidden: {},
+  shown: { transition: { staggerChildren: 0.07 } },
+} satisfies Variants;
+const REVEAL_ITEM_VARIANTS = {
+  hidden: { opacity: 0, y: 16 },
+  shown: { opacity: 1, y: 0, transition: { duration: 0.35, ease: "easeOut" } },
+} satisfies Variants;
+
+// 카드 호버: 살짝 떠오르고 그림자가 짙어진다. box-shadow 자체를 트윈하면 매 프레임 다시 칠하므로
+// 그림자를 깐 레이어의 opacity만 바꾼다. 같은 rest/hover 키를 카드 안 썸네일(LayerTestimonials)이 이어받는다.
+const CARD_HOVER_TRANSITION = { duration: 0.2, ease: "easeOut" } satisfies Transition;
+const CARD_LIFT_VARIANTS = {
+  rest: { y: 0, transition: CARD_HOVER_TRANSITION },
+  hover: { y: -4, transition: CARD_HOVER_TRANSITION },
+} satisfies Variants;
+const CARD_SHADOW_VARIANTS = {
+  rest: { opacity: 0, transition: CARD_HOVER_TRANSITION },
+  hover: { opacity: 1, transition: CARD_HOVER_TRANSITION },
+} satisfies Variants;
 
 interface MarqueeRowProps {
   cards: ReactNode[];
@@ -92,25 +114,41 @@ function MarqueeRow({ cards, duration, running, hovered, className }: MarqueeRow
     return () => tween.stop();
   }, [hovered]);
 
+  // 줄 등장(y)은 바깥 래퍼, 흐름(x)은 트랙, 호버(y)는 카드 래퍼로 transform을 요소마다 나눠 서로 덮어쓰지 않는다
   return (
-    <div className={className}>
+    <motion.div variants={REVEAL_ITEM_VARIANTS} className={className}>
       <div ref={scope} className="flex w-max">
         {Array.from({ length: COPIES }, (_, copy) => (
           // 첫 묶음만 원본으로 읽히고, 이어 붙인 복제 묶음은 보조기기에서 숨긴다(카드 안에 포커스 요소 없음)
           <div key={copy} aria-hidden={copy > 0 || undefined} className="flex shrink-0 gap-4 pr-4">
             {cards.map((card, index) => (
-              <div key={index} className="flex w-[320px] shrink-0 sm:w-[464px]">
+              // whileHover는 터치에서 발생하지 않아 모바일에서 떠 있는 채로 남지 않는다
+              <motion.div
+                key={index}
+                variants={CARD_LIFT_VARIANTS}
+                initial="rest"
+                animate="rest"
+                whileHover="hover"
+                className="relative isolate flex w-[320px] shrink-0 sm:w-[464px]"
+              >
+                <motion.span
+                  aria-hidden
+                  variants={CARD_SHADOW_VARIANTS}
+                  className="pointer-events-none absolute inset-0 -z-10 rounded-2xl shadow-[0_14px_30px_-14px_rgba(17,17,17,0.28)]"
+                />
                 {card}
-              </div>
+              </motion.div>
             ))}
           </div>
         ))}
       </div>
-    </div>
+    </motion.div>
   );
 }
 
 interface TestimonialsMarqueeProps {
+  // 서버에서 그린 섹션 머리말. 마퀴 줄과 한 순서로 등장시키려고 같은 reveal 그룹 안에 둔다
+  header: ReactNode;
   // 서버에서 그린 후기 카드(원본 순서). 짝수·홀수 번째로 두 줄에 나눈다
   cards: ReactNode[];
 }
@@ -119,7 +157,7 @@ interface TestimonialsMarqueeProps {
 // /layer는 LayerShell 밖이라 상위 MotionConfig가 없어 여기서 움직임 감소 설정을 직접 따른다.
 // 움직임 감소는 서버가 알 수 없으므로 JS 분기 대신 motion-safe/motion-reduce CSS로 마퀴와 정적
 // 그리드를 바꿔 끼운다(hydration 불일치 없음).
-export function TestimonialsMarquee({ cards }: TestimonialsMarqueeProps) {
+export function TestimonialsMarquee({ header, cards }: TestimonialsMarqueeProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const inView = useInView(rootRef, { margin: "100px 0px" });
   const [hovered, setHovered] = useState(false);
@@ -145,20 +183,23 @@ export function TestimonialsMarquee({ cards }: TestimonialsMarqueeProps) {
 
   return (
     <MotionConfig reducedMotion="user">
+      {/* 트리거는 변형 없는 바깥 래퍼가 맡고(움직이는 자식을 재면 관측이 흔들린다), 자식이 variants로 이어받는다 */}
       <motion.div
         ref={rootRef}
-        initial={{ opacity: 0, y: 14 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        variants={REVEAL_GROUP_VARIANTS}
+        initial="hidden"
+        whileInView="shown"
         viewport={REVEAL_VIEWPORT}
-        transition={REVEAL_TRANSITION}
       >
-        {/* 두 줄 사이 간격과 양 끝 페이드까지 이 래퍼 안이라, 영역 어디에 올려도 정지가 유지된다 */}
+        <motion.div variants={REVEAL_ITEM_VARIANTS}>{header}</motion.div>
+        {/* 두 줄 사이 간격과 양 끝 페이드까지 이 래퍼 안이라, 영역 어디에 올려도 정지가 유지된다.
+            -my-4 py-4: 떠오른 카드와 그림자가 overflow-hidden에 잘리지 않을 여유(바깥 레이아웃은 그대로) */}
         <div
           onPointerEnter={handlePointerHover}
           onPointerMove={handlePointerHover}
           onPointerLeave={() => setHovered(false)}
           onPointerCancel={() => setHovered(false)}
-          className="flex flex-col gap-4 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)] motion-reduce:hidden"
+          className="-my-4 flex flex-col gap-4 overflow-hidden py-4 [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)] motion-reduce:hidden"
         >
           {rows.map((rowCards, rowIndex) => (
             <MarqueeRow
@@ -172,9 +213,12 @@ export function TestimonialsMarquee({ cards }: TestimonialsMarqueeProps) {
             />
           ))}
         </div>
-        <div className="mx-auto hidden max-w-5xl gap-4 px-6 motion-reduce:grid sm:grid-cols-2">
+        <motion.div
+          variants={REVEAL_ITEM_VARIANTS}
+          className="mx-auto hidden max-w-5xl gap-4 px-6 motion-reduce:grid sm:grid-cols-2"
+        >
           {cards}
-        </div>
+        </motion.div>
       </motion.div>
     </MotionConfig>
   );

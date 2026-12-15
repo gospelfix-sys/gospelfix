@@ -38,8 +38,8 @@ export function LayerCompare() {
                 <div
                   className={cn(
                     "flex items-center bg-gf-orange px-4 py-6 text-xs text-white sm:px-6 sm:text-base",
-                    // 첫 행은 이 표의 핵심 메시지라 크고 굵게
-                    index === 0 && "text-sm font-extrabold sm:text-xl",
+                    // 핵심 메시지 행은 크고 굵게
+                    row.emphasized && "text-sm font-extrabold sm:text-xl",
                     isLast ? "rounded-b-3xl" : "border-b border-white/25",
                   )}
                 >
