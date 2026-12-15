@@ -116,6 +116,8 @@ type: feedback
 
 - 후속(2026-12-10): 초과 수정 단가 팝업(`ExtraEditPriceDialog`)·`PricingPlanCard`/`PricingPlanSlider` 분리 리뷰. 카드·footnote는 "초과 시 별도 견적"인데 팝업은 고정 단가(3만/4.5만 원)라 문구 모순, "당일 긴급 수정"은 이행 약속이라 사용자 확인 필요. 새 팝업·카드를 붙일 때는 기존 문구(카드 텍스트·footnotes·`layerContent.ts` FAQ)와 모순 여부를 grep으로 확인. `ui/badge`가 없어 `rounded-full bg-gf-orange(-bg) px-2 py-0.5` 알약 span이 3곳(LayerIncluded, PricingPlanCard x2) 반복 중. Swiper(overflow hidden) 안 카드의 큰 box-shadow는 잘린다. 모바일 Swiper와 데스크톱 그리드를 `md:hidden`/`hidden md:grid`로 둘 다 렌더하므로 카드·Dialog 인스턴스가 2벌이다(동작 문제 없음).
 
+- 후속(2026-12-15): 후기 WebP·가격표 할인 모션·오픈특가 플로팅 바(`LayerFloatingCta`/`OpenSpecialBanner`) 리뷰 APPROVED(조건부). 위반 없음(style=/asChild/any/raw button 0). 잔여 Minor: "고유한 브랜드 아이덴티티를 정의하고 녹여냅니다" 문구가 pricingData(value+emphasis x2)·layerContent에 5회 리터럴 중복(emphasis는 value 부분 문자열이어야 해 드리프트 위험, 상수 추출 권장), chatFlow `SITE_LABEL_PRO`="홈페이지 (프로)"는 pricing 프로=쇼핑몰과 어긋남, `/layer`에 `QuoteChatModal`이 3곳(ClosingCta·FloatingCta·QuoteFloatingButton)에 독립 인스턴스, `LAYER_OPEN_SPECIAL.remaining` 수동값("N곳 남음" 근거 필요). Bash 없는 세션이라 tsc/lint 미실행.
+
 ## B. 아키텍처 메모
 
 ### BFF 데이터 흐름

@@ -19,4 +19,6 @@ metadata:
 5. 호버 정지 감속이 0.4초(약 9px 미끄러짐)면 사용자는 "호버해도 안 멈춘다"고 신고한다 — 정지는 0.15s easeOut(약 2px), 재개 0.4s easeIn으로 확정. Chrome은 포인터가 가만히 있어도 스크롤로 영역을 벗어나면 pointerleave, 돌아오면 스크롤이 끝난 뒤에야 pointerenter를 보낸다 → 화면 밖으로 나가면 호버가 풀렸다가 복귀 직후 잠깐 흐른 뒤 다시 선다(짧은 정지 시간으로 체감 최소화). 들어올 때 enter가 누락되는 경우(hydration 전 진입, blur 후 복귀)는 pointermove로 다시 켠다.
    **How to apply:** 호버 일시정지는 감속을 0.2초 이하로. Playwright MCP 브라우저는 다른 세션과 탭을 공유할 수 있으니(측정 중 URL이 바뀌었음) `page.context().newPage()`로 격리해서 측정하고, 편집 중 Fast Refresh 전체 리로드가 끼면 enter/leave가 같은 ms에 쌍으로 찍히니 안정된 뒤 재측정.
 
+6. 2026-12-15 카드 호버(y -4, 그림자 레이어 opacity, 썸네일 scale 1.03) 추가. 카드는 서버에서 그려 ReactNode로 넘기므로 썸네일은 서버 파일에서 `import * as motion from "motion/react-client"`로 그리고 variants(rest/hover)만 받는다. 클라이언트 모듈의 상수는 서버에서 값으로 import할 수 없어(클라이언트 참조가 됨) 키 이름을 주석으로 맞췄다. 클라이언트 카드 래퍼의 whileHover가 RSC 경계를 넘어 정상 전파됨을 측정으로 확인. 마퀴 컨테이너가 overflow-hidden이라 떠오름·그림자가 잘리지 않게 `-my-4 py-4`로 여유를 줬다. 카드·칩 단위 stagger는 카드가 가장자리에서 계속 들어오므로 넣지 않았다.
+
 관련: [[highlight-mark-inview]], [[inline-text-rolling-pitfalls]], [[quote-floating-cta-motion]]
