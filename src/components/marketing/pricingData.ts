@@ -3,6 +3,10 @@ export type PricingTabKey = "build" | "care";
 export interface PricingPlan {
   name: string;
   price: string;
+  // 할인 전 정가. 값이 있으면 현재가 위에 취소선으로 보여준다 (실제 정가와 일치해야 한다)
+  originalPrice?: string;
+  // 정가 대비 할인 폭을 알려 주는 강조 문구 (예: "70만 원 할인")
+  discountLabel?: string;
   // 구축은 일회성, 유지보수는 1~2년 계약에 월 단위로 납부해서 단위 문구를 플랜에서 들고 있는다
   priceUnit: string;
   recommended?: boolean;
@@ -60,26 +64,46 @@ export const PRICING_TABS: PricingTab[] = [
       {
         name: "베이직",
         price: "10만",
+        originalPrice: "80만",
+        discountLabel: "70만 원 할인",
         priceUnit: "원",
         badge: "오픈 특가 · 선착순 10곳",
-        tagline: "만든 그대로 보여주는 홈페이지",
+        tagline: "홈페이지 제작 · 만든 그대로 보여줍니다.",
         features: [
-          { label: "방식", value: "정적 웹사이트" },
+          {
+            label: "방식",
+            value: [
+              "홈페이지 (동적 웹사이트 · 인터랙션)",
+              "고유한 브랜드 아이덴티티를 정의하고 녹여냅니다",
+            ],
+            emphasis: "고유한 브랜드 아이덴티티를 정의하고 녹여냅니다",
+          },
           { label: "범위", value: "소개 · 문의 · 랜딩페이지" },
           { label: "제외", value: "DB, 로그인 기능 없음" },
+          { label: "수정", value: "2회 (초과 시 건당 추가)" },
         ],
       },
       {
         name: "프로",
         price: "20만",
+        originalPrice: "100만",
+        discountLabel: "80만 원 할인",
         priceUnit: "원",
         recommended: true,
         badge: "오픈 특가 · 선착순 10곳",
-        tagline: "방문자 데이터를 저장하고 관리합니다.",
+        tagline: "쇼핑몰 제작 · 방문자 데이터를 저장하고 관리합니다.",
         features: [
-          { label: "방식", value: "동적 웹사이트 · DB" },
-          { label: "범위", value: "소개 · 문의 · 랜딩페이지 +" },
-          { label: "추가 기능", value: "로그인, 커뮤니티, 댓글, 쇼핑몰 등 DB 기반 기능 구현 가능" },
+          {
+            label: "방식",
+            value: [
+              "쇼핑몰 (동적 웹사이트 · DB)",
+              "고유한 브랜드 아이덴티티를 정의하고 녹여냅니다",
+            ],
+            emphasis: "고유한 브랜드 아이덴티티를 정의하고 녹여냅니다",
+          },
+          { label: "범위", value: "소개 · 문의 · 랜딩페이지 + 쇼핑몰" },
+          { label: "추가 기능", value: "로그인, 커뮤니티, 댓글 등 DB 기반 기능 구현 가능" },
+          { label: "수정", value: "2회 (초과 시 건당 추가)" },
         ],
       },
     ],
