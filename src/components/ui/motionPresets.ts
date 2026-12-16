@@ -11,6 +11,10 @@ export const PANEL_EXIT_TRANSITION = { duration: 0.2, ease: "easeIn" } satisfies
 export const POPOVER_ENTER_TRANSITION = { duration: 0.2, ease: "easeOut" } satisfies Transition;
 export const POPOVER_EXIT_TRANSITION = { duration: 0.15, ease: "easeIn" } satisfies Transition;
 
+// 같은 자리에 겹친 두 요소가 교대할 때(위 요소만 사라지고 아래 요소가 드러남). 두 요소가 동시에
+// 선명하게 보이는 시간을 줄이려고 패널 등장보다 짧게 잡는다.
+export const CROSSFADE_TRANSITION = { duration: 0.18, ease: "easeInOut" } satisfies Transition;
+
 // 탭·프레스 즉각 피드백
 export const PRESS_TRANSITION = { duration: 0.15, ease: "easeOut" } satisfies Transition;
 export const PRESS_SCALE = 0.96;

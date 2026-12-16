@@ -172,6 +172,10 @@ export const LAYER_FAQ_ITEMS: LayerFaqItem[] = [
   },
 ];
 
+// 고객 후기 섹션 id. 서버 컴포넌트(LayerTestimonials)와 클라이언트(LayerFloatingCta)가 함께 쓰므로
+// "use client" 파일이 아닌 이곳에 둔다. 플로팅 바는 이 섹션이 보이는 동안 후기를 가리지 않게 숨는다
+export const LAYER_TESTIMONIALS_ID = "layer-testimonials";
+
 export interface LayerTestimonial {
   company: string;
   // 가운데 글자를 *로 가린 대표 이름

@@ -52,10 +52,34 @@ function digitRollVariants(digit: number): Variants {
 // 페이지 세션(새로고침 전까지)에서 처음 나타날 때 한 번만 연출한다
 let floatingIntroPlayed = false;
 
+// md 미만에서는 섹션 바가 세로로 쌓인 카드형이라, 가로 알약인 플로팅 바에서 모핑하면 내용 배치가
+// 통째로 바뀌어 어색하다. 그 폭에서는 합치지 않고 기존 슬라이드 퇴장을 쓴다
+const MERGE_MEDIA_QUERY = "(min-width: 768px)";
+
+// 하단 플로팅 바가 마감 CTA의 큰 바로 커지며 합쳐지는 연출을 쓸지. 플로팅 바(LayerFloatingCta)와
+// 섹션 바가 같은 기준을 봐야 하므로 여기 한 곳에 둔다. 움직임 감소 설정이면 쓰지 않는다.
+// 서버 렌더와 첫 클라이언트 렌더는 false로 맞춰 hydration 불일치를 피하고, 마운트 후 실제 값으로 바꾼다
+export function useOpenSpecialMergeEnabled() {
+  const shouldReduceMotion = useReducedMotion();
+  const [wide, setWide] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia(MERGE_MEDIA_QUERY);
+    const sync = () => setWide(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
+
+  return wide && !shouldReduceMotion;
+}
+
 interface OpenSpecialBannerProps {
   onChatOpen: () => void;
   // section: 마감 CTA 섹션 안의 큰 바, floating: 화면 하단에 고정되는 낮은 바
   variant?: OpenSpecialBannerVariant;
+  // 섹션 바가 플로팅 바와 합쳐지는 연출의 도착점인지(마감 CTA). 합쳐질 때는 스스로 등장하지 않는다
+  mergeTarget?: boolean;
   className?: string;
 }
 
@@ -63,10 +87,15 @@ interface OpenSpecialBannerProps {
 export function OpenSpecialBanner({
   onChatOpen,
   variant = "section",
+  mergeTarget = false,
   className,
 }: OpenSpecialBannerProps) {
   const isFloating = variant === "floating";
   const shouldReduceMotion = useReducedMotion();
+  const mergeEnabled = useOpenSpecialMergeEnabled();
+  // 플로팅 바가 커져 이 자리에 내려앉는 경우, 바는 "원래 여기 있던 것"이어야 한다. 이미 플로팅 바에서
+  // 숫자 롤링을 본 뒤라 다시 굴리거나 아래에서 올라오지 않고 처음부터 최종 상태로 둔다
+  const isMergeTarget = !isFloating && mergeTarget && mergeEnabled;
   const digits = String(LAYER_OPEN_SPECIAL.remaining).padStart(3, "0").split("").map(Number);
   // 마운트 시점에 한 번만 판단해 고정한다(재생 도중 플래그가 바뀌어도 연출이 끊기지 않게)
   const [playFloatingIntro] = useState(() => !floatingIntroPlayed);
@@ -75,21 +104,26 @@ export function OpenSpecialBanner({
     if (isFloating) floatingIntroPlayed = true;
   }, [isFloating]);
 
-  // section: 뷰포트에 처음 들어올 때 한 번. floating: 첫 노출이면 마운트 즉시, 이후엔 연출 없이 최종 상태
+  // section: 뷰포트에 처음 들어올 때 한 번. floating: 첫 노출이면 마운트 즉시, 이후엔 연출 없이 최종 상태.
+  // 합쳐지는 도착점: 처음부터 최종 상태(드러내는 일은 LayerFloatingCta가 래퍼 opacity로 맡는다)
   const revealProps: HTMLMotionProps<"div"> = isFloating
     ? { initial: playFloatingIntro ? "hidden" : false, animate: "shown" }
-    : {
-        variants: SECTION_ROOT_VARIANTS,
-        initial: "hidden",
-        whileInView: "shown",
-        viewport: { once: true, amount: 0.4 },
-      };
+    : isMergeTarget
+      ? { variants: SECTION_ROOT_VARIANTS, initial: false, animate: "shown" }
+      : {
+          variants: SECTION_ROOT_VARIANTS,
+          initial: "hidden",
+          whileInView: "shown",
+          viewport: { once: true, amount: 0.4 },
+        };
 
   return (
     // /layer에는 공용 MotionConfig가 없다. 움직임 감소 설정이면 숫자 롤링·화살표·섹션 이동이 즉시
     // 최종 값으로 바뀌고 섹션의 opacity 페이드만 남는다(variants가 같아 hydration 불일치도 없음)
     <MotionConfig reducedMotion="user">
       <motion.div
+        // 합치기 여부는 마운트 뒤에야 알 수 있어(서버는 항상 false) 바뀌면 새로 마운트해 initial을 다시 적용한다
+        key={isMergeTarget ? "merge-target" : "self-reveal"}
         {...revealProps}
         className={cn(
           "bg-gf-orange text-white shadow-xl",

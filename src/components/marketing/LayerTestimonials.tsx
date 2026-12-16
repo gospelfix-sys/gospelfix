@@ -2,7 +2,7 @@ import Image from "next/image";
 import * as motion from "motion/react-client";
 import type { Variants } from "motion/react";
 import { LayerSectionHeader } from "@/components/marketing/LayerSectionHeader";
-import { LAYER_TESTIMONIALS } from "@/components/marketing/layerContent";
+import { LAYER_TESTIMONIALS, LAYER_TESTIMONIALS_ID } from "@/components/marketing/layerContent";
 import { TestimonialsMarquee } from "@/components/marketing/TestimonialsMarquee";
 import { cn } from "@/lib/utils";
 
@@ -81,7 +81,7 @@ export function LayerTestimonials() {
   });
 
   return (
-    <section className="overflow-hidden bg-gf-bg pt-20 pb-24">
+    <section id={LAYER_TESTIMONIALS_ID} className="overflow-hidden bg-gf-bg pt-20 pb-24">
       <TestimonialsMarquee
         header={
           <div className="mx-auto max-w-5xl px-6">
