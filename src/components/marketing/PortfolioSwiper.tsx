@@ -54,10 +54,13 @@ export default function PortfolioSwiper({ portfolios }: Props) {
           return (
             <div key={item.id} className="flex flex-col gap-8 py-16 first:pt-0">
               {/* 프로젝트 헤더 */}
-              <div className="px-6 lg:px-[40px] flex flex-col sm:flex-row sm:items-start gap-8">
-                {/* 좌측: 제목 */}
-                <div className="flex flex-col gap-1 shrink-0">
-                  <h3 className="text-gf-black text-xl font-black">{item.title}</h3>
+              {/* sm 이상은 items-baseline: 좌측 제목과 우측 메타 첫 줄의 글자 바닥선을 맞춘다.
+                  flex 컨테이너의 baseline은 각 아이템의 "첫 줄" 기준이라, 좌측 컬럼 아래에
+                  "사이트 보기" 링크가 붙어도 제목 기준으로 정렬된다. */}
+              <div className="px-6 lg:px-[40px] flex flex-col sm:flex-row sm:items-baseline gap-8">
+                {/* 좌측: 제목. sm 이상 고정 폭 — 제목 길이와 무관하게 우측 메타 시작선을 일정하게 한다 */}
+                <div className="flex flex-col gap-1 shrink-0 sm:w-48">
+                  <h3 className="text-gf-black text-xl font-bold">{item.title}</h3>
                   {item.site_url &&
                     (isClosed ? (
                       <Button

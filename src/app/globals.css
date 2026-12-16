@@ -393,12 +393,13 @@
 .description a {
   display: inline-flex;
   align-items: center;
-  padding: 2px 10px;
+  /* 세로 패딩 0 + line-height 상속: 알약이 줄 높이를 밀어내지 않아 줄 간격이 균일하다 */
+  padding: 0 8px;
   border-radius: 9999px;
   background-color: var(--gf-orange2);
   color: #fff;
   font-weight: 700;
-  line-height: 1.5;
+  line-height: inherit;
   text-decoration: none;
 }
 
