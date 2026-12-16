@@ -23,7 +23,7 @@ const COPIES = 6;
 // 데스크톱 기준 약 50px/s, 60px/s — 4줄 후기를 따라 읽을 수 있는 속도다(모바일은 카드가 작아 더 느림).
 const ROW_DURATIONS = [60, 50] as const;
 
-// 호버하면 바로 멈춘 것으로 느껴지게 짧게(약 2px) 감속해 세우고, 벗어나면 정지에서 서서히 속도를 붙인다.
+// 호버(모바일은 터치하고 있는 동안)하면 바로 멈춘 것으로 느껴지게 짧게(약 2px) 감속해 세우고, 벗어나면 정지에서 서서히 속도를 붙인다.
 // 감속이 길면 멈추기 전까지 카드가 계속 미끄러져 "호버해도 안 멈춘다"로 읽힌다(0.4초일 때 약 9px).
 const HOVER_STOP_TRANSITION = { duration: 0.15, ease: "easeOut" } satisfies Transition;
 const HOVER_RESUME_TRANSITION = { duration: 0.4, ease: "easeIn" } satisfies Transition;
@@ -167,18 +167,42 @@ export function TestimonialsMarquee({ header, cards }: TestimonialsMarqueeProps)
     cards.filter((_, index) => index % 2 === 1),
   ];
 
-  // 터치는 hover 개념이 없고 탭 후 pointerleave가 늦게 와서 멈춘 채 남을 수 있어 제외한다(마우스·펜만 정지).
+  // 마우스·펜은 영역 위에 있는 동안 정지한다. 터치는 hover 개념이 없고 탭 후 pointerleave가 늦게 와서
+  // 멈춘 채 남을 수 있어 여기서 제외하고, 누르고 있는 동안만 따로 멈춘다(handleTouchDown).
   // pointermove로도 켜는 이유: hydration 전에 이미 포인터가 영역 안에 있었거나 창 포커스를 잃었다
   // 돌아온 경우 pointerenter가 다시 오지 않아, 영역 안에서 움직이는데도 흐르는 상태로 남는다.
   const handlePointerHover = (event: PointerEvent<HTMLDivElement>) => {
     if (event.pointerType !== "touch" && !hovered) setHovered(true);
   };
 
-  // pointerleave가 끝내 오지 않는 경우(창 전환·포커스 잃음)에 멈춘 채 굳지 않도록 풀어 준다
+  // 모바일에서 카드를 읽으려고 손가락을 대면 그 자리에 세운다. 터치 후 에뮬레이션되는 mouseover 등은
+  // pointer 이벤트가 아니라서(터치의 pointer 이벤트는 모두 pointerType "touch") 위 hover 분기로 다시
+  // 켜지지 않는다. touch-action은 그대로 두어 세로 스크롤을 막지 않는다.
+  const handleTouchDown = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === "touch") setHovered(true);
+  };
+
+  // 손을 떼면(up), 브라우저가 스크롤 제스처로 가져가면(cancel) 다시 흐른다. 늦게 오는 pointerleave도
+  // 같은 해제라 굳지 않는다. 마우스 up은 영역 위에 그대로 있을 수 있으니 터치만 푼다.
+  const handleTouchRelease = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === "touch") setHovered(false);
+  };
+
+  // pointerleave가 끝내 오지 않는 경우(창 전환·포커스 잃음)에 멈춘 채 굳지 않도록 풀어 준다.
+  // 터치 up/cancel도 window에서 한 번 더 받는다 — 누른 카드가 영역 밖에서 끝나거나 전파가 막혀도 풀린다.
   useEffect(() => {
     const release = () => setHovered(false);
+    const releaseTouch = (event: globalThis.PointerEvent) => {
+      if (event.pointerType === "touch") release();
+    };
     window.addEventListener("blur", release);
-    return () => window.removeEventListener("blur", release);
+    window.addEventListener("pointerup", releaseTouch);
+    window.addEventListener("pointercancel", releaseTouch);
+    return () => {
+      window.removeEventListener("blur", release);
+      window.removeEventListener("pointerup", releaseTouch);
+      window.removeEventListener("pointercancel", releaseTouch);
+    };
   }, []);
 
   return (
@@ -197,6 +221,8 @@ export function TestimonialsMarquee({ header, cards }: TestimonialsMarqueeProps)
         <div
           onPointerEnter={handlePointerHover}
           onPointerMove={handlePointerHover}
+          onPointerDown={handleTouchDown}
+          onPointerUp={handleTouchRelease}
           onPointerLeave={() => setHovered(false)}
           onPointerCancel={() => setHovered(false)}
           className="-my-4 flex flex-col gap-4 overflow-hidden py-4 [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)] motion-reduce:hidden"
