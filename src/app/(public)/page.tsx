@@ -1,107 +1,129 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
+import Link from "next/link";
+import { HeroRollingWord } from "@/components/marketing/hero/HeroRollingWord";
+import { LayerClosingCta } from "@/components/marketing/LayerClosingCta";
+import { LayerCompare } from "@/components/marketing/LayerCompare";
+import { LayerFaq } from "@/components/marketing/LayerFaq";
+import { LayerFeatures } from "@/components/marketing/LayerFeatures";
+import { LayerFloatingCta } from "@/components/marketing/LayerFloatingCta";
+import { LayerIncluded } from "@/components/marketing/LayerIncluded";
+import { LayerPromise } from "@/components/marketing/LayerPromise";
+import { LayerQuality } from "@/components/marketing/LayerQuality";
+import { LayerTestimonials } from "@/components/marketing/LayerTestimonials";
+import { PricingSection } from "@/components/marketing/PricingSection";
+import PortfolioSwiper from "@/components/marketing/PortfolioSwiper";
 import { serverFetch } from "@/lib/serverFetch";
-import { getProductPriceState } from "@/lib/discount";
-import { getCategoryLabel, type Product } from "@/types/product.types";
-import { getProductCategories } from "@/lib/api/categories";
-import { ProductCard } from "@/components/products/ProductCard";
-import { FilterDropdown } from "@/components/products/FilterDropdown";
-import { LayerShell } from "@/components/layer/LayerShell";
-import { HomeHero } from "@/components/marketing/hero/HomeHero";
-import { SortTabs } from "@/components/layer/SortTabs";
-import { CategoryTabs } from "@/components/layer/CategoryTabs";
+import { sanitizeContentHtml } from "@/lib/sanitizeHtml";
+import { SITE_DESCRIPTION } from "@/lib/siteMetadata";
+import type { PortfolioListItem } from "@/types/portfolio.types";
 
-const HOME_TITLE = "가스펄픽스 | 브랜딩 디자인 소재 마켓";
-const HOME_DESCRIPTION =
-  "CI 로고, 목업, 홈페이지, 대시보드, 이커머스 템플릿, 광고 소재(PSD·AI)까지. 브랜딩 디자인 소재를 한 곳에서 구매하세요.";
-
-// 루트 레이아웃의 openGraph/twitter는 최상위 키 단위로 통째로 대체되므로,
-// 홈의 제목·설명이 공유 미리보기에도 반영되도록 함께 지정한다.
 export const metadata: Metadata = {
-  title: HOME_TITLE,
-  description: HOME_DESCRIPTION,
-  openGraph: { title: HOME_TITLE, description: HOME_DESCRIPTION },
-  twitter: { title: HOME_TITLE, description: HOME_DESCRIPTION },
+  title: "GOSPELFIX | 공식홈페이지",
+  description: SITE_DESCRIPTION,
 };
 
-interface LayerPageProps {
-  searchParams: Promise<{ category?: string; sort?: string; price?: string }>;
-}
+// 히어로 알약 안에서 순서대로 롤링되는 단어. 가장 긴 단어 기준으로 알약 너비가 정해진다
+const HERO_ROLLING_WORDS = [
+  "CI 로고",
+  "MOCKUP",
+  "배너",
+  "상세페이지",
+  "광고소재",
+  "챗봇",
+  "알림",
+  "예약관리",
+  "홈페이지",
+  "쇼핑몰",
+  "AI검색",
+] as const;
 
-function checkIsNew(createdAt: string): boolean {
-  const diff = Date.now() - new Date(createdAt).getTime();
-  return diff < 30 * 24 * 60 * 60 * 1000;
-}
-
-export default async function LayerPage({ searchParams }: LayerPageProps) {
-  const { category, sort, price } = await searchParams;
-  const currentCategory = category ?? "all";
-
-  const query = new URLSearchParams({ category: currentCategory });
-  if (sort) query.set("sort", sort);
-  if (price) query.set("price", price);
-
-  const [products, categories] = await Promise.all([
-    serverFetch<Product[]>(`/api/products?${query.toString()}`),
-    getProductCategories(),
-  ]);
-  const categoryLabelMap = Object.fromEntries(categories.map((c) => [c.value, c.label]));
+export default async function OfficialHomePage() {
+  const rawPortfolios = await serverFetch<PortfolioListItem[]>("/api/portfolios");
+  const portfolios = rawPortfolios.map((item) => ({
+    ...item,
+    // CMS 본문의 "[<a>SERVICE</a>]" 대괄호는 링크를 버튼으로 보여주는 지금 디자인에 불필요해 걷어낸다
+    description: item.description
+      ? sanitizeContentHtml(item.description).replace(/\[\s*(<a\b[^>]*>.*?<\/a>)\s*\]/g, "$1")
+      : item.description,
+  }));
 
   return (
-    <LayerShell>
-      <HomeHero />
-
-      {/* ── 모든 템플릿 갤러리 ── */}
-      <section id="gallery" className="scroll-mt-20 px-6 pb-24 lg:px-10">
-        <h2 className="sr-only">
-          {currentCategory === "all"
-            ? "모든 디자인 소재"
-            : (categoryLabelMap[currentCategory] ?? getCategoryLabel(currentCategory))}
-        </h2>
-
-        {/* 필터 한 줄: 정렬 세그먼트 / 카테고리 / 가격 (모바일은 줄바꿈) */}
-        <div className="mb-8 flex flex-col gap-3 lg:flex-row lg:items-center lg:gap-4">
-          <Suspense fallback={null}>
-            <SortTabs />
-          </Suspense>
-          <CategoryTabs currentCategory={currentCategory} categories={categories} />
-          <Suspense fallback={null}>
-            <FilterDropdown
-              paramKey="price"
-              placeholder="가격"
-              options={[
-                { value: "", label: "전체" },
-                { value: "free", label: "무료" },
-                { value: "premium", label: "프리미엄" },
-              ]}
-            />
-          </Suspense>
+    <div className="flex flex-col">
+      {/* 히어로 */}
+      <section className="min-h-[100vh] flex flex-col items-center justify-center gap-8 px-6 pt-16 pb-12 text-center">
+        {/* 배지 */}
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gf-white border border-gf-border text-gf-black text-sm font-bold shadow-sm">
+          <span className="w-2 h-2 rounded-full bg-gf-orange shrink-0" />
+          GOSPELFIX 브랜딩부터 챗봇 홈페이지까지
         </div>
 
-        {products.length === 0 ? (
-          <div className="flex h-64 flex-col items-center justify-center rounded-2xl border border-gf-border bg-gf-white">
-            <p className="mb-2 text-lg font-semibold text-gf-black">디자인 소재가 없습니다</p>
-            <p className="text-sm text-gf-gray2">해당 카테고리의 소재가 준비 중입니다.</p>
-          </div>
+        {/* 헤드라인 */}
+        <h1 className="text-6xl sm:text-8xl font-black tracking-tight text-gf-black leading-none uppercase">
+          브랜딩부터
+          <br />
+          온라인까지
+          <br />
+          <HeroRollingWord words={HERO_ROLLING_WORDS} />
+          <br />한 번에.
+        </h1>
+
+        {/* 설명 */}
+        <div className="flex flex-col items-center">
+          <p className="text-gf-black text-base font-bold">
+            로고·목업·배너·광고소재부터 예약 챗봇이 달린 홈페이지·쇼핑몰까지
+          </p>
+          <p className="text-gf-gray2 leading-relaxed text-center sm:whitespace-nowrap">
+            사업에서 필요한 요소들 GOSPELFIX 함께 만들어 드립니다.
+          </p>
+        </div>
+
+        {/* 버튼 */}
+        <div className="flex flex-col sm:flex-row gap-3">
+          <Link
+            href="#pricing"
+            className="px-7 py-3.5 rounded-full border border-gf-orange text-gf-orange text-sm font-bold no-underline flex items-center justify-center"
+          >
+            솔루션 보기
+          </Link>
+        </div>
+      </section>
+
+      {/* 핵심 특징 */}
+      <LayerFeatures />
+
+      {/* 일반 제작업체 vs 가스펄픽스 */}
+      <LayerCompare />
+
+      {/* 퀄리티 자기증명 */}
+      <LayerQuality />
+
+      {/* 포트폴리오 */}
+      <section className="pt-20 pb-24 bg-gf-white overflow-hidden">
+        {portfolios.length > 0 ? (
+          <PortfolioSwiper portfolios={portfolios} />
         ) : (
-          <div className="grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {products.map((product, index) => {
-              const isPick = index < 3;
-              const isNew = checkIsNew(product.created_at);
-              const priceState = getProductPriceState(product);
-              return (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  isPick={isPick}
-                  isNew={!isPick && isNew}
-                  priceState={priceState}
-                />
-              );
-            })}
-          </div>
+          <p className="px-6 text-gf-gray2 text-sm">준비 중입니다.</p>
         )}
       </section>
-    </LayerShell>
+
+      {/* 고객 만족도 후기 */}
+      <LayerTestimonials />
+
+      {/* 가격 — 구축/유지보수 탭 */}
+      <PricingSection />
+
+      {/* 구축 플랜 포함 항목 */}
+      <LayerIncluded />
+
+      {/* 약속 */}
+      <LayerPromise />
+
+      {/* 자주 묻는 질문 */}
+      <LayerFaq />
+
+      {/* 마감 CTA */}
+      <LayerClosingCta />
+      <LayerFloatingCta />
+    </div>
   );
 }

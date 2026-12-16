@@ -1,11 +1,12 @@
 # GOSPELFIX (가스펄픽스)
 
-> 브랜딩 디자인 소재 마켓 — CI 로고·목업·홈페이지·대시보드·이커머스 템플릿·광고 소재(PSD/AI)를 판매하는 Next.js 14 사용자 앱
+> 브랜딩·웹 제작 에이전시 사이트 — 제작 서비스 소개, 가격표, 견적 챗봇이 있는 Next.js 14 사용자 앱
 
-가스펄픽스는 브랜딩에 들어가는 디자인 소재를 판매하는 마켓플레이스입니다. 이 저장소는 사용자 앱 하나만 담당하며,
-관리자 기능과 데이터베이스는 별도 저장소 `gospelfix.cms.api`에 있습니다. 코딩 규칙, 인증 흐름, 작업 방식의
-단일 출처는 [`CLAUDE.md`](CLAUDE.md)와 `.claude/rules/`이고, 이 문서는 구조를 빠르게 파악하기 위한 요약입니다.
-세부 목록(API 엔드포인트, 쿠키, 라우트 이력)은 코드와 어긋나기 쉬워 일부러 적지 않았습니다.
+가스펄픽스는 로고·목업·배너·홈페이지·쇼핑몰 제작과 유지보수를 맡는 에이전시입니다. 이 저장소는 에이전시 사이트
+하나만 담당합니다. 디자인 소재 마켓(MODA)은 별도 저장소·서브도메인으로 분리되었고, 관리자 기능과 데이터베이스는
+저장소 `gospelfix.cms.api`에 있습니다. 코딩 규칙, 인증 흐름, 작업 방식의 단일 출처는 [`CLAUDE.md`](CLAUDE.md)와
+`.claude/rules/`이고, 이 문서는 구조를 빠르게 파악하기 위한 요약입니다. 세부 목록은 코드와 어긋나기 쉬워 일부러
+적지 않았습니다.
 
 공개 사이트용 요약은 [`public/llms.txt`](public/llms.txt)(`/llms.txt`로 서빙)에 있습니다.
 
@@ -16,55 +17,40 @@
 ```
 Server Component ─ serverFetch() ─┐
                                   ├─> /api/* Route Handler ─ cmsApiFetch() ─> cms.api (/api/v1/*)
-Client Component ─ axiosInstance ─┘
+Client Component ─ (Server Action) ─┘
 ```
 
 - `src/lib/serverFetch.ts` — Server Component가 자기 앱의 `/api/*`를 호출. host 헤더로 절대 URL을 만들고 원본
   `cookie` 헤더를 전달하며, React `cache()`로 요청 내 메모이제이션. 실패 시 `ServerFetchError`.
 - `src/lib/cmsApi/client.ts` — `cmsApiFetch()`. `X-API-Key` + 선택적 `Authorization: Bearer`. 서버 전용이라
   `CMS_API_KEY`가 클라이언트 번들에 들어가면 안 됩니다. 실패 시 `CmsApiError(status, message)`.
-- `src/lib/axios/instance.ts` — 브라우저 전용(`baseURL: "/api"`, 401이면 `/login`). cms.api 클라이언트와
-  보안 경계상 합치지 않습니다.
-- `src/lib/api/*` — `serverFetch`를 감싼 서버측 getter (`getMe()`는 실패 시 `null`).
+- `src/lib/api/*` — `serverFetch`를 감싼 서버측 getter.
 
-Handler 관례: `getAccessToken()` → 없으면 401 → 수동 검증(400) → `cmsApiFetch` → `catch`에서 `CmsApiError`는 같은
-status로, 그 외는 `console.error("[api/xxx]")` + 500(한국어 메시지). handler에서는 zod를 쓰지 않습니다.
+Handler 관례: `getAccessToken()` 또는 수동 검증(400) → `cmsApiFetch` → `catch`에서 `CmsApiError`는 같은 status로,
+그 외는 `console.error("[api/xxx]")` + 500(한국어 메시지). handler에서는 zod를 쓰지 않습니다.
 
 패키지 매니저는 yarn입니다. 설치는 `yarn install --frozen-lockfile`.
 
 ## 기술 스택
 
 Next.js 14.2 (App Router) · React 18 · TypeScript · Tailwind CSS 3 · shadcn/ui (base-nova, `@base-ui/react`) ·
-motion · Recoil · axios · Tiptap · Swiper · sanitize-html · PostHog (쿠키 동의 후)
+motion · Recoil · axios · Swiper · PostHog (쿠키 동의 후)
 
 ## 라우트
 
 ```
 src/app/
-├── layout.tsx            PostHogProvider > RecoilProvider > AuthProvider > CartProvider, CookieConsentBanner
-├── login/, register/     페이지가 아니라 openAuthModal()을 열고 /로 replace (?next=는 sanitizeInternalPath로 검증)
-├── pay/                  송금 안내 (noindex)
+├── layout.tsx            PostHogProvider > RecoilProvider, CookieConsentBanner
 ├── (public)/
-│   ├── page.tsx          / — 디자인 소재 마켓 홈
-│   ├── detail/[slug]/    소재 상세 (목록에서는 @modal 인터셉트로 모달, 직접 진입하면 풀 페이지)
-│   ├── blog/, blog/[slug]/  블로그 (상세도 @modal 인터셉트)
-│   ├── layer/, introduce/, resources/, guide/, upload/(작품 업로드 에디터)
-│   └── @modal/           병렬 라우트: (.)detail/[slug], (.)blog/[slug] → RouteModal
-├── (mypage)/mypage/      orders, products, reviews, settings (force-dynamic 서버 레이아웃, 로그인 필요)
+│   └── page.tsx          / — 에이전시 홈 (제작 서비스·포트폴리오·가격표·견적 챗봇)
 ├── (reelsfactory)/       개인 포트폴리오 페이지 (noindex, 링크 공유용)
-└── api/                  BFF Route Handler (auth, products, orders, cart, my-products, quotes 등)
+├── actions/              Server Action (견적 챗봇 제출)
+└── api/                  BFF Route Handler (portfolios, quotes)
 ```
 
-- `LayerShell`(`components/layer/`)을 쓰는 페이지는 `layerNav.ts`의 `LAYER_NAV_ITEMS`에 등록해야 합니다.
-- 옛 경로는 `next.config.mjs`의 `redirects()`가 처리합니다.
-
-## 인증·결제
-
-- 로그인은 구글·카카오 소셜이 첫 화면이고 이메일 + 인증 코드 방식도 있습니다. 쿠키는 `src/lib/cmsApi/cookies.ts`,
-  보호 경로(`/mypage`)와 토큰 갱신은 `src/middleware.ts`가 맡습니다. 상세는 `CLAUDE.md`의 "인증" 절.
-- 결제는 구매자가 가스펄픽스 계좌(`NEXT_PUBLIC_COMPANY_*`)로 입금 후 입금 신고, 관리자가 cms.api 관리자 앱에서
-  수동 승인하는 방식입니다. 승인 후 `downloads/[productId]`로 내려받습니다. 판매자에게는 회사가 입금 확인 뒤
-  수수료를 뺀 금액을 정산하며, 판매자 계좌는 구매자에게 보이지 않는 "정산 계좌"입니다.
+- 디자인 소재 마켓(MODA)의 옛 경로(`/detail/*`, `/blog/*`, `/mypage`, `/pay` 등)와 `/layer`, `/growth`는
+  `next.config.mjs`의 `redirects()`가 처리합니다. 마켓 경로는 MODA 호스트로, `/layer`·`/growth`는 `/`로 301입니다.
+- 이 앱에는 로그인 화면이 없습니다. 로그인·마이페이지·결제는 MODA에 있습니다.
 
 ## 상태·타입·훅
 
@@ -77,26 +63,19 @@ src/app/
 ```env
 CMS_API_BASE_URL=              # cms.api 호스트까지만 (코드가 /api/v1/...을 붙임), 서버 전용
 CMS_API_KEY=                   # cms.api의 내부 API 키, 서버 전용 — NEXT_PUBLIC_ 금지
-KAKAO_CLIENT_ID=               # 카카오 로그인 REST API 키
-KAKAO_REDIRECT_URI=            # 카카오 콜백 URL (/api/auth/kakao/callback)
-GOOGLE_CLIENT_ID=              # 구글 OAuth 웹 클라이언트 ID (Secret은 cms.api에만 둔다)
-GOOGLE_REDIRECT_URI=           # 구글 콜백 URL (/api/auth/google/callback)
 NEXT_PUBLIC_SITE_URL=          # 사이트 절대 URL (OG 메타데이터 등)
-NEXT_PUBLIC_COMPANY_BANK=          # 구매자 입금용 가스펄픽스 계좌의 은행명
-NEXT_PUBLIC_COMPANY_ACCOUNT=       # 계좌번호
-NEXT_PUBLIC_COMPANY_HOLDER=        # 예금주. 셋 중 하나라도 비면 결제 준비 중 안내로 막힘
+NEXT_PUBLIC_MODA_URL=          # 선택, MODA 절대 URL (푸터 링크·옛 경로 리다이렉트 기본값은 코드에 있음)
 NEXT_PUBLIC_NAVER_SITE_VERIFICATION=  # 선택, 네이버 서치어드바이저 소유 확인 메타태그 값
 NEXT_PUBLIC_POSTHOG_KEY=       # 선택, 쿠키 동의 후에만 초기화
 NEXT_PUBLIC_POSTHOG_HOST=
 ```
 
-환경변수를 바꾸면 Vercel 재배포가 필요합니다.
+환경변수를 바꾸면 Vercel 재배포가 필요합니다. `next.config.mjs`는 TS를 import할 수 없어 MODA 호스트 기본값을
+`lib/siteMetadata.ts`와 따로 한 번 더 적고 있으니, 호스트를 바꾸면 두 곳을 함께 고칩니다.
 
 ## 이미지
 
 `next.config.mjs`의 `images.unoptimized: true`는 Vercel Image Optimization 402를 임시로 피하는 설정입니다.
-`remotePatterns`는 `**.supabase.co`(cms.api가 돌려주는 Storage URL), `images.unsplash.com`, `img.youtube.com`,
-`i.vimeocdn.com`을 허용합니다.
 
 ## 검증
 

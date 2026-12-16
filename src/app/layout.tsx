@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import "./globals.css";
 import RecoilProvider from "@/components/providers/RecoilProvider";
 import PostHogProvider from "@/components/providers/PostHogProvider";
-import AuthProvider from "@/components/auth/AuthProvider";
-import CartProvider from "@/components/cart/CartProvider";
 import CookieConsentBanner from "@/components/layout/CookieConsentBanner";
 import ThemeSync from "@/components/providers/ThemeSync";
 import { Toaster } from "@/components/ui/sonner";
@@ -17,9 +15,9 @@ export const metadata: Metadata = {
   title: "GOSPELFIX",
   description: SITE_DESCRIPTION,
   metadataBase: new URL(SITE_URL),
-  // "./"는 페이지마다 자기 경로(쿼리 제외)로 풀려, 홈의 ?category=·?sort= 변형과
-  // gospelfix-ashy.vercel.app 중복 문서를 정식 도메인 URL 하나로 모은다
-  alternates: { canonical: "./", types: { "application/rss+xml": "/rss.xml" } },
+  // "./"는 페이지마다 자기 경로(쿼리 제외)로 풀려, gospelfix-ashy.vercel.app 중복 문서를
+  // 정식 도메인 URL 하나로 모은다
+  alternates: { canonical: "./" },
   ...(NAVER_SITE_VERIFICATION && {
     other: { "naver-site-verification": NAVER_SITE_VERIFICATION },
   }),
@@ -64,9 +62,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
       <body className="gf-themed">
         <PostHogProvider>
           <RecoilProvider>
-            <AuthProvider>
-              <CartProvider>{children}</CartProvider>
-            </AuthProvider>
+            {children}
             <CookieConsentBanner />
           </RecoilProvider>
         </PostHogProvider>

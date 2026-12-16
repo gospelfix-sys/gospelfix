@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 프로젝트 개요
 
-GOSPELFIX(가스펄픽스) 사용자 앱. Next.js 14.2 (App Router) + React 18 + Tailwind + shadcn/ui(base-nova, `@base-ui/react`) + Recoil + axios. 과거 `main/`·`admin/` 모노레포였으나 지금은 폴리레포이며, 이 저장소는 사용자 앱 하나만 담당한다. 관리자 기능과 DB(Supabase)는 별도 저장소 `gospelfix.cms.api`에 있고, **이 앱은 Supabase를 직접 호출하지 않는다.** (따라서 `SUPABASE_*` 키는 이 앱에 필요 없다.)
+GOSPELFIX(가스펄픽스) 사용자 앱. Next.js 14.2 (App Router) + React 18 + Tailwind + shadcn/ui(base-nova, `@base-ui/react`) + Recoil + axios. 과거 `main/`·`admin/` 모노레포였으나 지금은 폴리레포이며, 이 저장소는 사용자 앱 하나만 담당한다. 관리자 기능과 DB(Supabase)는 별도 저장소 `gospelfix.cms.api`에 있고, **이 앱은 Supabase를 직접 호출하지 않는다.** (따라서 `SUPABASE_*` 키는 이 앱에 필요 없다.) **디자인 소재 마켓(MODA)은 별도 저장소 `gospelfix.moda`(서브도메인 `moda.<도메인>`)로 분리됐다.** 이 저장소의 `/`는 브랜딩·웹 제작 에이전시 홈이고 `/reelsfactory`가 함께 있다. 옛 마켓 경로는 `next.config.mjs`가 MODA 호스트로 301한다.
 
 ## 상세 규칙 문서 (`.claude/rules/`)
 
@@ -28,7 +28,7 @@ npx tsc --noEmit  # 타입 체크
 yarn pretty       # src 전체 prettier --write (아래 주의 참고)
 ```
 
-테스트 스위트는 없다. 검증은 `tsc --noEmit` + `yarn lint` + `yarn build`로 한다. 환경변수는 `.env`에 둔다 (`CMS_API_BASE_URL`, `CMS_API_KEY`, `KAKAO_*`, `NEXT_PUBLIC_*`). `.env.example`은 저장소에 없다(로컬 전용, 커밋 금지).
+테스트 스위트는 없다. 검증은 `tsc --noEmit` + `yarn lint` + `yarn build`로 한다. 환경변수는 `.env`에 둔다 (`CMS_API_BASE_URL`, `CMS_API_KEY`, `NEXT_PUBLIC_*`). `.env.example`은 저장소에 없다(로컬 전용, 커밋 금지).
 
 의존성 설치는 `yarn install --frozen-lockfile`을 쓴다. 락파일이 재생성되면 `@types/react`가 두 벌 설치돼 `ReactNode` 타입 에러(`bigint is not assignable to ReactNode`)가 난다(`package.json`의 `resolutions`로 `@types/react-syntax-highlighter`만 18.3.28에 고정). `git diff --stat yarn.lock`이 크게 바뀌었다면 되돌린다.
 
@@ -36,7 +36,7 @@ yarn pretty       # src 전체 prettier --write (아래 주의 참고)
 
 1인 프로젝트라 **브랜치/PR 없이 `main`에서 직접 커밋하고 푸시한다.** 커밋 전에는 `code-reviewer` 에이전트의 APPROVED가 필요하다(아래 "기타 주의" 참고).
 
-배포는 Vercel. 환경변수는 Production/Preview 등 환경별로 설정되며 **변경 후 재배포해야 반영**된다. 프로덕션에서 서버 컴포넌트가 던진 에러는 화면에 `Application error ... Digest: NNN`만 표시되므로, 실제 원인은 Vercel Runtime Logs에서 본다. 홈(`/`)은 `/api/products` 실패 시 HTTP 200으로도 에러 화면이 된다(스트리밍). `CMS_API_BASE_URL`은 호스트까지만 넣는다(코드가 `/api/v1/...`을 붙임).
+배포는 Vercel. 환경변수는 Production/Preview 등 환경별로 설정되며 **변경 후 재배포해야 반영**된다. 프로덕션에서 서버 컴포넌트가 던진 에러는 화면에 `Application error ... Digest: NNN`만 표시되므로, 실제 원인은 Vercel Runtime Logs에서 본다. 홈(`/`)은 `/api/portfolios` 실패 시 HTTP 200으로도 에러 화면이 된다(스트리밍). `CMS_API_BASE_URL`은 호스트까지만 넣는다(코드가 `/api/v1/...`을 붙임).
 
 ## 아키텍처: BFF 데이터 흐름
 
@@ -45,38 +45,27 @@ cms.api 호출은 **오직 `src/app/api/*/route.ts` Route Handler 안에서만**
 ```
 Server Component ─ serverFetch() ─┐
                                   ├─> /api/* Route Handler ─ cmsApiFetch() ─> cms.api (/api/v1/*)
-Client Component ─ axiosInstance ─┘
+Client Component ─ (Server Action) ─┘
 ```
 
 - `src/lib/serverFetch.ts`: Server Component/Action이 자기 앱의 `/api/*`를 호출. host 헤더로 절대 URL을 만들고, 원본 `cookie` 헤더를 전달해 `gf_at`가 handler에 도달하게 한다. axios 기반이라 Next fetch 캐시를 타지 않으며 React `cache()`로 요청 내 메모이제이션을 복원한다. 실패 시 `ServerFetchError`.
 - `src/lib/cmsApi/client.ts`: `cmsApiFetch()`. `X-API-Key: CMS_API_KEY` + 선택적 `Authorization: Bearer`. 실패 시 `CmsApiError(status, message, field?)`. 서버 전용 — `CMS_API_KEY`가 클라이언트 번들에 노출되면 안 된다. 응답이 없는 네트워크 오류(DNS/연결 거부/타임아웃)는 status가 500으로 기록되어 cms.api의 500과 구분되지 않는다.
-- `src/lib/axios/instance.ts`: 브라우저 전용 (`baseURL: "/api"`, 401이면 `/login` 리다이렉트). **`axiosInstance`와 cms.api 클라이언트는 보안 경계상 절대 통합 금지.**
-- `src/lib/api/*`: `serverFetch`를 감싼 서버측 getter (`getMe()`는 실패 시 throw 대신 `null`).
+- `src/lib/api/*`: `serverFetch`를 감싼 서버측 getter (실패 시 동작은 getter마다 다르니 시그니처 확인).
 - Route Handler 관례: `getAccessToken()` → 없으면 `{error}` 401 → `cmsApiFetch(..., {accessToken})` → `catch`에서 `CmsApiError`면 같은 status로 `{error: message}`, 그 외 `console.error("[api/xxx]")` + 500(한국어 메시지). 검증은 수동(`if (!x)` → 400)이며 handler에서 zod를 쓰지 않는다. 동적 handler는 `export const dynamic = "force-dynamic"`.
 
 ### 인증
 
-- 결제: 구매자는 **가스펄픽스 회사 계좌**(`lib/companyAccount.ts`, `NEXT_PUBLIC_COMPANY_BANK/ACCOUNT/HOLDER`)로 입금하고 "입금했어요" 신고 → 관리자 수동 승인. 판매자에게는 회사가 입금 확인 뒤 수수료를 뺀 금액을 정산한다. 판매자 계좌(`my-payout-account`)는 구매자에게 보이지 않는 "정산 계좌"이고, 환경변수가 비면 주문 생성 전에 "결제 준비 중"으로 막는다. 수수료율은 공개 저장소라 코드·문서에 쓰지 않는다.
-- 쿠키(`src/lib/cmsApi/cookies.ts`): `gf_at`(access), `gf_rt`(refresh, 30일), `gf_exp`(만료 unix초), `gf_oauth`(소셜 로그인 state·provider, 5분). httpOnly/sameSite=lax. 이 파일은 Edge middleware도 import하므로 `next/headers`를 import하면 안 된다. 서버 쿠키 헬퍼는 `session.ts`.
-- `src/middleware.ts`: 보호 경로는 `/mypage` 뿐. 만료 300초 미만이면 cms.api `/auth/refresh`를 직접 호출(1.5초 타임아웃). matcher가 `/api`를 제외하는 이유는 `serverFetch` 자기호출이 중복 refresh를 일으키기 때문.
-- 그 외 refresh는 `/api/auth/refresh`(AuthProvider가 마운트 시 fire-and-forget 호출).
-- `/login`, `/register`는 페이지가 아니라 `openAuthModal()`을 열고 `/`로 `replace`한다. `?next=`는 `sanitizeInternalPath`로 검증.
-- 소셜 로그인은 `/api/auth/{kakao,google}` → `/api/auth/{provider}/callback`이며 시작·콜백 로직은 `src/lib/cmsApi/oauth.ts`에 provider 설정으로 공유한다. 카카오 scope는 `account_email`만, 구글은 `openid email profile`. 실패는 `/login?oauthError=&provider=`로 돌아와 모달에 표시되고, 신규가입은 `?newUser=1`로 쿠폰 안내를 트리거한다.
-- 로그인 모달은 구글·카카오 소셜 화면(`social`)이 첫 화면이고, "다른 방법으로 로그인"으로 기존 이메일 화면(`login`/`signup`)에 간다. `openAuthModal`은 view와 무관하게 항상 소셜 화면을 열고, 모달 안 전환은 `switchAuthModalView`를 쓴다.
+- 로그인·결제·주문·마이페이지는 MODA 저장소 소관이라 이 저장소에는 없다(인증 UI·`api/auth/*`·미들웨어·쿠폰 모두 삭제). 남은 것은 견적 Route Handler가 쓰는 `getAccessToken()`(`lib/cmsApi/session.ts`, 쿠키 `gf_at`)뿐이다. 세션 쿠키는 호스트 전용이라 MODA와 로그인 상태를 공유하지 않는다.
 
 ### 라우트/레이아웃
 
-- 루트 레이아웃 Provider 중첩: `PostHogProvider > RecoilProvider > AuthProvider > CartProvider`, `CookieConsentBanner`는 RecoilProvider 안 형제. **새 추적 SDK는 `CookieConsentBanner`/`useCookieConsent` 게이팅부터 연동.**
-- `(public)/@modal` 병렬 라우트: `(.)detail/[slug]`, `(.)blog/[slug]`는 `RouteModal` 인터셉트, 전체 페이지 버전도 별도 존재. 목록에서는 모달, 직접 진입하면 풀 페이지.
-- `LayerShell`(`components/layer/`)을 쓰는 페이지(`/`, `introduce`, `resources`, `blog`, `blog/[slug]`; `upload` 에디터는 LayerShell 없이 자체 상단바만 쓴다): **새 페이지를 추가하면 `layerNav.ts`의 `LAYER_NAV_ITEMS`에 반드시 등록**해야 한다(안 하면 고아 라우트).
-- 라우트 이력: `/growth` → `/layer`로 리네임(next.config.mjs 영구 리다이렉트), `/mall` → `/`, `/creator`·`/free-resources` → `/resources`(통합, 영구 리다이렉트). 현재 `/`는 브랜딩 디자인 소재(CI 로고·목업·홈페이지·대시보드·이커머스 템플릿·광고 소재 PSD/AI) 마켓.
-- `(mypage)/layout.tsx`는 `force-dynamic` 서버 레이아웃.
-- 루트 레이아웃에 상주하는 모달(`BatchPaymentModal` 등)은 페이지 이동만 하지 말고 **모든 종료 액션에서 `onClose` 호출**.
+- 루트 레이아웃 Provider 중첩: `PostHogProvider > RecoilProvider`, `CookieConsentBanner`는 RecoilProvider 안 형제. **새 추적 SDK는 `CookieConsentBanner`/`useCookieConsent` 게이팅부터 연동.**
+- 라우트 이력: `/layer`·`/growth` → `/`(영구 리다이렉트, 에이전시 홈으로 승격), `/quote` → `/`, 마켓 경로(`/detail`, `/blog`, `/resources`, `/notice`, `/introduce`, `/guide`, `/mypage`, `/upload`, `/pay`, `/login` 등)와 `/?category=` 같은 마켓 필터는 MODA로 301. `MODA_URL`은 `lib/siteMetadata.ts`와 `next.config.mjs`(TS import 불가)에 이중으로 적혀 있으니 함께 고친다.
 - Server Action은 `src/app/actions/`.
 
 ### 상태/타입
 
-- Recoil: `src/store/atoms/<domain>Atom.ts` (atom 이름 `xxxAtom`, selector `xxxSelector`, key는 이름과 동일 문자열). 훅은 `src/hooks/` (모두 `"use client"`). 타입은 `src/types/<domain>.types.ts`.
+- Recoil(현재 atom은 없고 Provider만 남음): `src/store/atoms/<domain>Atom.ts` (atom 이름 `xxxAtom`, selector `xxxSelector`, key는 이름과 동일 문자열). 훅은 `src/hooks/` (모두 `"use client"`). 타입은 `src/types/<domain>.types.ts`.
 - `redirect()`를 try/catch 안에서 쓰면 `isRedirectError(err)`는 반드시 re-throw.
 
 ## 코드 컨벤션

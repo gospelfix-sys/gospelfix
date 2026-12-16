@@ -120,6 +120,8 @@ type: feedback
 
 - 후속(2026-12-16): 마퀴 터치 정지(pointerType 분기+window up/cancel 해제)·플로팅 바 스크롤 모핑(`LayerFloatingCta`)·포트폴리오 정리 리뷰 APPROVED(조건부). 판단 선례: motion `styleEffect`로 DOM에 imperative 적용하는 스크롤 연동 값은 JSX `style=`이 아니므로 허용(주석으로 사유 명시). 마감 CTA 뒤에는 `(public)/layout`의 Footer가 이어지므로 "페이지 맨 아래"가 아니다. 데스크톱(합치기)은 마감 CTA 통과 후 플로팅 바가 안 돌아오고 모바일(비합치기)은 Footer 위에 다시 뜬다. 잔여 Minor: 훅 `useOpenSpecialMergeEnabled`가 `src/hooks/`가 아닌 컴포넌트 파일에 있음, `LAYER_OPEN_SPECIAL_ID`와 `LAYER_TESTIMONIALS_ID` 정의 위치 불일치, `LAYER_OPEN_SPECIAL.remaining` 8→6 변경은 사용자 확인 필요(#22), `.description` 전역 클래스명이 일반적.
 
+- 후속(2026-12-16): MODA 저장소 분리 diff 리뷰 BLOCKED. 저장소를 쪼갤 때 (a) 리다이렉트로 외부 호스트로 보낸 경로(`/login`)를 남은 코드(`oauth.ts` redirectToLogin, axios 401, `signOut` 기본값)가 여전히 자기 앱 경로로 가정, (b) 호출부가 사라진 인증 스택(`AuthProvider`/`AuthModal`/`api/auth/*`)이 루트 레이아웃에 상주하며 매 페이지 `/api/auth/me`·`refresh` 호출, (c) 루트 `ROADMAP.md`가 삭제된 `docs/PRD.md`·`docs/ROADMAP.md`를 링크하고 공개 저장소에 수수료율(70/30)을 담음, (d) `CLAUDE.md`·`rules/code-conventions.md`·`cookies.ts` 주석이 삭제된 middleware/`openAuthModal`/쿠폰 흐름을 서술. 분리 리뷰 때는 "리다이렉트 대상이 된 경로를 참조하는 잔존 코드"와 루트 문서 링크를 먼저 grep한다.
+
 ## B. 아키텍처 메모
 
 ### BFF 데이터 흐름

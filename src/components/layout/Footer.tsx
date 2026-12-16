@@ -2,25 +2,19 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { ChevronDownIcon, ChevronUpIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import LegalDialogTrigger from "@/components/legal/LegalDialogTrigger";
-import { cn } from "@/lib/utils";
+import { MODA_URL } from "@/lib/siteMetadata";
 
-// 이 경로들은 푸터에서 환불정책 링크를 숨긴다(정확 일치).
-const HIDE_REFUND_PATHS = ["/layer"];
-
+// 소개·블로그·공지는 모다(서브도메인)로 옮겨졌다. 다른 호스트라 절대 URL로 연다.
 const FOOTER_LINKS = [
-  { href: "/introduce", label: "서비스소개" },
-  { href: "/blog", label: "블로그" },
-  { href: "/notice", label: "공지사항" },
+  { href: `${MODA_URL}/introduce`, label: "서비스소개" },
+  { href: `${MODA_URL}/blog`, label: "블로그" },
+  { href: `${MODA_URL}/notice`, label: "공지사항" },
 ];
 
-const FEED_LINKS = [
-  { href: "/rss.xml", label: "RSS" },
-  { href: "/sitemap.xml", label: "사이트맵" },
-];
+const FEED_LINKS = [{ href: "/sitemap.xml", label: "사이트맵" }];
 
 // TODO: cms.api 연동 후 serverFetch로 조회한 값으로 교체
 // [ ] 값은 확정 전 자리표시자다. 사이버몰 운영자 표시 항목이라 실제 값으로 채운 뒤 배포한다.
@@ -40,26 +34,10 @@ const BUSINESS_INFO = [
 ];
 
 export default function Footer() {
-  const pathname = usePathname();
   const [infoOpen, setInfoOpen] = useState(false);
 
-  // LayerShell 경로는 푸터도 같은 테마 스코프로 맞춘다.
-  const isLayerShell =
-    pathname === "/" ||
-    pathname.startsWith("/resources") ||
-    pathname.startsWith("/introduce") ||
-    pathname.startsWith("/blog") ||
-    pathname.startsWith("/notice");
-
-  const showRefund = !HIDE_REFUND_PATHS.includes(pathname);
-
   return (
-    <footer
-      className={cn(
-        "hidden border-t border-gf-border bg-gf-white md:block",
-        isLayerShell && "gf-themed",
-      )}
-    >
+    <footer className="hidden border-t border-gf-border bg-gf-white md:block">
       <div className="relative px-10">
         {/* 사업자 정보 패널 — 고정 바 위로 플로팅 */}
         {infoOpen && (
@@ -103,13 +81,13 @@ export default function Footer() {
           <span className="text-gf-border">|</span>
           <nav className="flex flex-wrap items-center gap-x-5 gap-y-2">
             {FOOTER_LINKS.map((link) => (
-              <Link
+              <a
                 key={link.href}
                 href={link.href}
                 className="no-underline text-gf-gray1 transition-colors hover:text-gf-black"
               >
                 {link.label}
-              </Link>
+              </a>
             ))}
             <LegalDialogTrigger
               type="terms"
@@ -135,24 +113,8 @@ export default function Footer() {
                 {link.label}
               </a>
             ))}
-            {showRefund && (
-              <LegalDialogTrigger
-                type="refund"
-                className="text-gf-gray1 transition-colors hover:text-gf-black"
-              >
-                환불정책
-              </LegalDialogTrigger>
-            )}
           </nav>
         </div>
-
-        {/* 통신판매중개자 고지(전자상거래법 제20조①). 사업자 정보 패널은 접혀 있어 "쉽게 알 수
-            있게"를 충족하지 못하므로 항상 보이는 줄에 둔다 */}
-        <p className="pb-2 text-[11px] leading-relaxed text-gf-gray2">
-          가스펄픽스는 통신판매중개자로서 통신판매의 당사자가 아닙니다. 상품 정보와 거래에 관한
-          의무와 책임은 각 판매자에게 있으며, 구매 대금 수령·환불·판매대금 정산은 가스펄픽스가
-          처리합니다.
-        </p>
       </div>
     </footer>
   );

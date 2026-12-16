@@ -1,4 +1,4 @@
-// /layer 페이지 섹션 카피. 수치·약속은 pricingData.ts에 실제로 있는 사실만 근거로 쓴다.
+// 홈(/) 페이지 섹션 카피. 수치·약속은 pricingData.ts에 실제로 있는 사실만 근거로 쓴다.
 // 가격표(pricingData.ts)를 고치면 이 파일의 수치도 함께 맞춘다.
 
 export interface LayerFeatureItem {

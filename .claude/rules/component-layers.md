@@ -41,10 +41,9 @@
 
 - 특정 도메인의 데이터/액션(구매, 리뷰, 인증, 견적 등)에 강하게 결합된다.
 - 서버 상태 조회, Recoil 상태, 폼 제출, API 호출 트리거 등 비즈니스 로직을 직접 담는다.
-- **실제 위치**: `components/[domain]/` (`products/`, `orders/`, `auth/`, `reviews/`,
-  `quotes/` 등)
-- 예: `products/BuyButton.tsx`, `products/PurchaseOptionsPanel.tsx`,
-  `products/OptionToggle.tsx`, `auth/AuthModal`
+- **실제 위치**: `components/[domain]/` (`quote/`, `marketing/`,
+  `reelsfactory/` 등)
+- 예: `quote/chat/*`(견적 챗봇)
 
 ### `pages` — 페이지 단위 컴포넌트
 
@@ -53,7 +52,7 @@
 - 데이터 페칭(`serverFetch`)과 `widgets`/`features`/`shared` 배치를 담당한다. 자체
   비즈니스 로직은 최소화하고 "조합"에 집중한다.
 - **실제 위치**: `src/app/**/page.tsx` (App Router route segment)
-- 예: `app/(public)/detail/[slug]/page.tsx`
+- 예: `app/(public)/page.tsx`
 
 ## 매핑 표
 
@@ -83,10 +82,8 @@
 | `components/ui/dialog.tsx` | `shared` | 도메인 지식 없음, 어떤 프로젝트에도 이식 가능 |
 | `components/ui/button.tsx` | `shared` | 원자 단위, props만으로 제어 |
 | `components/layout/Header.tsx` (있다면) | `widgets` | 여러 shared 조합, 도메인 무관, 모든 페이지 재사용 |
-| `components/products/OptionToggle.tsx` | `features` | 상품 구매 옵션이라는 특정 도메인 액션에 결합 |
-| `components/products/PurchaseOptionsPanel.tsx` | `features` | 구매(주문) 도메인 로직과 상태에 결합 |
-| `components/products/BuyButton.tsx` | `features` | 주문 생성이라는 특정 액션 트리거 |
-| `app/(public)/detail/[slug]/page.tsx` | `pages` | serverFetch로 데이터 조회 + features/shared 배치 |
+| `components/quote/chat/*` | `features` | 견적 문의라는 특정 도메인 흐름과 Server Action에 결합 |
+| `app/(public)/page.tsx` | `pages` | serverFetch로 데이터 조회 + features/shared 배치 |
 
 ## 주의
 

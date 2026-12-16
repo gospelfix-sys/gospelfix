@@ -118,7 +118,7 @@ export function OpenSpecialBanner({
         };
 
   return (
-    // /layer에는 공용 MotionConfig가 없다. 움직임 감소 설정이면 숫자 롤링·화살표·섹션 이동이 즉시
+    // 홈(/)에는 공용 MotionConfig가 없다. 움직임 감소 설정이면 숫자 롤링·화살표·섹션 이동이 즉시
     // 최종 값으로 바뀌고 섹션의 opacity 페이드만 남는다(variants가 같아 hydration 불일치도 없음)
     <MotionConfig reducedMotion="user">
       <motion.div

@@ -14,7 +14,7 @@ const CARD_MEDIA_VARIANTS = {
   hover: { scale: 1.03, transition: { duration: 0.3, ease: "easeOut" } },
 } satisfies Variants;
 
-// /layer 고객 후기 섹션. 섹션·헤더·카드는 서버에서 그리고, 흐르는 마퀴만 클라이언트 경계로 내린다.
+// 홈(/) 고객 후기 섹션. 섹션·헤더·카드는 서버에서 그리고, 흐르는 마퀴만 클라이언트 경계로 내린다.
 // 마퀴는 화면 끝까지 흘러야 해서 헤더만 max-w로 가두고, 가로 스크롤은 section의 overflow-hidden으로 막는다
 export function LayerTestimonials() {
   const cards = LAYER_TESTIMONIALS.map((item) => {

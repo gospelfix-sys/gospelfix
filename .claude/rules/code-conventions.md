@@ -20,12 +20,12 @@
 | 대상 | 규칙 | 예 |
 |------|------|----|
 | 주석 | 한국어 | `// 4xx는 정상적인 비즈니스 에러라 제외` |
-| 식별자(변수·함수·타입) | 영어 | `fetchSignupCoupon` |
-| 컴포넌트 파일 | PascalCase | `BatchPaymentModal.tsx` |
-| 훅 | `use` 접두사, `src/hooks/` | `useAuth.ts` |
-| 타입 파일 | `<domain>.types.ts` | `product.types.ts` |
-| Recoil atom | `xxxAtom`, key는 이름과 동일 | `authUserAtom` |
-| Recoil selector | `xxxSelector`, key는 이름과 동일 | `isAuthenticatedSelector` |
+| 식별자(변수·함수·타입) | 영어 | `submitQuoteChat` |
+| 컴포넌트 파일 | PascalCase | `QuoteChat.tsx` |
+| 훅 | `use` 접두사, `src/hooks/` | `useCookieConsent.ts` |
+| 타입 파일 | `<domain>.types.ts` | `portfolio.types.ts` |
+| Recoil atom | `xxxAtom`, key는 이름과 동일 | `exampleAtom` |
+| Recoil selector | `xxxSelector`, key는 이름과 동일 | `exampleSelector` |
 | 사용자 노출 문구 | 한국어, 브랜드는 "가스펄픽스" | |
 
 - 주석은 "무엇"이 아니라 "왜"를 적는다. 코드를 읽으면 알 수 있는 내용은 쓰지 않는다.
@@ -78,10 +78,6 @@
   `onValueChange`의 빈 배열을 무시), 탭과 패널을 연결하는 `role="tab"` 구조는 `ui/Tab`
   (`variant`: underline·segment)을 쓴다. `Tab`의 활성/비활성 색은 배경별 팔레트가 달라 호출부가
   `className`으로 넘기지만, 크기·형태는 `variant`로 정의 파일에서 분리한다.
-- 루트 레이아웃에 상주하는 모달(`BatchPaymentModal` 등)은 페이지 이동만 하지 말고 **모든 종료
-  액션에서 `onClose`를 호출**한다.
-- `LayerShell`을 쓰는 새 페이지를 추가하면 `layerNav.ts`의 `LAYER_NAV_ITEMS`에 등록한다(안 하면 고아
-  라우트).
 - Swiper `loop` + `centeredSlides`는 슬라이드가 적으면 멈춘다 → 슬라이드 배열 자체를 반복한다.
   SSR 직후 FOUC는 `onSwiper` 전까지 `opacity-0`으로 막는다.
 
@@ -98,15 +94,15 @@
 ```
 Server Component ─ serverFetch() ─┐
                                   ├─> /api/* Route Handler ─ cmsApiFetch() ─> cms.api
-Client Component ─ axiosInstance ─┘
+Client Component ─ (Server Action) ─┘
 ```
 
 - cms.api는 **`src/app/api/*/route.ts` 안에서만** 호출한다. 컴포넌트·훅에서 `cmsApiFetch`를 직접
   부르지 않는다.
-- `axiosInstance`(브라우저용)와 cms.api 클라이언트(서버용)는 보안 경계상 **절대 합치지 않는다.**
+- 브라우저용 클라이언트와 cms.api 클라이언트(서버용)는 보안 경계상 **절대 합치지 않는다.**
   `CMS_API_KEY`가 클라이언트 번들에 들어가면 안 된다.
-- 서버 컴포넌트의 데이터 조회는 `src/lib/api/*` getter(`serverFetch` 래퍼)를 쓴다. `getMe()`처럼
-  실패 시 throw 대신 `null`을 돌려주는 getter도 있으니 시그니처를 확인한다.
+- 서버 컴포넌트의 데이터 조회는 `src/lib/api/*` getter(`serverFetch` 래퍼)를 쓴다. 실패 시 throw할지
+  `null`을 돌려줄지는 getter마다 다르니 시그니처를 확인한다.
 - Supabase를 직접 호출하지 않는다. DB 스키마·공유 테이블 변경은 cms.api 저장소에서만 한다.
 - cms.api의 nullable 필드도 실제 DB는 NOT NULL일 수 있다. `null` 대신 `[]` / `0` / `false`를 보낸다.
 
@@ -145,11 +141,9 @@ export async function POST(request: NextRequest) {
 
 ## 10. 인증·라우팅
 
-- 쿠키 상수와 헬퍼는 `src/lib/cmsApi/cookies.ts`. Edge middleware도 import하므로 **`next/headers`를
-  import하지 않는다.** 서버 쿠키 헬퍼는 `session.ts`.
-- 보호 경로는 `/mypage`뿐이다(`src/middleware.ts`).
-- `/login`, `/register`는 페이지가 아니라 `openAuthModal()`을 열고 `/`로 `replace`한다. `?next=` 값은
-  `sanitizeInternalPath`로 검증한 뒤에만 이동한다.
+- 로그인 화면·미들웨어·소셜 로그인은 MODA 저장소로 분리됐고 이 앱에는 없다. 남은 인증 코드는 견적
+  Route Handler가 쓰는 `getAccessToken()`(`lib/cmsApi/session.ts`)뿐이다.
+- 로그인이 필요한 기능을 다시 넣으려면 MODA와 세션이 분리돼 있다는 점(호스트 전용 쿠키)부터 따져 본다.
 - `redirect()`를 `try/catch` 안에서 쓰면 `isRedirectError(err)`는 반드시 다시 throw한다.
 - Server Action은 `src/app/actions/`에 둔다.
 
