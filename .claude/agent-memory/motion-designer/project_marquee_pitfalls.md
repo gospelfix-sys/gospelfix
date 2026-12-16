@@ -21,4 +21,7 @@ metadata:
 
 6. 2026-12-15 카드 호버(y -4, 그림자 레이어 opacity, 썸네일 scale 1.03) 추가. 카드는 서버에서 그려 ReactNode로 넘기므로 썸네일은 서버 파일에서 `import * as motion from "motion/react-client"`로 그리고 variants(rest/hover)만 받는다. 클라이언트 모듈의 상수는 서버에서 값으로 import할 수 없어(클라이언트 참조가 됨) 키 이름을 주석으로 맞췄다. 클라이언트 카드 래퍼의 whileHover가 RSC 경계를 넘어 정상 전파됨을 측정으로 확인. 마퀴 컨테이너가 overflow-hidden이라 떠오름·그림자가 잘리지 않게 `-my-4 py-4`로 여유를 줬다. 카드·칩 단위 stagger는 카드가 가장자리에서 계속 들어오므로 넣지 않았다.
 
+7. 2026-12-16 모바일 터치 홀드 정지 추가: hover 분기는 터치를 계속 제외하고, pointerdown(touch)로 같은 hovered를 켜고 pointerup/cancel(touch만)로 끈다. 굳음 방지로 window pointerup/pointercancel(touch만)을 blur 해제 effect에 함께 둔다. 마우스 up은 영역 위에 남아 있을 수 있어 풀면 안 된다. 터치 후 호환 mouse 이벤트는 pointer 이벤트가 아니라 hover 분기를 다시 켜지 않는다.
+   **How to apply:** Chrome 확장으로는 실제 터치·스크롤 cancel을 못 만든다 → 합성 PointerEvent(pointerType "touch")로 트랙 transform 이동량을 샘플링하고, 실제 스크롤 cancel은 실기기 확인 항목으로 보고.
+
 관련: [[highlight-mark-inview]], [[inline-text-rolling-pitfalls]], [[quote-floating-cta-motion]]

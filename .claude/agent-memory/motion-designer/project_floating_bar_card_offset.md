@@ -13,4 +13,7 @@ metadata:
 3. ui/Button에는 `active:translate-y-px`(CSS transform)가 있어 motion transform을 직접 걸면 충돌 → motion.div 래퍼에 whileHover/whileTap.
 4. 검증 함정: Chrome 확장 `resize_window`가 이 환경에서 innerWidth를 바꾸지 못했다(1295 유지). 모바일 배치는 계산으로만 확인됨.
 
+5. 2026-12-16: 숨김 구간을 `HIDE_ZONE_IDS`(마감 CTA 바 + 고객 후기 섹션)로 일반화, IO는 Set 누적. 후기 섹션 id 상수는 서버·클라 공용이라 `"use client"`가 아닌 layerContent.ts에 둠. 바 폭은 max-w-2xl(672px, 내용 480px로 여유).
+   **Why:** 바가 후기 카드를 가린다는 요청. 360px 폭에서는 바 내용(304px)이 넘침 — 폭 변경과 무관한 기존 문제로 미해결.
+
 관련: [[quote-floating-cta-motion]]

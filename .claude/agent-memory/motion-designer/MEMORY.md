@@ -10,6 +10,7 @@
 - [layoutId vs scroll lock](project_layoutid_scroll_lock_pitfalls.md) — 모달 닫힘 시 body fixed 해제로 scrollY만큼 세로 보간, 모달 중 searchParams 소실
 - [Loading skeleton structure](project_loading_skeleton_structure.md) — 정적 Skeleton+SkeletonPulse 구조, Preload 트릭 실패, LayerShellLoading fallback
 - [Marquee pitfalls](project_marquee_pitfalls.md) — speed=0이면 재개 불가(MIN_SPEED+pause), reduced motion은 motion-reduce CSS 스왑, 이음매 계산, 호버 정지 0.15s·격리 탭 측정
+- [Floating bar merge morph](project_floating_bar_merge_morph.md) — 스크롤 연동 합치기: styleEffect로 style= 없이, 닿을 자리 목표, 착지/이탈 교대 순서
 - [Open special banner intro](project_open_special_banner_intro.md) — 숫자 롤링·화살표 1회: 플로팅=세션 첫 노출, 섹션=inView once, MotionConfig로 reduced
 - [Pricing discount reveal](project_pricing_discount_reveal.md) — Swiper 가로 슬라이드도 기본 viewport whileInView OK, 모바일 폭은 390px iframe으로 측정
 - [Highlight mark in-view](project_highlight_mark_inview.md) — scaleX 0 요소는 IO 트리거 불가(부모가 whileInView), /layer엔 MotionConfig 없음, smooth scroll 측정 함정

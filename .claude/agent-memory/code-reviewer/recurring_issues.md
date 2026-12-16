@@ -118,6 +118,8 @@ type: feedback
 
 - 후속(2026-12-15): 후기 WebP·가격표 할인 모션·오픈특가 플로팅 바(`LayerFloatingCta`/`OpenSpecialBanner`) 리뷰 APPROVED(조건부). 위반 없음(style=/asChild/any/raw button 0). 잔여 Minor: "고유한 브랜드 아이덴티티를 정의하고 녹여냅니다" 문구가 pricingData(value+emphasis x2)·layerContent에 5회 리터럴 중복(emphasis는 value 부분 문자열이어야 해 드리프트 위험, 상수 추출 권장), chatFlow `SITE_LABEL_PRO`="홈페이지 (프로)"는 pricing 프로=쇼핑몰과 어긋남, `/layer`에 `QuoteChatModal`이 3곳(ClosingCta·FloatingCta·QuoteFloatingButton)에 독립 인스턴스, `LAYER_OPEN_SPECIAL.remaining` 수동값("N곳 남음" 근거 필요). Bash 없는 세션이라 tsc/lint 미실행.
 
+- 후속(2026-12-16): 마퀴 터치 정지(pointerType 분기+window up/cancel 해제)·플로팅 바 스크롤 모핑(`LayerFloatingCta`)·포트폴리오 정리 리뷰 APPROVED(조건부). 판단 선례: motion `styleEffect`로 DOM에 imperative 적용하는 스크롤 연동 값은 JSX `style=`이 아니므로 허용(주석으로 사유 명시). 마감 CTA 뒤에는 `(public)/layout`의 Footer가 이어지므로 "페이지 맨 아래"가 아니다. 데스크톱(합치기)은 마감 CTA 통과 후 플로팅 바가 안 돌아오고 모바일(비합치기)은 Footer 위에 다시 뜬다. 잔여 Minor: 훅 `useOpenSpecialMergeEnabled`가 `src/hooks/`가 아닌 컴포넌트 파일에 있음, `LAYER_OPEN_SPECIAL_ID`와 `LAYER_TESTIMONIALS_ID` 정의 위치 불일치, `LAYER_OPEN_SPECIAL.remaining` 8→6 변경은 사용자 확인 필요(#22), `.description` 전역 클래스명이 일반적.
+
 ## B. 아키텍처 메모
 
 ### BFF 데이터 흐름
