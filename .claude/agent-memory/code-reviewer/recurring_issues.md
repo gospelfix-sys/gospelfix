@@ -122,6 +122,11 @@ type: feedback
 
 - 후속(2026-12-16): MODA 저장소 분리 diff 리뷰 BLOCKED. 저장소를 쪼갤 때 (a) 리다이렉트로 외부 호스트로 보낸 경로(`/login`)를 남은 코드(`oauth.ts` redirectToLogin, axios 401, `signOut` 기본값)가 여전히 자기 앱 경로로 가정, (b) 호출부가 사라진 인증 스택(`AuthProvider`/`AuthModal`/`api/auth/*`)이 루트 레이아웃에 상주하며 매 페이지 `/api/auth/me`·`refresh` 호출, (c) 루트 `ROADMAP.md`가 삭제된 `docs/PRD.md`·`docs/ROADMAP.md`를 링크하고 공개 저장소에 수수료율(70/30)을 담음, (d) `CLAUDE.md`·`rules/code-conventions.md`·`cookies.ts` 주석이 삭제된 middleware/`openAuthModal`/쿠폰 흐름을 서술. 분리 리뷰 때는 "리다이렉트 대상이 된 경로를 참조하는 잔존 코드"와 루트 문서 링크를 먼저 grep한다.
 
+### 23. 캔버스 장식 효과(SnowEffect) 리뷰 포인트 (2026-12-17 APPROVED 조건부)
+- 순수 시각 효과라 쿠키 동의 게이팅 대상 아님(추적 SDK 아님). `data-snow-surface/-shape/-glyphs` 표식은 공용 마케팅 컴포넌트(OpenSpecialBanner·LayerFloatingCta·LayerClosingCta·HeroRollingWord)에 흩어져 있어 표식 이름이 바뀌면 조용히 눈이 안 쌓인다.
+- 확인 완료: rAF·리스너(resize·visibility·matchMedia 2종·fonts loadingdone) 전부 cleanup, `disposed` 가드, reduced-motion 즉시 정지, aria-hidden+pointer-events-none, style= 0건.
+- 잔여 Minor: 매 프레임 `readEffectiveAlpha`가 조상 체인 getComputedStyle를 표면마다 호출, 900줄 단일 파일(순수 함수는 lib로 분리 가능), paintGlyphCaps/paintSnowCap 그라디언트·그림자 중복, `SHOW_CONSULT_CARD=false`로 QuoteFloatingButton이 도달 불가 코드, 시즌 효과가 만료·토글 없이 상시 노출, 모바일 주소창 resize마다 캔버스 재할당, `border-[1.5px]` 리터럴과 `OPEN_SPECIAL_BORDER_WIDTH` 이중 정의.
+
 ## B. 아키텍처 메모
 
 ### BFF 데이터 흐름
