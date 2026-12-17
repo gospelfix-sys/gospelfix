@@ -12,7 +12,7 @@ import { THEME_INIT_SCRIPT } from "@/lib/theme";
 const NAVER_SITE_VERIFICATION = process.env.NEXT_PUBLIC_NAVER_SITE_VERIFICATION?.trim();
 
 export const metadata: Metadata = {
-  title: "GOSPELFIX",
+  title: "가스펄픽스 GOSPELFIX",
   description: SITE_DESCRIPTION,
   metadataBase: new URL(SITE_URL),
   // "./"는 페이지마다 자기 경로(쿼리 제외)로 풀려, gospelfix-ashy.vercel.app 중복 문서를

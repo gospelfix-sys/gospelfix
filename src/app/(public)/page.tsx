@@ -18,7 +18,8 @@ import { SITE_DESCRIPTION } from "@/lib/siteMetadata";
 import type { PortfolioListItem } from "@/types/portfolio.types";
 
 export const metadata: Metadata = {
-  title: "GOSPELFIX | 공식홈페이지",
+  // 네이버에서 "가스펄픽스"로 검색하는 사람이 많아 한글 브랜드명을 제목 앞에 둔다
+  title: "가스펄픽스 GOSPELFIX | 공식홈페이지",
   description: SITE_DESCRIPTION,
 };
 

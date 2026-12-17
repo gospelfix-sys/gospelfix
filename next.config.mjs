@@ -20,7 +20,6 @@ const MODA_PATHS = [
   ["/pay", "/pay"],
   ["/login", "/login"],
   ["/register", "/register"],
-  ["/rss.xml", "/rss.xml"],
   // 과거 이름들
   ["/mall", "/"],
   ["/mall/:path*", "/:path*"],
