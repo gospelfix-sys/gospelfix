@@ -10,6 +10,7 @@ import { LayerIncluded } from "@/components/marketing/LayerIncluded";
 import { LayerPromise } from "@/components/marketing/LayerPromise";
 import { LayerQuality } from "@/components/marketing/LayerQuality";
 import { LayerTestimonials } from "@/components/marketing/LayerTestimonials";
+import { SnowEffect } from "@/components/marketing/SnowEffect";
 import { PricingSection } from "@/components/marketing/PricingSection";
 import PortfolioSwiper from "@/components/marketing/PortfolioSwiper";
 import { serverFetch } from "@/lib/serverFetch";
@@ -52,8 +53,11 @@ export default async function OfficialHomePage() {
     <div className="flex flex-col">
       {/* 히어로 */}
       <section className="min-h-[100vh] flex flex-col items-center justify-center gap-8 px-6 pt-16 pb-12 text-center">
-        {/* 배지 */}
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gf-white border border-gf-border text-gf-black text-sm font-bold shadow-sm">
+        {/* 배지 — data-snow-surface: 윗면에 눈이 쌓이는 표면(SnowEffect) */}
+        <div
+          data-snow-surface
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gf-white border border-gf-border text-gf-black text-sm font-bold shadow-sm"
+        >
           <span className="w-2 h-2 rounded-full bg-gf-orange shrink-0" />
           GOSPELFIX 브랜딩부터 챗봇 홈페이지까지
         </div>
@@ -82,6 +86,7 @@ export default async function OfficialHomePage() {
         <div className="flex flex-col sm:flex-row gap-3">
           <Link
             href="#pricing"
+            data-snow-surface
             className="px-7 py-3.5 rounded-full border border-gf-orange text-gf-orange text-sm font-bold no-underline flex items-center justify-center"
           >
             솔루션 보기
@@ -125,6 +130,9 @@ export default async function OfficialHomePage() {
       {/* 마감 CTA */}
       <LayerClosingCta />
       <LayerFloatingCta />
+
+      {/* 홈에만 띄우는 눈 내림·쌓임 효과 */}
+      <SnowEffect />
     </div>
   );
 }
