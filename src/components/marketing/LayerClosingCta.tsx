@@ -13,7 +13,7 @@ export function LayerClosingCta() {
   const [chatOpen, setChatOpen] = useState(false);
 
   return (
-    <section className="border-t border-gf-border bg-gf-orange-bg px-6 pt-20 pb-24">
+    <section className="overflow-hidden border-t border-gf-border bg-gf-orange-bg px-6 pt-20">
       <div className="mx-auto flex max-w-5xl flex-col items-center gap-10 text-center">
         <h2 className="text-xl leading-snug font-black tracking-tight text-gf-black sm:text-3xl">
           신규 서비스 런칭 및 대표 포트폴리오 확보를 위해,
@@ -26,6 +26,19 @@ export function LayerClosingCta() {
         <div id={LAYER_OPEN_SPECIAL_ID} className="w-full">
           <OpenSpecialBanner mergeTarget onChatOpen={() => setChatOpen(true)} />
         </div>
+      </div>
+
+      {/* 거대 워드마크 — 장식용이라 스크린리더에서 제외하고, 높이를 글자보다 낮게 고정해 아래쪽을
+          섹션 끝에서 잘라낸다. 글자 크기를 vw로 잡아 뷰포트 폭에 비례해 가로를 채운다.
+          섹션의 좌우 여백(px-6)을 -mx-6으로 상쇄해 화면 폭 전체를 쓴다.
+          data-snow-glyphs: 박스 윗변이 아니라 글자 윗 윤곽(보이는 부분만)에 눈이 쌓인다(SnowEffect) */}
+      <div
+        aria-hidden="true"
+        data-snow-glyphs
+        className="-mx-6 mt-20 h-[10vw] select-none overflow-hidden whitespace-nowrap text-center font-kr text-[19vw] leading-[0.75] tracking-[-0.04em]"
+      >
+        <span className="font-black text-gf-black">GOSPEL</span>
+        <span className="font-light text-gf-orange">FIX</span>
       </div>
 
       <QuoteChatModal open={chatOpen} onOpenChange={setChatOpen} />
