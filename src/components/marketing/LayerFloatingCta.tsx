@@ -16,6 +16,9 @@ import { QuoteChatModal } from "@/components/quote/chat/QuoteChatModal";
 import { QuoteFloatingButton } from "@/components/marketing/QuoteFloatingButton";
 import {
   LAYER_OPEN_SPECIAL_ID,
+  OPEN_SPECIAL_BORDER_WIDTH,
+  OPEN_SPECIAL_CONTENT_OPACITY_VAR,
+  OPEN_SPECIAL_GLASS_CLASS,
   OpenSpecialBanner,
   useOpenSpecialMergeEnabled,
 } from "@/components/marketing/OpenSpecialBanner";
@@ -31,6 +34,9 @@ import { cn } from "@/lib/utils";
 // 플로팅 바 높이(h-16 = 64px) + 바와 상담 카드 사이 간격 12px.
 // 플로팅 바가 보이는 동안 QuoteFloatingButton이 바에 가리지 않도록 이만큼 위로 올린다.
 const FLOATING_BAR_CARD_OFFSET = 76;
+
+// 우하단 챗봇 상담 카드(인물 이미지 + 상담신청 알약)를 숨긴다. 다시 노출하려면 true로 바꾼다.
+const SHOW_CONSULT_CARD = false;
 
 // 첫 화면 로딩 연출과 겹치지 않도록 이만큼 스크롤한 뒤에 바를 처음 띄운다
 const FLOATING_BAR_REVEAL_SCROLL_Y = 120;
@@ -53,7 +59,34 @@ function lerp(from: number, to: number, t: number) {
   return from + (to - from) * t;
 }
 
-// 바 형태 껍데기(shell)와 내용(content), 바 전체·큰 바의 opacity. 스크롤마다 바뀌는 값이라
+// 껍데기의 주황 테두리 + 그림자를 화면상 크기로 유지하는 box-shadow.
+// CSS border는 크롬이 두께를 기기 픽셀 단위로 내림해서, 스케일로 나눈 값을 넣으면 1.5px → 1px → 0.5px로
+// 계단처럼 얇아진다(측정). inset 그림자 오프셋은 내림되지 않으므로 8방향 inset 그림자로 테두리를 그리고
+// 축별 스케일로 나눠 비균일 스케일에서도 큰 바의 1.5px border와 같은 두께로 보이게 한다.
+// 바깥 그림자(shadow-xl과 같은 값)도 함께 되돌려 큰 바와 교대할 때 그림자가 튀지 않게 한다
+function shellShadowAt(scaleX: number, scaleY: number) {
+  const width = OPEN_SPECIAL_BORDER_WIDTH;
+  const diagonal = width * Math.SQRT1_2;
+  const ring = [
+    [width, 0],
+    [-width, 0],
+    [0, width],
+    [0, -width],
+    [diagonal, diagonal],
+    [diagonal, -diagonal],
+    [-diagonal, diagonal],
+    [-diagonal, -diagonal],
+  ].map(([x, y]) => `inset ${x / scaleX}px ${y / scaleY}px 0 0 var(--gf-orange)`);
+  // 흐림 반경은 축을 나눌 수 없어 두 스케일의 기하평균으로 근사한다
+  const blurScale = Math.sqrt(scaleX * scaleY);
+  const outer = [
+    `0 ${20 / scaleY}px ${25 / blurScale}px ${-5 / blurScale}px rgb(0 0 0 / 0.1)`,
+    `0 ${8 / scaleY}px ${10 / blurScale}px ${-6 / blurScale}px rgb(0 0 0 / 0.1)`,
+  ];
+  return [...ring, ...outer].join(", ");
+}
+
+// 바 형태 껍데기(shell)와 내용(content), 큰 바의 opacity·내용 opacity. 스크롤마다 바뀌는 값이라
 // React state 대신 motion value로 두고 styleEffect로 요소에 그린다(인라인 style= 없이)
 function createMorphValues() {
   return {
@@ -62,12 +95,14 @@ function createMorphValues() {
     shellScaleX: motionValue(1),
     shellScaleY: motionValue(1),
     shellRadius: motionValue("9999px"),
+    shellShadow: motionValue(shellShadowAt(1, 1)),
+    shellOpacity: motionValue(1),
     contentX: motionValue(0),
     contentY: motionValue(0),
     contentScale: motionValue(1),
     contentOpacity: motionValue(1),
-    barOpacity: motionValue(1),
     targetOpacity: motionValue(1),
+    targetContentOpacity: motionValue(1),
     targetPointerEvents: motionValue("auto"),
   };
 }
@@ -84,6 +119,7 @@ export function LayerFloatingCta() {
   const mergePhaseRef = useRef<MergePhase>("idle");
   const [morph] = useState(createMorphValues);
   const anchorRef = useRef<HTMLDivElement>(null);
+  // 플로팅 바 전체(눈 쌓임 표면 루트, inert 대상)
   const barRef = useRef<HTMLDivElement>(null);
   const shellRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -144,6 +180,8 @@ export function LayerFloatingCta() {
       morph.shellScaleX.set(scaleX);
       morph.shellScaleY.set(scaleY);
       morph.shellRadius.set(`${height / 2 / scaleX}px / ${height / 2 / scaleY}px`);
+      // 테두리·그림자도 같은 방식으로 보정해 커지는 동안 화면상 두께를 유지한다
+      morph.shellShadow.set(shellShadowAt(scaleX, scaleY));
       // 내용: 글자가 찌그러지지 않게 균일 스케일만 쓰고 껍데기 중앙을 따라간다.
       // 큰 바 안에 들어가는 쪽 비율(가로·세로 중 작은 쪽)까지만 키운다
       morph.contentX.set(left + width / 2 - (fromLeft + fromWidth / 2));
@@ -157,6 +195,7 @@ export function LayerFloatingCta() {
       morph.shellScaleX.set(1);
       morph.shellScaleY.set(1);
       morph.shellRadius.set("9999px");
+      morph.shellShadow.set(shellShadowAt(1, 1));
       morph.contentX.set(0);
       morph.contentY.set(0);
       morph.contentScale.set(1);
@@ -209,9 +248,11 @@ export function LayerFloatingCta() {
     const unbind = styleEffect(target, {
       opacity: morph.targetOpacity,
       pointerEvents: morph.targetPointerEvents,
+      [OPEN_SPECIAL_CONTENT_OPACITY_VAR]: morph.targetContentOpacity,
     });
     return () => {
       morph.targetOpacity.set(1);
+      morph.targetContentOpacity.set(1);
       morph.targetPointerEvents.set("auto");
       unbind();
     };
@@ -219,18 +260,18 @@ export function LayerFloatingCta() {
 
   // 바가 (다시) 마운트될 때마다 새 요소에 값을 연결하고 현재 스크롤 위치로 맞춘다
   useEffect(() => {
-    const bar = barRef.current;
     const shell = shellRef.current;
     const content = contentRef.current;
-    if (!barVisible || !bar || !shell || !content) return;
+    if (!barVisible || !shell || !content) return;
     const unbinds = [
-      styleEffect(bar, { opacity: morph.barOpacity }),
       styleEffect(shell, {
         x: morph.shellX,
         y: morph.shellY,
         scaleX: morph.shellScaleX,
         scaleY: morph.shellScaleY,
         borderRadius: morph.shellRadius,
+        boxShadow: morph.shellShadow,
+        opacity: morph.shellOpacity,
       }),
       styleEffect(content, {
         x: morph.contentX,
@@ -248,32 +289,36 @@ export function LayerFloatingCta() {
     return () => window.removeEventListener("resize", updateMorph);
   }, [updateMorph, barVisible]);
 
-  // 큰 바가 제자리에 닿은 순간에만 짧게 교대한다. 이 구간에서는 껍데기가 큰 바와 정확히 겹쳐 있으므로
-  // 큰 바를 먼저 아래에 불투명하게 깔고 위의 플로팅 바만 걷어 낸다(둘 다 반투명해지는 순간이 없어
-  // 주황색이 옅어지는 깜빡임이 없다).
-  // 되돌아갈 때는 껍데기가 바로 스크롤을 따라 큰 바에서 떨어지므로, 페이드를 기다리면 큰 바가 잠깐
-  // 남아 잔상이 된다. 겹쳐 있는 그 순간 껍데기를 불투명하게 덮고 큰 바를 숨긴 뒤 내용만 페이드인한다
+  // 큰 바가 제자리에 닿은 순간에만 짧게 교대한다. 이 구간에서는 껍데기가 큰 바와 정확히 겹쳐 있고
+  // 두 바의 글래스 면·테두리·그림자가 같으므로, 면은 그 자리에서 즉시 바꾸고(반투명 글래스가 두 겹으로
+  // 겹쳐 진해지는 순간이 없다) 글자 등 내용만 플로팅 → 큰 바로 크로스페이드한다.
+  // 되돌아갈 때도 겹쳐 있는 그 순간 면을 즉시 플로팅 껍데기로 바꾸고 큰 바를 숨긴 뒤 내용만 페이드인한다
+  // (페이드를 기다리면 껍데기가 스크롤로 먼저 떨어져 큰 바가 잔상으로 남는다)
   useEffect(() => {
     if (!mergeActive) {
-      morph.barOpacity.set(1);
+      morph.shellOpacity.set(1);
       morph.contentOpacity.set(1);
       morph.targetOpacity.set(1);
+      morph.targetContentOpacity.set(1);
       morph.targetPointerEvents.set("auto");
       return;
     }
     if (mergePhase === "landed") {
+      morph.shellOpacity.set(0);
       morph.targetOpacity.set(1);
       morph.targetPointerEvents.set("auto");
-      const controls = animate(morph.barOpacity, 0, CROSSFADE_TRANSITION);
-      return () => controls.stop();
+      // 단계 전환으로 이전 페이드가 끊겨도 현재 값에서 이어 간다
+      const controls = [
+        animate(morph.contentOpacity, 0, CROSSFADE_TRANSITION),
+        animate(morph.targetContentOpacity, 1, CROSSFADE_TRANSITION),
+      ];
+      return () => controls.forEach((control) => control.stop());
     }
+    morph.shellOpacity.set(1);
     morph.targetOpacity.set(0);
+    // 큰 바가 숨은 동안 내용을 0으로 맞춰 두어 다음 착지 때 내용이 0부터 페이드인한다
+    morph.targetContentOpacity.set(0);
     morph.targetPointerEvents.set("none");
-    // morphing → idle처럼 단계만 바뀌어 이전 페이드가 끊긴 경우에도 현재 값에서 1까지 이어 간다
-    if (morph.barOpacity.get() < 1) {
-      morph.barOpacity.set(1);
-      morph.contentOpacity.set(0);
-    }
     if (morph.contentOpacity.get() >= 1) return;
     const controls = animate(morph.contentOpacity, 1, CROSSFADE_TRANSITION);
     return () => controls.stop();
@@ -307,19 +352,27 @@ export function LayerFloatingCta() {
               exit={{ opacity: 0, y: slideY, transition: PANEL_EXIT_TRANSITION }}
               className="pointer-events-auto w-full max-w-2xl"
             >
-              <div ref={barRef} className={cn("relative", barLanded && "pointer-events-none")}>
-                {/* 주황 알약 배경만 따로 둬서 비균일 스케일로 큰 바 크기까지 늘린다 */}
+              {/* data-snow-surface/-shape: 눈 더미는 합치기 중 커지는 배경(shell)의 윗면을 따라간다(SnowEffect) */}
+              <div
+                ref={barRef}
+                data-snow-surface
+                className={cn("relative", barLanded && "pointer-events-none")}
+              >
+                {/* 글래스 알약 배경만 따로 둬서 비균일 스케일로 큰 바 크기까지 늘린다(큰 바와 같은 면).
+                  backdrop-filter는 transform이 걸린 요소 자신에서는 정상 동작하고, 조상 opacity가 1 미만인
+                  등장·퇴장 순간에만 블러가 빠진다(그때는 바 전체가 옅어지는 중이라 눈에 띄지 않음).
+                  테두리·그림자는 border·shadow 클래스 대신 shellShadowAt()의 box-shadow로 그린다 */}
                 <div
                   ref={shellRef}
+                  data-snow-shape
                   aria-hidden="true"
-                  className="absolute inset-0 origin-top-left rounded-full bg-gf-orange shadow-xl"
+                  className={cn(
+                    "absolute inset-0 origin-top-left rounded-full",
+                    OPEN_SPECIAL_GLASS_CLASS,
+                  )}
                 />
                 <div ref={contentRef} className="relative">
-                  <OpenSpecialBanner
-                    variant="floating"
-                    className="bg-transparent shadow-none"
-                    onChatOpen={() => setChatOpen(true)}
-                  />
+                  <OpenSpecialBanner variant="floating" onChatOpen={() => setChatOpen(true)} />
                 </div>
               </div>
             </motion.div>
@@ -327,7 +380,9 @@ export function LayerFloatingCta() {
         </AnimatePresence>
       </div>
 
-      <QuoteFloatingButton bottomOffset={barResting ? FLOATING_BAR_CARD_OFFSET : 0} />
+      {SHOW_CONSULT_CARD && (
+        <QuoteFloatingButton bottomOffset={barResting ? FLOATING_BAR_CARD_OFFSET : 0} />
+      )}
 
       <QuoteChatModal open={chatOpen} onOpenChange={setChatOpen} />
     </>

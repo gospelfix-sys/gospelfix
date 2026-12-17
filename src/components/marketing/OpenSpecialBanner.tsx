@@ -23,6 +23,19 @@ export type OpenSpecialBannerVariant = "section" | "floating";
 // 마감 CTA 섹션의 바 래퍼 id. 플로팅 바가 이 요소의 노출 여부를 감시한다
 export const LAYER_OPEN_SPECIAL_ID = "layer-open-special";
 
+// 두 바(섹션·플로팅)가 함께 쓰는 프로스티드 글래스 면. 합쳐질 때 같은 모습이어야 하므로 한 곳에 둔다.
+// 뒤에 비칠 요소가 없는 단색 배경 위에서도 면이 보이도록 흰 면을 72%로 꽤 불투명하게 깔고,
+// 테마 토큰(gf-white)을 섞어 다크 테마에서는 어두운 글래스 + 밝은 글자(gf-black)가 된다
+export const OPEN_SPECIAL_GLASS_CLASS =
+  "bg-[color-mix(in_srgb,var(--gf-white)_72%,transparent)] backdrop-blur-xl backdrop-saturate-150";
+
+// 글래스 면의 주황 테두리 두께(px). 섹션 바는 border로, 플로팅 바는 스케일 보정한 box-shadow로 같은 두께를 그린다
+export const OPEN_SPECIAL_BORDER_WIDTH = 1.5;
+
+// 플로팅 바와 교대할 때 섹션 바의 면은 그대로 두고 내용만 페이드인하도록, LayerFloatingCta가 섹션 바 래퍼에
+// 이 CSS 변수를 매 프레임 쓴다. 변수가 없으면 1(합치기를 쓰지 않는 폭·움직임 감소에서는 항상 보임)
+export const OPEN_SPECIAL_CONTENT_OPACITY_VAR = "--open-special-content-opacity";
+
 // 등장 연출 순서: 바 도착(0.3초) → 숫자가 0부터 굴러 현재 값에 안착 → 버튼 화살표가 한 번 밀렸다 돌아옴.
 // 시선이 한 곳씩 차례로 가도록 겹치지 않게 이어 붙이고, 반복하지 않는다.
 const DIGIT_ROLL_TRANSITION = { duration: 0.5, ease: "easeOut", delay: 0.15 } as const;
@@ -83,7 +96,7 @@ interface OpenSpecialBannerProps {
   className?: string;
 }
 
-// 오픈특가 주황 바. 마감 CTA 섹션과 하단 플로팅 바가 같은 JSX를 공유한다
+// 오픈특가 바. 마감 CTA 섹션(주황 바)과 하단 플로팅 바(글래스 껍데기 위의 내용)가 같은 JSX를 공유한다
 export function OpenSpecialBanner({
   onChatOpen,
   variant = "section",
@@ -125,11 +138,21 @@ export function OpenSpecialBanner({
         // 합치기 여부는 마운트 뒤에야 알 수 있어(서버는 항상 false) 바뀌면 새로 마운트해 initial을 다시 적용한다
         key={isMergeTarget ? "merge-target" : "self-reveal"}
         {...revealProps}
+        // 섹션 바 윗면에도 눈이 쌓인다(SnowEffect). 플로팅 바와 합쳐지는 동안에는 래퍼 opacity가 0이라
+        // 조상 opacity 곱으로 눈이 내려앉지도 그려지지도 않아 플로팅 바 눈 더미와 겹치지 않는다.
+        // 플로팅 바는 합치기 때 늘어나는 껍데기에 따로 표시하므로 여기서는 빼둔다
+        data-snow-surface={isFloating ? undefined : ""}
         className={cn(
-          "bg-gf-orange text-white shadow-xl",
+          "text-gf-black",
+          // 플로팅 바는 면을 직접 칠하지 않는다. 합치기 때 따로 늘어나는 LayerFloatingCta의 껍데기가
+          // 같은 글래스 면을 맡는다
           isFloating
             ? "flex h-16 items-center justify-between gap-3 rounded-full px-4 md:px-8"
-            : "flex flex-col items-start gap-6 rounded-[2rem] p-8 md:flex-row md:items-center md:justify-between md:rounded-full md:px-12 md:py-8",
+            : cn(
+                "flex flex-col items-start gap-6 rounded-[2rem] border-[1.5px] border-gf-orange p-8 shadow-xl md:flex-row md:items-center md:justify-between md:rounded-full md:px-12 md:py-8",
+                OPEN_SPECIAL_GLASS_CLASS,
+                "[&>*]:opacity-[var(--open-special-content-opacity,1)]",
+              ),
           className,
         )}
       >
@@ -155,7 +178,8 @@ export function OpenSpecialBanner({
               <span
                 key={index}
                 className={cn(
-                  "relative overflow-clip bg-white font-black text-gf-orange",
+                  // 반투명 흰 글래스 위에서 흰 칸이 면에 묻히지 않도록 옅은 테두리로 경계를 준다
+                  "relative overflow-clip bg-white font-black text-gf-orange ring-1 ring-black/10",
                   isFloating
                     ? "h-9 w-7 rounded-lg text-xl sm:h-10 sm:w-8 sm:text-2xl"
                     : "h-16 w-14 rounded-xl text-4xl sm:h-20 sm:w-16 sm:text-5xl",
