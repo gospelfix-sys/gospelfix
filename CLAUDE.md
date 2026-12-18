@@ -96,5 +96,5 @@ Client Component ─ (Server Action) ─┘
 - 커밋 요청 시 `code-reviewer` 에이전트가 먼저 APPROVED를 내야 한다. `git-commit-pusher` 에이전트는 Bash가 없어 실제 커밋을 못 한다 → 리뷰(APPROVED) 후 메인 세션이 직접 커밋/푸시하고 `git log`로 검증.
 - `pkill -f "next dev"`는 형제 저장소(cms.api) 서버까지 죽인다 → `lsof -i :포트`로 PID 지정.
 - 여러 저장소를 오갈 때 `pwd`로 cwd를 확인한 뒤 tsc/lint 실행.
-- `.claude/agents/`에는 핵심 5개(`code-reviewer`, `component-writer`, `motion-designer`, `license-counsel`, `git-commit-pusher`)와 기획용 3개(`development-planner`, `prd-generator`, `prd-validator`; 뒤 둘은 `agents/docs/` 아래, 에이전트 메모리 공통 가이드는 `rules/agent-memory-guide.md`)가 있다(과거 모노레포 시절 에이전트는 삭제). 어긋나는 내용이 보이면 이 문서와 `.claude/rules/`를 우선한다.
+- `.claude/agents/`에는 핵심 5개(`code-reviewer`, `component-writer`, `motion-designer`, `license-counsel`, `git-commit-pusher`), 자문용 1개(`vercel-advisor`: 읽기 전용, Next.js 성능·UI 접근성·컴포넌트 합성·Vercel 비용·문서 문체를 `vercel-labs/agent-skills` 스킬로 점검하고 권고만 보고. 수정은 하지 않으므로 반영은 `component-writer`·`motion-designer`가 맡고, 배포 스킬은 메인 세션이 확인 후 직접 쓴다)와 기획용 3개(`development-planner`, `prd-generator`, `prd-validator`; 뒤 둘은 `agents/docs/` 아래, 에이전트 메모리 공통 가이드는 `rules/agent-memory-guide.md`)가 있다(과거 모노레포 시절 에이전트는 삭제). 어긋나는 내용이 보이면 이 문서와 `.claude/rules/`를 우선한다.
 - `.claude/memory/MEMORY.md`에 프로젝트 히스토리/결정 사항 인덱스가 있다. 날짜가 박힌 `project_*.md`는 당시 기준이며 최신 리네임/스왑 항목을 먼저 확인할 것.
