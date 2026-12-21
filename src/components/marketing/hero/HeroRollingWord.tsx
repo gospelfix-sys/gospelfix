@@ -63,13 +63,14 @@ export function HeroRollingWord({ words, className }: HeroRollingWordProps) {
   return (
     // overflow-clip: 테두리 안쪽(둥근 모서리 포함)에서 단어를 잘라 낸다. overflow-hidden과 달리
     // inline 요소의 baseline을 바꾸지 않아 h1 줄 높이가 그대로 유지된다
-    // my-2: h1이 leading-none이라 위·아래 줄 글자와 테두리가 붙어 보여서, 알약 바깥에 세로 여백을 둔다
+    // mb-2 mt-4: h1이 leading-none이라 위·아래 줄 글자와 테두리가 붙어 보여서, 알약 바깥에 세로 여백을 둔다.
+    // 위쪽은 윗면에 쌓이는 눈이 위 줄 글자에 닿지 않도록 더 넓게 둔다
     // data-snow-surface: 알약 윗면에 눈이 쌓인다(SnowEffect)
     // backdrop-blur-md: 알약 안은 배경이 비쳐 쇼케이스 이미지 속 글자가 단어와 겹쳐 읽히므로 뒤를 흐린다
     <span
       data-snow-surface
       className={cn(
-        "my-2 inline-grid overflow-clip whitespace-nowrap rounded-full border-4 border-gf-orange px-10 py-4 text-5xl text-gf-orange backdrop-blur-md sm:text-7xl",
+        "mb-2 mt-4 inline-grid overflow-clip whitespace-nowrap rounded-full border-4 border-gf-orange px-10 py-4 text-5xl text-gf-orange backdrop-blur-md sm:text-7xl",
         className,
       )}
     >
