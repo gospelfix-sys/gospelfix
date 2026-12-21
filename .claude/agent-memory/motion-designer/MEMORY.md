@@ -14,4 +14,5 @@
 - [Open special banner intro](project_open_special_banner_intro.md) — 숫자 롤링·화살표 1회: 플로팅=세션 첫 노출, 섹션=inView once, MotionConfig로 reduced
 - [Pricing discount reveal](project_pricing_discount_reveal.md) — Swiper 가로 슬라이드도 기본 viewport whileInView OK, 모바일 폭은 390px iframe으로 측정
 - [Snow effect](project_snow_effect.md) — 홈 눈 캔버스: data-snow-surface/-shape, 조상 opacity 곱 퇴장 동기화, 비균일 스케일 반지름, z-[35]
+- [Hero showcase scroll](project_hero_showcase_scroll.md) — 열별 무한 세로 마키 이음매 조건, 아래 열 initial -50%·priority 위치, 폭 비례 속도, -z-10 함정
 - [Highlight mark in-view](project_highlight_mark_inview.md) — scaleX 0 요소는 IO 트리거 불가(부모가 whileInView), /layer엔 MotionConfig 없음, smooth scroll 측정 함정

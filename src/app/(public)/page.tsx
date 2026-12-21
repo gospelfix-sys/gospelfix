@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { HeroIntroLayer } from "@/components/marketing/hero/HeroIntroLayer";
 import { HeroRollingWord } from "@/components/marketing/hero/HeroRollingWord";
+import { HeroShowcase } from "@/components/marketing/hero/HeroShowcase";
 import { LayerClosingCta } from "@/components/marketing/LayerClosingCta";
 import { LayerCompare } from "@/components/marketing/LayerCompare";
 import { LayerFaq } from "@/components/marketing/LayerFaq";
@@ -51,47 +53,52 @@ export default async function OfficialHomePage() {
 
   return (
     <div className="flex flex-col">
-      {/* 히어로 */}
-      <section className="min-h-[100vh] flex flex-col items-center justify-center gap-8 px-6 pt-16 pb-12 text-center">
-        {/* 배지 — data-snow-surface: 윗면에 눈이 쌓이는 표면(SnowEffect) */}
-        <div
-          data-snow-surface
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gf-white border border-gf-border text-gf-black text-sm font-bold shadow-sm"
-        >
-          <span className="w-2 h-2 rounded-full bg-gf-orange shrink-0" />
-          GOSPELFIX 브랜딩부터 챗봇 홈페이지까지
-        </div>
+      {/* 히어로 — 화면 높이(100svh)를 꽉 채운다. 배경 쇼케이스는 그 안에서 잘리고 스크롤과 함께 올라간다 */}
+      <section className="relative h-svh">
+        <HeroShowcase />
 
-        {/* 헤드라인 */}
-        <h1 className="text-6xl sm:text-8xl font-black tracking-tight text-gf-black leading-none uppercase">
-          브랜딩부터
-          <br />
-          온라인까지
-          <br />
-          <HeroRollingWord words={HERO_ROLLING_WORDS} />
-          <br />한 번에.
-        </h1>
-
-        {/* 설명 */}
-        <div className="flex flex-col items-center">
-          <p className="text-gf-black text-base font-bold">
-            로고·목업·배너·광고소재부터 예약 챗봇이 달린 홈페이지·쇼핑몰까지
-          </p>
-          <p className="text-gf-gray2 leading-relaxed text-center sm:whitespace-nowrap">
-            사업에서 필요한 요소들 GOSPELFIX 함께 만들어 드립니다.
-          </p>
-        </div>
-
-        {/* 버튼 */}
-        <div className="flex flex-col sm:flex-row gap-3">
-          <Link
-            href="#pricing"
+        {/* 텍스트 레이어: 히어로 전체에 겹친다(오버레이·스크롤 페이드 포함) */}
+        <HeroIntroLayer>
+          {/* 배지 — data-snow-surface: 윗면에 눈이 쌓이는 표면(SnowEffect) */}
+          <div
             data-snow-surface
-            className="px-7 py-3.5 rounded-full border border-gf-orange text-gf-orange text-sm font-bold no-underline flex items-center justify-center"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gf-white border border-gf-border text-gf-black text-sm font-bold shadow-sm"
           >
-            솔루션 보기
-          </Link>
-        </div>
+            <span className="w-2 h-2 rounded-full bg-gf-orange shrink-0" />
+            GOSPELFIX 브랜딩부터 챗봇 홈페이지까지
+          </div>
+
+          {/* 헤드라인 */}
+          <h1 className="text-6xl sm:text-8xl font-black tracking-tight text-gf-white leading-none uppercase">
+            브랜딩부터
+            <br />
+            온라인까지
+            <br />
+            <HeroRollingWord words={HERO_ROLLING_WORDS} />
+            <br />한 번에.
+          </h1>
+
+          {/* 설명 */}
+          <div className="flex flex-col items-center">
+            <p className="text-gf-white text-base font-bold">
+              로고·목업·배너·광고소재부터 예약 챗봇이 달린 홈페이지·쇼핑몰까지
+            </p>
+            <p className="text-gf-white leading-relaxed text-center sm:whitespace-nowrap">
+              사업에서 필요한 요소들 GOSPELFIX 함께 만들어 드립니다.
+            </p>
+          </div>
+
+          {/* 버튼 */}
+          <div className="flex flex-col sm:flex-row gap-3">
+            <Link
+              href="#pricing"
+              data-snow-surface
+              className="px-7 py-3.5 rounded-full border border-gf-orange text-gf-orange text-sm font-bold no-underline flex items-center justify-center"
+            >
+              솔루션 보기
+            </Link>
+          </div>
+        </HeroIntroLayer>
       </section>
 
       {/* 핵심 특징 */}
