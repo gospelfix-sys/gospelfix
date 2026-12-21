@@ -16,9 +16,11 @@ export function LayerCompare() {
           description="일반 제작업체는 업체마다 조건이 다르니 계약 전에 꼭 확인해 보세요."
         />
 
-        {/* 모바일은 열 너비를 확보하고 가로 스크롤로 넘긴다. sm 이상은 기존처럼 컨테이너에 맞춘다 */}
-        <div className="overflow-x-auto">
-          <div className="grid min-w-[36rem] grid-cols-[7rem_1fr_1fr] sm:min-w-0 sm:grid-cols-[1fr_1.4fr_1.4fr]">
+        {/* 모바일은 가스펄픽스 열이 화면 오른쪽에 걸쳐 보이도록 열 너비를 고정해 가로 스크롤임을 알린다.
+            sm 이상은 기존처럼 컨테이너에 맞춘다 */}
+        <p className="mb-3 text-center text-xs text-gf-gray2 sm:hidden">옆으로 밀어서 보기 →</p>
+        <div className="-mx-6 overflow-x-auto px-6 sm:mx-0 sm:overflow-visible sm:px-0">
+          <div className="grid w-max grid-cols-[6.5rem_9rem_12rem] sm:w-auto sm:grid-cols-[1fr_1.4fr_1.4fr]">
             <div className="border-b border-gf-border" />
             <div className="flex items-center border-b border-gf-border px-3 py-6 text-xs font-bold text-gf-black sm:px-6 sm:text-sm">
               일반 제작업체
