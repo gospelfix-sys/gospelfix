@@ -93,7 +93,7 @@ export default async function OfficialHomePage() {
             <Link
               href="#pricing"
               data-snow-surface
-              className="px-7 py-3.5 rounded-full border border-gf-orange text-gf-orange text-sm font-bold no-underline flex items-center justify-center"
+              className="px-7 py-3.5 rounded-full border border-gf-orange text-gf-orange text-sm font-bold no-underline flex items-center justify-center backdrop-blur-md"
             >
               솔루션 보기
             </Link>
