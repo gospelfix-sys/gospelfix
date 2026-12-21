@@ -127,6 +127,8 @@ type: feedback
 - 확인 완료: rAF·리스너(resize·visibility·matchMedia 2종·fonts loadingdone) 전부 cleanup, `disposed` 가드, reduced-motion 즉시 정지, aria-hidden+pointer-events-none, style= 0건.
 - 잔여 Minor: 매 프레임 `readEffectiveAlpha`가 조상 체인 getComputedStyle를 표면마다 호출, 900줄 단일 파일(순수 함수는 lib로 분리 가능), paintGlyphCaps/paintSnowCap 그라디언트·그림자 중복, `SHOW_CONSULT_CARD=false`로 QuoteFloatingButton이 도달 불가 코드, 시즌 효과가 만료·토글 없이 상시 노출, 모바일 주소창 resize마다 캔버스 재할당, `border-[1.5px]` 리터럴과 `OPEN_SPECIAL_BORDER_WIDTH` 이중 정의.
 
+- 후속(2026-12-21): 히어로 알약(`HeroRollingWord`)·"솔루션 보기" 버튼에 `backdrop-blur-md` 추가 리뷰 APPROVED(조건부). SnowEffect는 지오메트리·elementFromPoint·getComputedStyle(opacity/radius)만 읽고 캔버스가 위에 따로 그려져 backdrop-filter와 무관. 주의: `HeroIntroLayer`의 content div가 스크롤 페이드(styleEffect opacity 1→0, 구간 0.05~0.5) 중 opacity<1이 되면 Backdrop Root가 돼 자식의 backdrop-blur가 뒤 쇼케이스를 못 보고 사라진다(스크롤 시작 직후 블러가 툭 꺼짐, 스펙 기반 추정·미실측). 히어로 위 요소에 backdrop-filter를 달 때는 조상 opacity 페이드를 확인한다.
+
 ## B. 아키텍처 메모
 
 ### BFF 데이터 흐름
