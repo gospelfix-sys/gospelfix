@@ -80,10 +80,12 @@ export default async function OfficialHomePage() {
 
           {/* 설명 */}
           <div className="flex flex-col items-center">
-            <p className="text-gf-white text-base font-bold">
+            {/* 두 문단 공통: text-balance로 줄 길이를 고르게 하고 break-keep으로 한글 단어 중간 끊김을 막는다.
+                "드립니다."만 홀로 남는 줄바꿈을 방지하기 위함 */}
+            <p className="text-gf-white text-base font-bold text-center text-balance break-keep">
               로고·목업·배너·광고소재부터 예약 챗봇이 달린 홈페이지·쇼핑몰까지
             </p>
-            <p className="text-gf-white leading-relaxed text-center sm:whitespace-nowrap">
+            <p className="text-gf-white leading-relaxed text-center text-balance break-keep sm:whitespace-nowrap">
               사업에서 필요한 요소들 GOSPELFIX 함께 만들어 드립니다.
             </p>
           </div>
