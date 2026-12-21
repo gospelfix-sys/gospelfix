@@ -507,6 +507,8 @@ export function SnowEffect() {
     let resizeFrame = 0;
     let lastFrame = 0;
     let lastScan = -SURFACE_SCAN_MS;
+    let rescanPending = false;
+    let syncedByScroll = false;
     let time = 0;
 
     const addFlake = (crystal: boolean) => {
@@ -788,10 +790,17 @@ export function SnowEffect() {
       // 천천히 바뀌는 바람
       const wind = Math.sin(time * 0.15) * 14 + Math.sin(time * 0.37) * 6;
 
-      // 둘 다 매 프레임 위치를 갱신해야 하므로 단락 평가 없이 각각 호출한다
-      const surfaceLost = syncSurfaces();
-      const glyphLost = syncGlyphs();
-      if (now - lastScan >= SURFACE_SCAN_MS || surfaceLost || glyphLost) {
+      // 둘 다 매 프레임 위치를 갱신해야 하므로 단락 평가 없이 각각 호출한다.
+      // 이번 프레임에 스크롤 핸들러가 이미 잰 경우(스크롤 이벤트는 rAF보다 먼저 실행)에는 건너뛴다
+      let surfaceLost = false;
+      let glyphLost = false;
+      if (!syncedByScroll) {
+        surfaceLost = syncSurfaces();
+        glyphLost = syncGlyphs();
+      }
+      syncedByScroll = false;
+      if (now - lastScan >= SURFACE_SCAN_MS || surfaceLost || glyphLost || rescanPending) {
+        rescanPending = false;
         lastScan = now;
         scanSurfaces();
       }
@@ -832,6 +841,7 @@ export function SnowEffect() {
     const handleVisibility = () => {
       if (document.hidden) {
         stopFrame();
+        syncedByScroll = false;
       } else {
         lastFrame = performance.now();
         queueFrame();
@@ -849,6 +859,8 @@ export function SnowEffect() {
         stopFrame();
         surfaces = [];
         glyphSurfaces = [];
+        rescanPending = false;
+        syncedByScroll = false;
         clearCanvas();
       }
     };
@@ -866,7 +878,21 @@ export function SnowEffect() {
     void document.fonts.ready.then(handleFontsLoaded);
     document.fonts.addEventListener("loadingdone", handleFontsLoaded);
 
+    // 모바일 터치 스크롤은 컴포지터가 알약을 먼저 옮기고 rAF 루프는 한두 프레임 늦어서, 눈 더미가
+    // 표면에서 떨어져 따라온다. 스크롤 이벤트 시점에 위치만 다시 재서 바로 그려 어긋남을 없앤다
+    // (물리 단계는 돌리지 않으므로 눈송이 속도에는 영향이 없다)
+    // sync 반환값(표면 소실·투명화)은 한 번만 나오므로 버리면 step이 즉시 재스캔을 놓친다.
+    // 플래그로 넘기고, 같은 프레임에 이미 잰 위치는 step이 다시 재지 않게 표시한다
+    const handleScroll = () => {
+      if (!snowing || document.hidden) return;
+      if (syncSurfaces()) rescanPending = true;
+      if (syncGlyphs()) rescanPending = true;
+      syncedByScroll = true;
+      draw();
+    };
+
     window.addEventListener("resize", scheduleResize);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     document.addEventListener("visibilitychange", handleVisibility);
     reducedMotion.addEventListener("change", handleReducedMotion);
     mobile.addEventListener("change", handleMobileChange);
@@ -881,6 +907,7 @@ export function SnowEffect() {
       stopFrame();
       if (resizeFrame) window.cancelAnimationFrame(resizeFrame);
       window.removeEventListener("resize", scheduleResize);
+      window.removeEventListener("scroll", handleScroll);
       document.removeEventListener("visibilitychange", handleVisibility);
       reducedMotion.removeEventListener("change", handleReducedMotion);
       mobile.removeEventListener("change", handleMobileChange);
