@@ -51,6 +51,10 @@ const GLYPH_OCCLUSION_STEP = 24;
 // 쌓일 수 있는 양이 이보다 적은 가파른 곳에서는 눈송이가 내려앉지 않고 글자 앞을 지나간다
 const GLYPH_LAND_MIN = 0.12;
 
+// 스크롤이 이 시간 동안 없으면 멈춘 것으로 보고, 숨겼던 눈 더미를 이 시간(초)에 걸쳐 되돌린다
+const SCROLL_SETTLE_MS = 140;
+const CAP_FADE_IN_SEC = 0.25;
+
 const MOBILE_QUERY = "(max-width: 768px)";
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
@@ -507,8 +511,9 @@ export function SnowEffect() {
     let resizeFrame = 0;
     let lastFrame = 0;
     let lastScan = -SURFACE_SCAN_MS;
-    let rescanPending = false;
-    let syncedByScroll = false;
+    // 스크롤 중에는 눈 더미를 숨기고(capFade 0), 멈추면 서서히 되돌린다
+    let lastScrollAt = -SCROLL_SETTLE_MS;
+    let capFade = 1;
     let time = 0;
 
     const addFlake = (crystal: boolean) => {
@@ -762,8 +767,14 @@ export function SnowEffect() {
     const draw = () => {
       ink.setTransform(ratio, 0, 0, ratio, 0, 0);
       ink.clearRect(0, 0, width, height);
-      surfaces.forEach((surface) => paintSnowCap(ink, surface));
-      glyphSurfaces.forEach((surface) => paintGlyphCaps(ink, surface));
+      if (capFade > 0.01) {
+        surfaces.forEach((surface) =>
+          paintSnowCap(ink, { ...surface, alpha: surface.alpha * capFade }),
+        );
+        glyphSurfaces.forEach((surface) =>
+          paintGlyphCaps(ink, { ...surface, alpha: surface.alpha * capFade }),
+        );
+      }
       flakes.forEach((flake) => {
         ink.globalAlpha = flake.opacity;
         const size = flake.radius * 2;
@@ -787,20 +798,17 @@ export function SnowEffect() {
       lastFrame = now;
       time += dt;
 
+      // 스크롤이 멈춘 지 SCROLL_SETTLE_MS가 지나면 눈 더미를 서서히 되돌린다
+      if (now - lastScrollAt > SCROLL_SETTLE_MS)
+        capFade = Math.min(1, capFade + dt / CAP_FADE_IN_SEC);
+
       // 천천히 바뀌는 바람
       const wind = Math.sin(time * 0.15) * 14 + Math.sin(time * 0.37) * 6;
 
-      // 둘 다 매 프레임 위치를 갱신해야 하므로 단락 평가 없이 각각 호출한다.
-      // 이번 프레임에 스크롤 핸들러가 이미 잰 경우(스크롤 이벤트는 rAF보다 먼저 실행)에는 건너뛴다
-      let surfaceLost = false;
-      let glyphLost = false;
-      if (!syncedByScroll) {
-        surfaceLost = syncSurfaces();
-        glyphLost = syncGlyphs();
-      }
-      syncedByScroll = false;
-      if (now - lastScan >= SURFACE_SCAN_MS || surfaceLost || glyphLost || rescanPending) {
-        rescanPending = false;
+      // 둘 다 매 프레임 위치를 갱신해야 하므로 단락 평가 없이 각각 호출한다
+      const surfaceLost = syncSurfaces();
+      const glyphLost = syncGlyphs();
+      if (now - lastScan >= SURFACE_SCAN_MS || surfaceLost || glyphLost) {
         lastScan = now;
         scanSurfaces();
       }
@@ -841,7 +849,6 @@ export function SnowEffect() {
     const handleVisibility = () => {
       if (document.hidden) {
         stopFrame();
-        syncedByScroll = false;
       } else {
         lastFrame = performance.now();
         queueFrame();
@@ -859,8 +866,6 @@ export function SnowEffect() {
         stopFrame();
         surfaces = [];
         glyphSurfaces = [];
-        rescanPending = false;
-        syncedByScroll = false;
         clearCanvas();
       }
     };
@@ -878,16 +883,14 @@ export function SnowEffect() {
     void document.fonts.ready.then(handleFontsLoaded);
     document.fonts.addEventListener("loadingdone", handleFontsLoaded);
 
-    // 모바일 터치 스크롤은 컴포지터가 알약을 먼저 옮기고 rAF 루프는 한두 프레임 늦어서, 눈 더미가
-    // 표면에서 떨어져 따라온다. 스크롤 이벤트 시점에 위치만 다시 재서 바로 그려 어긋남을 없앤다
-    // (물리 단계는 돌리지 않으므로 눈송이 속도에는 영향이 없다)
-    // sync 반환값(표면 소실·투명화)은 한 번만 나오므로 버리면 step이 즉시 재스캔을 놓친다.
-    // 플래그로 넘기고, 같은 프레임에 이미 잰 위치는 step이 다시 재지 않게 표시한다
+    // 모바일 터치 스크롤은 컴포지터가 알약을 먼저 옮기고 캔버스는 메인 스레드에서 한두 프레임 늦게
+    // 따라와서, 눈 더미가 표면에서 순간적으로 어긋나 보인다. 위치를 맞추는 대신 스크롤 중에는 눈 더미를
+    // 바로 숨기고(눈송이는 계속 내린다) 멈춘 뒤 제자리에서 다시 나타나게 한다
     const handleScroll = () => {
-      if (!snowing || document.hidden) return;
-      if (syncSurfaces()) rescanPending = true;
-      if (syncGlyphs()) rescanPending = true;
-      syncedByScroll = true;
+      lastScrollAt = performance.now();
+      // 어긋남은 모바일 컴포지터 스크롤에서만 생기므로 데스크톱은 눈 더미를 그대로 둔다
+      if (!mobile.matches || !snowing || document.hidden || capFade === 0) return;
+      capFade = 0;
       draw();
     };
 
