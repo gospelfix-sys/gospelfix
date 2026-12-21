@@ -8,7 +8,7 @@ export interface LayerFeatureItem {
 
 export const LAYER_FEATURES: LayerFeatureItem[] = [
   {
-    keyword: "10만 원~",
+    keyword: "15만 원~",
     description: "오픈 특가로 선착순 10곳께만 진행합니다. 모든 가격은 세전(부가세 별도)입니다.",
   },
   {
@@ -33,7 +33,7 @@ export const LAYER_COMPARE_ROWS: LayerCompareRow[] = [
   {
     label: "가격",
     generic: "홈페이지 하나에 수백만 원\n수정할 때마다 10만 원은 기본",
-    gospelfix: "오픈 특가 베이직 10만 원·프로 20만 원(세전)을 사전 공개",
+    gospelfix: "오픈 특가 베이직 15만 원·프로 20만 원(세전)을 사전 공개",
     emphasized: true,
   },
   {
@@ -141,7 +141,7 @@ export interface LayerFaqItem {
 
 export const LAYER_FAQ_ITEMS: LayerFaqItem[] = [
   {
-    question: "왜 10만 원인가요?",
+    question: "왜 15만 원인가요?",
     answer:
       "신규 서비스 런칭과 대표 포트폴리오 확보를 위해 선착순 10분께만 최저시급 수준의 정찰제로 진행합니다. 포트폴리오가 쌓이면 가격은 오를 수 있습니다.",
   },
@@ -153,7 +153,7 @@ export const LAYER_FAQ_ITEMS: LayerFaqItem[] = [
   {
     question: "가격은 어떻게 구성되어 있나요?",
     answer:
-      "구축은 일회성 비용으로 오픈 특가 베이직 10만 원, 프로 20만 원입니다. 유지보수는 Care Basic 월 15만 원, Standard 월 20만 원, Plus 월 30만 원이며 1년 또는 2년 단위 계약으로 진행하며, 2년 계약 시 월 요금이 10% 할인됩니다. 모든 가격은 세전(부가세 별도)입니다.",
+      "구축은 일회성 비용으로 오픈 특가 베이직 15만 원, 프로 20만 원입니다. 유지보수는 Care Basic 월 15만 원, Standard 월 20만 원, Plus 월 30만 원이며 1년 또는 2년 단위 계약으로 진행하며, 2년 계약 시 월 요금이 10% 할인됩니다. 모든 가격은 세전(부가세 별도)입니다.",
   },
   {
     question: "유지보수는 구축 비용에 포함되나요?",

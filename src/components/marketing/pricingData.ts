@@ -63,9 +63,9 @@ export const PRICING_TABS: PricingTab[] = [
     plans: [
       {
         name: "베이직",
-        price: "10만",
+        price: "15만",
         originalPrice: "80만",
-        discountLabel: "70만 원 할인",
+        discountLabel: "65만 원 할인",
         priceUnit: "원",
         badge: "오픈 특가 · 선착순 10곳",
         tagline: "홈페이지 제작 · 만든 그대로 보여줍니다.",
@@ -114,7 +114,7 @@ export const PRICING_TABS: PricingTab[] = [
     caption: "1년 또는 2년 단위 계약으로 진행하며, 구축 비용과 별도입니다.",
     captionHighlight: "1년 또는 2년 단위 계약",
     promo:
-      "2년 계약 시 월 요금이 10% 할인됩니다. (Care Basic 월 13.5만 원 / Standard 월 18만 원 / Plus 월 27만 원)",
+      "2년 계약 시 위 월 요금에서 10%가 추가 할인됩니다. (Care Basic 월 13.5만 원 / Standard 월 18만 원 / Plus 월 27만 원)",
     footnotes: [
       "구축 가격은 오픈 특가이며, 유지보수에는 호스팅·도메인 관리, 백업, 수정, 장애 대응이 플랜별로 포함됩니다.",
       "장애 대응 시간은 영업일 기준 접수 확인 시간이며, 해결 시간을 보장하는 것은 아닙니다.",
@@ -127,6 +127,8 @@ export const PRICING_TABS: PricingTab[] = [
       {
         name: "Care Basic",
         price: "15만",
+        originalPrice: "30만",
+        discountLabel: "15만 원 할인",
         priceUnit: "원 / 월",
         features: [
           { label: "포함", value: "호스팅·도메인 관리" },
@@ -146,6 +148,8 @@ export const PRICING_TABS: PricingTab[] = [
       {
         name: "Care Standard",
         price: "20만",
+        originalPrice: "40만",
+        discountLabel: "20만 원 할인",
         priceUnit: "원 / 월",
         recommended: true,
         badge: "프로 구축 고객 전용",
@@ -175,6 +179,8 @@ export const PRICING_TABS: PricingTab[] = [
       {
         name: "Care Plus",
         price: "30만",
+        originalPrice: "60만",
+        discountLabel: "30만 원 할인",
         priceUnit: "원 / 월",
         badge: "프로 구축 고객 전용",
         includes: "Care Standard 전체 포함 +",
