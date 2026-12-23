@@ -42,6 +42,13 @@
         "height": 3917
       },
       {
+        "src": "/reelsfactory/deartintsanta-pc-main.webp",
+        "alt": "PC 메인 화면(1920px). 전면 히어로 이미지 위에 프로모션 배너, 로고, 카테고리 메뉴, SIGN IN·CART·검색, 'DOES RUDOLPH HAVE A RED NOSE?' 문구와 MORE 링크를 얹은 시안",
+        "caption": "PC 메인. 전면 이미지 한 장으로 브랜드 분위기를 먼저 보여주고, 카테고리 메뉴는 좌측에 고정해 바로 탐색할 수 있게 구성",
+        "width": 1920,
+        "height": 1042
+      },
+      {
         "src": "/reelsfactory/deartintsanta-pc-detail.webp",
         "alt": "PC 상품상세 화면(1920px). 좌측 카테고리 메뉴, 상품 이미지, 가격과 할인율, 장바구니·바로구매·N pay 구매 버튼을 배치한 시안",
         "caption": "PC(1920px) 상품상세. 이미지는 크게, 가격·할인율·구매 버튼은 한 화면 안에서 바로 닿도록 정리",
@@ -49,11 +56,11 @@
         "height": 1359
       },
       {
-        "src": "/reelsfactory/deartintsanta-mo-detail.webp",
-        "alt": "모바일 상품상세 화면(375px). 상품 이미지, 가격과 할인율, INFO, 쿠폰 다운로드 버튼과 하단 고정 구매하기 버튼",
-        "caption": "모바일(375px) 상품상세. 스크롤 중에도 하단 고정 '구매하기' 버튼으로 구매 동선이 끊기지 않게 구성",
-        "width": 375,
-        "height": 1252,
+        "src": "/reelsfactory/deartintsanta-mo-main.webp",
+        "alt": "모바일 메인 화면(375px 기준 시안). 전면 히어로 이미지 위에 프로모션 배너, 로고, CART·검색·메뉴 아이콘, 'DOES RUDOLPH HAVE A RED NOSE?' 문구와 MORE 링크를 얹은 시안",
+        "caption": "모바일(375px) 메인. 헤더는 CART·검색·메뉴 아이콘만 남기고, 이미지와 문구를 한 화면에 담아 첫인상에 집중",
+        "width": 744,
+        "height": 1326,
         "device": "mobile"
       },
       {
@@ -62,6 +69,14 @@
         "caption": "모바일(375px) 옵션 바텀시트. 수량·총 금액·장바구니·바로구매를 한 시트에 모으고 닫기 버튼으로 마무리",
         "width": 375,
         "height": 812,
+        "device": "mobile"
+      },
+      {
+        "src": "/reelsfactory/deartintsanta-mo-detail.webp",
+        "alt": "모바일 상품상세 화면(375px). 상품 이미지, 가격과 할인율, INFO, 쿠폰 다운로드 버튼과 하단 고정 구매하기 버튼",
+        "caption": "모바일(375px) 상품상세. 스크롤 중에도 하단 고정 '구매하기' 버튼으로 구매 동선이 끊기지 않게 구성",
+        "width": 375,
+        "height": 1252,
         "device": "mobile"
       }
     ]

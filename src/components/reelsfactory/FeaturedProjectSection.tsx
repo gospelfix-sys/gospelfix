@@ -65,7 +65,8 @@ export default function FeaturedProjectSection({ work }: FeaturedProjectSectionP
     // 바로 아래 More Work와 같은 배경이라 맞닿는 쪽 여백을 줄여 한 덩어리로 읽히게 한다
     <SectionShell id="featured" tone="cream" className="pb-8 md:pb-12">
       <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16">
-        <div className="flex flex-col gap-0">
+        {/* 그리드 칸이 오른쪽 열 높이로 늘어나면 sticky가 움직일 여유가 없어 self-start로 내용 높이만 쓴다 */}
+        <div className="flex flex-col gap-0 lg:sticky lg:top-24 lg:self-start">
           <SectionTitle sectionId="featured" size="md">
             Featured
           </SectionTitle>
@@ -73,6 +74,30 @@ export default function FeaturedProjectSection({ work }: FeaturedProjectSectionP
             <RevealItem as="p" className="text-sm uppercase tracking-[0.2em]">
               대표 프로젝트
             </RevealItem>
+            {/* 시안이 길어 맨 아래에 두면 안 보이므로 제목 아래에 둔다 */}
+            {links.length > 0 && (
+              <RevealItem
+                as="ul"
+                className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-base normal-case tracking-normal text-rf-ink"
+              >
+                {links.map((link) => (
+                  <li key={`${link.label}-${link.href}`}>
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={cn(
+                        "underline underline-offset-4 hover:text-rf-ink/70",
+                        FOCUS_RING,
+                      )}
+                    >
+                      {link.label}
+                      <span className="sr-only"> (새 탭에서 열림)</span>
+                    </a>
+                  </li>
+                ))}
+              </RevealItem>
+            )}
           </RevealGroup>
         </div>
 
@@ -126,24 +151,6 @@ export default function FeaturedProjectSection({ work }: FeaturedProjectSectionP
                   ))}
                 </ul>
               )}
-            </RevealItem>
-          )}
-
-          {links.length > 0 && (
-            <RevealItem as="ul" className="flex flex-wrap gap-x-8 gap-y-3">
-              {links.map((link) => (
-                <li key={`${link.label}-${link.href}`}>
-                  <a
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={cn("underline underline-offset-4 hover:text-rf-ink/70", FOCUS_RING)}
-                  >
-                    {link.label}
-                    <span className="sr-only"> (새 탭에서 열림)</span>
-                  </a>
-                </li>
-              ))}
             </RevealItem>
           )}
         </RevealGroup>
