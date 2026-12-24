@@ -13,6 +13,9 @@ export const SECTIONS: SectionMeta[] = [
   { id: "home", label: "Home", tone: "ink" },
   { id: "featured", label: "Featured", tone: "cream" },
   { id: "work", label: "More Work", tone: "cream" },
+  // 릴스 작업이 없으면 섹션이 렌더되지 않는다. 클라이언트 번들에 이력서 데이터가 끌려오지 않도록
+  // 목록은 정적으로 두고, 비었을 때의 제외는 서버(ReelsfactoryPage)에서 한다
+  { id: "reels", label: "Reels", tone: "ink" },
   { id: "about", label: "About", tone: "ink" },
   { id: "experience", label: "Experience", tone: "cream" },
   { id: "skills", label: "Skills", tone: "ink" },

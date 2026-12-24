@@ -3,6 +3,7 @@ import type {
   EducationItem,
   ExperienceItem,
   FeaturedProject,
+  ReelProject,
   SkillGroup,
   WorkProject,
 } from "@/types/reelsfactory.types";
@@ -19,6 +20,9 @@ import resume from "@/lib/reelsfactory/data/resume.json";
 export const OWNER_NAME: string = resume.ownerName;
 export const HERO_TAGLINE: string = resume.heroTagline;
 export const WORK_INTRO: string[] = resume.workIntro;
+export const REELS_INTRO: string[] = resume.reelsIntro;
+// 비어 있으면 Reels 섹션 자체를 그리지 않는다. 링크·썸네일이 준비된 작업만 채운다.
+export const REELS: ReelProject[] = resume.reels;
 export const EXPERIENCE_SUMMARY: string = resume.experienceSummary;
 export const ABOUT_HEADLINE: string = resume.aboutHeadline;
 export const ABOUT_PARAGRAPHS: string[] = resume.aboutParagraphs;

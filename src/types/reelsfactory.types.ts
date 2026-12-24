@@ -50,6 +50,25 @@ export interface FeaturedProject {
   links?: ContactLink[];
 }
 
+/** Reels 섹션에 노출하는 릴스 편집 작업. 영상은 저장소에 두지 않고 외부 링크로 연결한다 */
+export interface ReelProject {
+  slug: string;
+  title: string;
+  /** `– CATEGORY` 캡션 (예: "브랜드 홍보") */
+  category: string;
+  /** 맡은 편집 범위 (예: "컷편집 · 사운드") */
+  role: string;
+  tools: string[];
+  summary: string;
+  /** public 기준 9:16 대표 프레임 경로 */
+  thumbnail: string;
+  thumbnailAlt: string;
+  /** 원본 릴스·쇼츠 URL. 새 탭으로 연다 */
+  href: string;
+  /** 링크 라벨용 플랫폼명 (예: "Instagram"). JSON import라 리터럴 유니온으로 못 좁힌다 */
+  platform: string;
+}
+
 export interface ExperienceItem {
   company: string;
   role: string;

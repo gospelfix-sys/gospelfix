@@ -5,6 +5,60 @@
     "대표 프로젝트 외에, 기획부터 UI 디자인, 퍼블리싱, 배포까지 혼자 끝낸 작업입니다.",
     "디자인이 화면에서 끝나지 않고 사용자가 만나는 실제 결과물이 되도록 만듭니다."
   ],
+  "reelsIntro": [
+    "웹 작업과 함께, 짧은 영상으로 브랜드를 전달하는 릴스 편집도 맡고 있습니다.",
+    "컷편집과 사운드까지 한 흐름으로 다듬어 첫 3초 안에 보는 이유를 만듭니다."
+  ],
+  "reels": [
+    {
+      "slug": "year-end-promo",
+      "title": "연말 특별 오픈 프로모션",
+      "category": "프로모션 홍보",
+      "role": "영상 편집",
+      "tools": [],
+      "summary": "브랜딩부터 홈페이지·쇼핑몰까지 한 번에 소개한 연말 프로모션 릴스",
+      "thumbnail": "/reelsfactory/reels-year-end-promo.jpg",
+      "thumbnailAlt": "브랜딩부터 온라인까지 한 번에라는 문구와 서비스 키워드가 바뀌며 보이는 영상 장면",
+      "href": "https://www.instagram.com/gospelfix_creative/reel/DhNCxqLBEWb/",
+      "platform": "Instagram"
+    },
+    {
+      "slug": "phone-mockup",
+      "title": "디어틴트산타 모바일 목업 홍보",
+      "category": "쇼핑몰 홍보",
+      "role": "영상 편집",
+      "tools": [],
+      "summary": "모바일 쇼핑몰 화면을 목업 영상으로 소개한 릴스",
+      "thumbnail": "/reelsfactory/reels-phone-mockup.jpg",
+      "thumbnailAlt": "자전거 핸들에 거치된 스마트폰 화면에 디어틴트산타 쇼핑몰 상품 목록이 보이는 영상 장면",
+      "href": "https://www.instagram.com/gospelfix_creative/reel/DgzY84MJRJ8/",
+      "platform": "Instagram"
+    },
+    {
+      "slug": "laptop-mockup",
+      "title": "디어틴트산타 노트북 목업 홍보",
+      "category": "쇼핑몰 홍보",
+      "role": "영상 편집",
+      "tools": [],
+      "summary": "PC 쇼핑몰 화면을 노트북 목업 영상으로 소개한 릴스",
+      "thumbnail": "/reelsfactory/reels-laptop-mockup.jpg",
+      "thumbnailAlt": "어두운 옷을 입은 사람이 디어틴트산타 쇼핑몰 메인이 열린 노트북을 들고 있는 영상 장면",
+      "href": "https://www.instagram.com/gospelfix_creative/reel/DgwJIRhp1L8/",
+      "platform": "Instagram"
+    },
+    {
+      "slug": "merry-christmas",
+      "title": "메리 크리스마스 인사 영상",
+      "category": "브랜드 인사",
+      "role": "영상 편집",
+      "tools": [],
+      "summary": "가스펄픽스 연말 인사 릴스",
+      "thumbnail": "/reelsfactory/reels-merry-christmas.jpg",
+      "thumbnailAlt": "빛으로 그린 크리스마스 트리와 Merry Christmas 문구가 있는 영상 장면",
+      "href": "https://www.instagram.com/gospelfix_creative/reel/DhUyZrDBpg8/",
+      "platform": "Instagram"
+    }
+  ],
   "experienceSummary": "웹 디자인과 퍼블리셔 경력 총 8년입니다.",
   "aboutHeadline": "구매 동선을 설계부터 구현까지 이어서 보는 웹디자이너입니다.",
   "aboutParagraphs": [

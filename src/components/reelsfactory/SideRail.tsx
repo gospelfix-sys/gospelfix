@@ -4,16 +4,20 @@ import { useEffect, useState } from "react";
 
 import { cn } from "@/lib/utils";
 import { FOCUS_RING, TONE_CLASSES } from "@/components/reelsfactory/SectionShell";
-import { SECTIONS } from "@/components/reelsfactory/sections";
+import type { SectionMeta } from "@/components/reelsfactory/sections";
 import RailIndicator from "@/components/reelsfactory/RailIndicator";
 
-export default function SideRail() {
-  const [activeId, setActiveId] = useState<string>(SECTIONS[0].id);
+interface SideRailProps {
+  sections: SectionMeta[];
+}
+
+export default function SideRail({ sections }: SideRailProps) {
+  const [activeId, setActiveId] = useState<string>(sections[0].id);
 
   // 옵저버를 레일 안에 둬서 섹션 컴포넌트들이 서버 컴포넌트로 남게 한다.
   // 화면 세로 중앙선에 걸친 섹션을 활성으로 본다 (섹션 높이가 제각각이라 비율 대신 중앙선 기준)
   useEffect(() => {
-    const elements = SECTIONS.map((section) => document.getElementById(section.id)).filter(
+    const elements = sections.map((section) => document.getElementById(section.id)).filter(
       (element): element is HTMLElement => element !== null,
     );
 
@@ -28,9 +32,9 @@ export default function SideRail() {
 
     elements.forEach((element) => observer.observe(element));
     return () => observer.disconnect();
-  }, []);
+  }, [sections]);
 
-  const active = SECTIONS.find((section) => section.id === activeId) ?? SECTIONS[0];
+  const active = sections.find((section) => section.id === activeId) ?? sections[0];
   const tone = TONE_CLASSES[active.tone];
 
   return (
@@ -48,7 +52,7 @@ export default function SideRail() {
         </a>
         <span aria-hidden="true" className={cn("mt-6 h-16 w-px", tone.line)} />
         <ul className="my-6 flex flex-col gap-3">
-          {SECTIONS.map((section) => (
+          {sections.map((section) => (
             <li key={section.id}>
               <a
                 href={`#${section.id}`}
