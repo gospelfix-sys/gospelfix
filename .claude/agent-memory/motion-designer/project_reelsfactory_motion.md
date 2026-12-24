@@ -15,4 +15,6 @@ metadata:
 
 4. 검증 함정: reload 시 브라우저가 스크롤 위치를 복원해 히어로가 화면 밖이면 whileInView가 안 걸려 opacity 0으로 "멈춘 것처럼" 보인다. 측정 전 `scrollTo(0,0)` 확인.
 
+5. (2026-12-24) ReelCard 호버: 카드 링크를 `ReelCardMotion.tsx`의 motion.a(rest/hover/tap 라벨)로 감싸고 텍스트는 서버 children으로 넘긴다. RevealItem 안에 들어가므로 motion.a에 `animate="rest"`를 꼭 줘서 부모 reveal 라벨 전파를 끊는다. `whileFocus`는 :focus-visible 규칙이라 키보드 포커스 전용으로 쓸 수 있다. resume.json의 reels가 비어 있으면 섹션이 렌더되지 않아 브라우저 측정이 불가하다.
+
 관련: [[section-toggle-motion]], [[quote-floating-cta-motion]]
