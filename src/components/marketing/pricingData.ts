@@ -5,12 +5,12 @@ export interface PricingPlan {
   price: string;
   // 할인 전 정가. 값이 있으면 현재가 위에 취소선으로 보여준다 (실제 정가와 일치해야 한다)
   originalPrice?: string;
-  // 정가 대비 할인 폭을 알려 주는 강조 문구 (예: "70만 원 할인")
+  // 정가 대비 할인 폭을 알려 주는 강조 문구 (예: "지금 50% 할인")
   discountLabel?: string;
   // 구축은 일회성, 유지보수는 1~2년 계약에 월 단위로 납부해서 단위 문구를 플랜에서 들고 있는다
   priceUnit: string;
   recommended?: boolean;
-  // 오픈 특가 같은 한정 판매 안내. 값이 있으면 이름 옆에 알약으로 표시한다
+  // 선착순 같은 한정 판매 안내. 값이 있으면 이름 옆에 알약으로 표시한다
   badge?: string;
   // 구축 3단계를 한 문장으로 묶는 메시지
   tagline?: string;
@@ -35,8 +35,8 @@ export interface PricingTab {
   // caption 안에서 형광펜으로 강조할 구간. caption에 그대로 들어 있어야 한다
   captionHighlight?: string;
   plans: PricingPlan[];
-  // 카드 바로 아래에 눈에 띄게 붙이는 혜택 안내(계약 할인 등)
-  promo?: string;
+  // 탭 버튼 바로 아래, 카드 위에 눈에 띄게 붙이는 핵심 혜택 안내(호스팅 0원, 계약 할인 등)
+  headline?: string;
   // 카드 아래에 작게 붙이는 기준 안내. 항목마다 한 줄씩 표시한다
   footnotes?: string[];
 }
@@ -58,40 +58,18 @@ export const PRICING_TABS: PricingTab[] = [
   {
     key: "build",
     label: "구축",
-    caption: "일회성 비용이며, 오픈 특가는 선착순 10곳 한정입니다.",
+    caption: "일회성 비용이며, 지금 50% 할인은 선착순 10곳 한정입니다.",
     captionHighlight: "선착순 10곳 한정",
+    headline: "월 호스팅 비용 0원",
     plans: [
       {
-        name: "베이직",
-        price: "15만",
-        originalPrice: "80만",
-        discountLabel: "65만 원 할인",
-        priceUnit: "원",
-        badge: "오픈 특가 · 선착순 10곳",
-        tagline: "홈페이지 제작 · 만든 그대로 보여줍니다.",
-        features: [
-          {
-            label: "방식",
-            value: [
-              "홈페이지 (동적 웹사이트 · 인터랙션)",
-              "고유한 브랜드 아이덴티티를 정의하고 녹여냅니다",
-            ],
-            emphasis: "고유한 브랜드 아이덴티티를 정의하고 녹여냅니다",
-          },
-          { label: "범위", value: "소개 · 문의 · 랜딩페이지" },
-          { label: "제외", value: "DB, 로그인 기능 없음" },
-          { label: "수정", value: "2회 (초과 시 건당 추가)" },
-        ],
-      },
-      {
-        name: "프로",
-        price: "20만",
+        name: "소규모 쇼핑몰/홈페이지",
+        price: "50만",
         originalPrice: "100만",
-        discountLabel: "80만 원 할인",
+        discountLabel: "지금 50% 할인",
         priceUnit: "원",
-        recommended: true,
-        badge: "오픈 특가 · 선착순 10곳",
-        tagline: "쇼핑몰 제작 · 방문자 데이터를 저장하고 관리합니다.",
+        badge: "선착순 10곳",
+        tagline: "대표 상품만 모아 바로 주문받기",
         features: [
           {
             label: "방식",
@@ -101,8 +79,53 @@ export const PRICING_TABS: PricingTab[] = [
             ],
             emphasis: "고유한 브랜드 아이덴티티를 정의하고 녹여냅니다",
           },
-          { label: "범위", value: "소개 · 문의 · 랜딩페이지 + 쇼핑몰" },
-          { label: "추가 기능", value: "로그인, 커뮤니티, 댓글 등 DB 기반 기능 구현 가능" },
+          { label: "범위", value: "대표 상품 소개 · 바로 주문받기" },
+          { label: "호스팅", value: "월 0원" },
+          { label: "수정", value: "2회 (초과 시 건당 추가)" },
+        ],
+      },
+      {
+        name: "브랜드 쇼핑몰/홈페이지",
+        price: "80만",
+        originalPrice: "160만",
+        discountLabel: "지금 50% 할인",
+        priceUnit: "원",
+        recommended: true,
+        badge: "선착순 10곳",
+        tagline: "카테고리 분류 · 브랜드 소개, 기획전",
+        features: [
+          {
+            label: "방식",
+            value: [
+              "쇼핑몰 (동적 웹사이트 · DB)",
+              "고유한 브랜드 아이덴티티를 정의하고 녹여냅니다",
+            ],
+            emphasis: "고유한 브랜드 아이덴티티를 정의하고 녹여냅니다",
+          },
+          { label: "범위", value: "카테고리 분류 · 브랜드 소개 · 기획전" },
+          { label: "호스팅", value: "월 0원" },
+          { label: "수정", value: "2회 (초과 시 건당 추가)" },
+        ],
+      },
+      {
+        name: "맞춤형 쇼핑몰/홈페이지",
+        price: "150만",
+        originalPrice: "300만",
+        discountLabel: "지금 50% 할인",
+        priceUnit: "원",
+        badge: "선착순 10곳",
+        tagline: "정기배송, 회원 등급 · 기업과 병원까지",
+        features: [
+          {
+            label: "방식",
+            value: [
+              "홈페이지·쇼핑몰 (동적 웹사이트 · DB)",
+              "고유한 브랜드 아이덴티티를 정의하고 녹여냅니다",
+            ],
+            emphasis: "고유한 브랜드 아이덴티티를 정의하고 녹여냅니다",
+          },
+          { label: "범위", value: "정기배송 · 회원 등급 등 맞춤 기능, 기업·병원 홈페이지" },
+          { label: "호스팅", value: "월 0원" },
           { label: "수정", value: "2회 (초과 시 건당 추가)" },
         ],
       },
@@ -113,10 +136,10 @@ export const PRICING_TABS: PricingTab[] = [
     label: "유지보수",
     caption: "1년 또는 2년 단위 계약으로 진행하며, 구축 비용과 별도입니다.",
     captionHighlight: "1년 또는 2년 단위 계약",
-    promo:
-      "2년 계약 시 위 월 요금에서 10%가 추가 할인됩니다. (Care Basic 월 13.5만 원 / Standard 월 18만 원 / Plus 월 27만 원)",
+    headline:
+      "2년 계약 시 아래 월 요금에서 10%가 추가 할인됩니다. (Care Basic 월 13.5만 원 / Standard 월 18만 원 / Plus 월 27만 원)",
     footnotes: [
-      "구축 가격은 오픈 특가이며, 유지보수에는 호스팅·도메인 관리, 백업, 수정, 장애 대응이 플랜별로 포함됩니다.",
+      "구축 가격은 지금 50% 할인가이며, 유지보수에는 도메인 관리, 백업, 수정, 장애 대응이 플랜별로 포함됩니다. 호스팅 비용은 월 0원입니다.",
       "장애 대응 시간은 영업일 기준 접수 확인 시간이며, 해결 시간을 보장하는 것은 아닙니다.",
       "수정 1회는 텍스트·이미지 교체 기준입니다. 페이지 신규 제작이나 기능 추가는 별도 견적입니다.",
       "남은 수정 횟수와 소재 제작 건수는 다음 달로 이월되지 않습니다.",
@@ -131,7 +154,7 @@ export const PRICING_TABS: PricingTab[] = [
         discountLabel: "15만 원 할인",
         priceUnit: "원 / 월",
         features: [
-          { label: "포함", value: "호스팅·도메인 관리" },
+          { label: "포함", value: "도메인 관리" },
           { label: "관리", value: "SSL 인증서 갱신 · 정기 백업" },
           {
             label: "장애 대응",
@@ -152,7 +175,7 @@ export const PRICING_TABS: PricingTab[] = [
         discountLabel: "20만 원 할인",
         priceUnit: "원 / 월",
         recommended: true,
-        badge: "프로 구축 고객 전용",
+        badge: "구축 고객 전용",
         includes: "Care Basic 전체 포함 +",
         features: [
           {
@@ -182,7 +205,7 @@ export const PRICING_TABS: PricingTab[] = [
         originalPrice: "60만",
         discountLabel: "30만 원 할인",
         priceUnit: "원 / 월",
-        badge: "프로 구축 고객 전용",
+        badge: "구축 고객 전용",
         includes: "Care Standard 전체 포함 +",
         features: [
           {

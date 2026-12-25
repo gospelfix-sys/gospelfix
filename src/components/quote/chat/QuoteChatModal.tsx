@@ -22,8 +22,6 @@ import {
   EXCLUSIVE_FEATURE_LABELS,
   getNextStep,
   getStepQuestion,
-  PRO_ONLY_OPTION_LABELS,
-  SITE_LABEL_BASIC,
   WON_PER_MAN_WON,
   type ChatStepId,
 } from "@/components/quote/chat/chatFlow";
@@ -260,11 +258,7 @@ export function QuoteChatModal({ open, onOpenChange }: QuoteChatModalProps) {
       step === "response" ||
       step === "branding" ||
       step === "care")
-      ? CHAT_STEPS[step].options.filter(
-          // 베이직(정적)은 DB가 없어 문의 내역·결제 응대와 Care Standard·Plus 대상이 아니다
-          (option) =>
-            !(answers.site === SITE_LABEL_BASIC && PRO_ONLY_OPTION_LABELS.includes(option.label)),
-        )
+      ? CHAT_STEPS[step].options
       : null;
 
   const summaryLines = [

@@ -9,7 +9,7 @@ export function LayerIncluded() {
         <LayerSectionHeader
           label="Included, free"
           title="모든 패키지에 무료로 포함됩니다"
-          description="베이직·프로 어느 쪽을 선택하셔도 아래 항목은 별도 비용 없이 제공합니다."
+          description="어느 플랜을 선택하셔도 아래 항목은 별도 비용 없이 제공합니다."
         />
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">

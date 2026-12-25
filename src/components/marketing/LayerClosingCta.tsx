@@ -18,7 +18,7 @@ export function LayerClosingCta() {
         <h2 className="text-xl leading-snug font-black tracking-tight text-gf-black sm:text-3xl">
           신규 서비스 런칭 및 대표 포트폴리오 확보를 위해,
           <br />
-          선착순 {LAYER_OPEN_SPECIAL.total}분께만 최저시급 수준의 15만 원 정찰제로 제작해 드립니다.
+          선착순 {LAYER_OPEN_SPECIAL.total}분께만 정가의 50% 할인가로 제작해 드립니다.
         </h2>
 
         {/* 플로팅 바(LayerFloatingCta)가 이 영역을 id로 찾아 노출 감시·합쳐지는 연출의 목표로 쓴다.

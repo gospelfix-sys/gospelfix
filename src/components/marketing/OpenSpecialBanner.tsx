@@ -163,7 +163,7 @@ export function OpenSpecialBanner({
             isFloating ? "hidden text-lg whitespace-nowrap sm:block" : "text-xl sm:text-3xl",
           )}
         >
-          오픈특가 15만 원 제작
+          지금 50% 할인 중
         </p>
 
         <div className="flex items-center gap-3">

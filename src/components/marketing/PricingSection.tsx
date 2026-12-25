@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { HighlightedText } from "@/components/ui/HighlightMark";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { cn } from "@/lib/utils";
 import { PricingPlanCard } from "@/components/marketing/PricingPlanCard";
 import { PricingPlanSlider } from "@/components/marketing/PricingPlanSlider";
 import { PRICING_TABS, type PricingTabKey } from "@/components/marketing/pricingData";
@@ -46,29 +45,23 @@ export function PricingSection() {
           ))}
         </ToggleGroup>
 
+        {activeTab.headline && (
+          <p className="mx-auto mb-8 w-fit max-w-full rounded-3xl bg-gf-orange-bg px-6 py-3 text-center text-sm font-extrabold text-gf-orange sm:text-lg">
+            {activeTab.headline}
+          </p>
+        )}
+
         {/* 모바일은 다음 카드가 살짝 보이는 가로 스와이프, md 이상은 그리드로 펼친다.
             탭을 바꾸면 key로 Swiper를 새로 만들어 첫 카드부터 보이게 한다 */}
         <div className="md:hidden">
           <PricingPlanSlider key={activeKey} plans={activeTab.plans} />
         </div>
 
-        <div
-          className={cn(
-            "hidden gap-6 md:grid",
-            // 구축 탭은 플랜이 2개라 가운데 정렬된 2열로 둔다
-            activeTab.plans.length === 2 ? "mx-auto max-w-4xl md:grid-cols-2" : "md:grid-cols-3",
-          )}
-        >
+        <div className="hidden gap-6 md:grid md:grid-cols-3">
           {activeTab.plans.map((plan) => (
             <PricingPlanCard key={plan.name} plan={plan} />
           ))}
         </div>
-
-        {activeTab.promo && (
-          <p className="mx-auto mt-5 w-fit max-w-full rounded-lg bg-gf-orange-bg px-3 py-2 text-center text-xs font-bold text-gf-orange sm:text-sm">
-            {activeTab.promo}
-          </p>
-        )}
 
         {activeTab.footnotes && (
           <ul className="mx-auto mt-6 flex max-w-3xl flex-col gap-1 text-xs text-gf-gray2">
