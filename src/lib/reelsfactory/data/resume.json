@@ -59,6 +59,22 @@
       "platform": "Instagram"
     }
   ],
+  "aiProcess": {
+    "intro": [
+      "AI를 활용해 작업 과정을 개선한 사례입니다."
+    ],
+    "tools": [],
+    "steps": [],
+    "timeComparison": {
+      "beforeLabel": "기존 방식",
+      "before": "",
+      "afterLabel": "AI 활용 후",
+      "after": "",
+      "note": ""
+    },
+    "pairs": [],
+    "reviewCriteria": []
+  },
   "experienceSummary": "웹 디자인과 퍼블리셔 경력 총 8년입니다.",
   "aboutHeadline": "구매 동선을 설계부터 구현까지 이어서 보는 웹디자이너입니다.",
   "aboutParagraphs": [
