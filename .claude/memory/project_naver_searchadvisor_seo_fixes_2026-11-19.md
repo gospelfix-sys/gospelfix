@@ -22,7 +22,7 @@ metadata:
 
 ## 2026-12-05 재진단 (사용자가 서치어드바이저·Vercel 화면 스크린샷 제공)
 
-상태: 등록 11-14, 수집 현황(11.26~12.05) 수집 0·오류 0, 진단은 수집제한 1("접근 불가한 페이지") + SEO 1("접근 제한된 리소스"). 사용자가 준 README 진단(`/Users/mac/Downloads/README.md`)은 AI 추정이라 틀린 부분이 있었다.
+상태: 등록 11-14, 수집 현황(11.26~12.05) 수집 0·오류 0, 진단은 수집제한 1("접근 불가한 페이지") + SEO 1("접근 제한된 리소스"). 사용자가 준 README 진단(로컬 Downloads의 `README.md`)은 AI 추정이라 틀린 부분이 있었다.
 
 - **robots 예외 재발 확정**: 11-21 4fcfc07이 `/api/auth/me` 허용을 뺀 뒤 "접근 제한된 리소스: https://xn--o39aj34ba393o94b.com/api/auth/me"가 다시 잡혔다. 12-05 96f9153에서 `allow: ["/", "/api/auth/me"]`로 복구. Yeti는 페이지를 열고 렌더링까지 한다(AuthProvider의 fetch를 따라감) — "로봇이 안 온다"가 아니다. 이 예외를 다시 빼지 말 것. Allow를 Disallow보다 위에 둬서 "먼저 맞는 규칙 우선" 해석이어도 열리게 했다.
 - **Vercel 방화벽은 원인 아님**: Bot Protection Off, Rules None, AI Bots Allow. Verified Bot 목록(googlebot, meta-webindexer 등)에 Yeti는 안 보이지만 검증 봇만 집계해서일 수 있다.

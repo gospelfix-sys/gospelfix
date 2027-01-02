@@ -13,7 +13,7 @@
   이미 있고 `/layer` 페이지가 `serverFetch<PortfolioListItem[]>("/api/portfolios")`로 쓴다 → **그대로 재사용**.
 - DB 백업(2026-10-24) 기준 포트폴리오는 `DEARTINTSANTA`, `YEZAKEUMAK`, `몽골 단기선교팀` 3건뿐이고
   **고품격대패는 API에 없다.** → 사용자 결정: **API 우선 + 정적 폴백**.
-- 세 프로젝트는 이력서 "GospelFix 대표(현재)" 경력 항목의 본인 작업이다 (`/Users/mac/Downloads/이력서_20261109.pdf`).
+- 세 프로젝트는 이력서 "GospelFix 대표(현재)" 경력 항목의 본인 작업이다 (로컬 이력서 PDF).
 - 고품격대패 썸네일·링크·"운영 종료" 문구는 형제 저장소 `gospelfix.profile/src/lib/profile-data.ts`
   (`PORTFOLIO_CARDS`)와 `public/images/portfolio/*.avif`에 이미 있다.
 
