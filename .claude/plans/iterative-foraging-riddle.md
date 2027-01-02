@@ -55,7 +55,7 @@ info_chips?: ProductInfoChip[] | null;   // SellerProductInput은 info_chips: Pr
      공통 아이콘 1종(lucide)을 사용하고, 기존 6개 라벨은 기존 아이콘 매핑 재사용.
    - "AI 확장" 칩(`has_ai_starter_kit`)은 다운로드 링크가 필요해 **계산 칩으로 끝에 추가** 유지.
    - 호출부 `ProductOptionsSection.tsx` 2곳(L25, L132)에서 `product.info_chips` 전달.
-8. **문서** — 백엔드 요청서를 `.claude/plans/`(gitignore 대상)에 별도 파일로 작성(아래 "별도 세션용").
+8. **문서** — 백엔드 요청서를 `.claude/plans/`에 별도 파일로 작성(아래 "별도 세션용").
 
 ## 별도 세션용 (cms.api) — 이 저장소에서 하지 않음
 `gospelfix.cms.api`의 CLAUDE.md를 먼저 읽고 `supabase-db-architect`로 진행. 순서: SQL → cms.api.

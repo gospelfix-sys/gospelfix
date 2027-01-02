@@ -12,8 +12,8 @@ metadata:
 
 | 구글 OAuth 클라이언트 | 용도 | 설정 위치 |
 |---|---|---|
-| `gospelfix` (ID가 `841392668169-13vo5…`로 시작) | **사용자 앱** 구글 로그인 | 앱 `GOOGLE_CLIENT_ID` + **cms.api `.env`의 `GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET`** |
-| `gospelfix-cms-admin` (`…sjuahvtu…`) | **관리자** 로그인(`/sign/in`, `supabase.auth.signInWithOAuth`) | Supabase 대시보드 Google provider (`.env` 아님) |
+| `gospelfix` (Google Cloud 콘솔의 해당 클라이언트) | **사용자 앱** 구글 로그인 | 앱 `GOOGLE_CLIENT_ID` + **cms.api `.env`의 `GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET`** |
+| `gospelfix-cms-admin` | **관리자** 로그인(`/sign/in`, `supabase.auth.signInWithOAuth`) | Supabase 대시보드 Google provider (`.env` 아님) |
 
 - `gospelfix` 클라이언트의 승인된 리디렉션 URI: `http://localhost:3000/api/auth/google/callback`,
   `https://gospelfix-ashy.vercel.app/api/auth/google/callback`. JavaScript 원본은 비워 둔다(서버 리다이렉트 방식).

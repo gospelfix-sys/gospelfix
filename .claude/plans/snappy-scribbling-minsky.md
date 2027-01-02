@@ -10,7 +10,7 @@ Skeleton UI 전환 등 큰 변경이 연달아 있었다. 그 결과 (1) 아무�
 리뷰 로그 = **요약 통합**, 패키지 = **제거하되 락파일 검증**.
 
 원칙: 동작을 바꾸지 않는다. 단계마다 `tsc` → (필요 시) `lint`/`build`로 검증하고, 목적별로 커밋을 나눈다.
-`.claude/memory/`, `.claude/plans/`, `.shrimp_data/`는 gitignore라 복구 불가 → **이번 정리 대상에서 제외**.
+`.claude/memory/`, `.claude/plans/`, `.shrimp_data/`는 (당시) gitignore라 복구 불가 → **이번 정리 대상에서 제외**.
 
 ## 조사로 확인된 대상
 
@@ -58,12 +58,12 @@ Skeleton UI 전환 등 큰 변경이 연달아 있었다. 그 결과 (1) 아무�
 - **리뷰 로그 요약 통합**: `.claude/agent-memory/code-reviewer/`의 개별 `*_feature/_review.md`(약 40개)와 `recurring_issues.md`(828줄)를 읽고, 살아 있는 패턴(raw button 재발, `style=` 금지, 공용 컴포넌트 단일 소스, tailwind-merge 충돌 등)만 추려 `recurring_issues.md` 하나(약 150줄)로 재작성. 삭제된 기능(`/growth`·`/mall`·quote·download·Supabase `select('*')`)만 다룬 로그는 버린다. `MEMORY.md` 인덱스를 새 구성에 맞게 갱신. `component-writer`/`motion-designer` 메모리는 유지.
 - **llms.txt**: `public/llms.txt`(공개 서빙)를 현재 라우트(`/`, `/blog`, `/layer`, `/introduce`, `/creator`, `/free-resources`, `/detail/[slug]`)·스택(cms.api BFF, Supabase 직접 호출 없음)·정체성(브랜딩 디자인 소재 마켓)으로 교체. 루트 `llms.txt`의 `/mall`·Supabase·Toss 잔재도 같은 기준으로 맞추고 두 파일의 역할을 정리(내용 일치).
 - `docs/cms-api-video-upload-handoff.md`(스스로 [폐기됨]) 삭제.
-- `docs/ROADMAP.md`의 "견적" 모순 줄, `docs/PRD.md`의 "장바구니 미구현" 상태 줄 수정. `ROADMAP.md` 상단의 로컬 절대경로(`/Users/mac/Downloads/...`)와 gitignore 대상인 `.claude/memory` 링크 제거(사용자 확정 내용·AI 빌더 계획은 보존, 삭제 금지). README의 quote/Supabase 언급 3건 점검.
+- `docs/ROADMAP.md`의 "견적" 모순 줄, `docs/PRD.md`의 "장바구니 미구현" 상태 줄 수정. `ROADMAP.md` 상단의 로컬 절대경로(Downloads 폴더 경로)와 (당시) gitignore 대상인 `.claude/memory` 링크 제거(사용자 확정 내용·AI 빌더 계획은 보존, 삭제 금지). README의 quote/Supabase 언급 3건 점검.
 - `.env.example`에 `KAKAO_CLIENT_ID`, `KAKAO_REDIRECT_URI`, `NEXT_PUBLIC_SITE_URL` 추가(값은 빈 문자열/예시, 시크릿 없음).
 
 ## 제외·보존
 
-`.claude/memory/*`(gitignore, 복구 불가), `.claude/plans/*`, `.shrimp_data/`, `ROADMAP.md`·`docs/ROADMAP.md`의 사업 계획 본문, `public/portfolio/*.jpg`, 폰트, `ui/form.tsx`와 폼 관련 패키지, API route 래퍼 통합(범위 밖).
+`.claude/memory/*`(당시 gitignore라 복구 불가), `.claude/plans/*`, `.shrimp_data/`, `ROADMAP.md`·`docs/ROADMAP.md`의 사업 계획 본문, `public/portfolio/*.jpg`, 폰트, `ui/form.tsx`와 폼 관련 패키지, API route 래퍼 통합(범위 밖).
 커밋·푸시는 사용자가 요청할 때만 한다. 각 커밋 전 `code-reviewer` APPROVED 필요(CLAUDE.md).
 
 ## 검증
