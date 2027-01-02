@@ -87,7 +87,7 @@
       "before": "약 4시간",
       "beforeMinutes": 240,
       "afterLabel": "AI 활용 후",
-      "after": "약 1시간",
+      "after": "약 1시간 이내",
       "afterMinutes": 60,
       "note": "임시 예시 값입니다. 상세페이지 한 장 기준 실제 작업 시간으로 교체합니다.",
       "image": {
