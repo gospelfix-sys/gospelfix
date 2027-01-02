@@ -4,6 +4,8 @@ import type { AiWorkContent, BeforeAfterPair, MaybinsImage } from "@/types/maybi
 import SectionBlock from "@/components/reelsfactory/SectionBlock";
 import SectionIntro from "@/components/reelsfactory/SectionIntro";
 import SectionShell, { TONE_CLASSES } from "@/components/reelsfactory/SectionShell";
+import TimeComparisonChart from "@/components/reelsfactory/TimeComparisonChart";
+import TimeComparisonImageDialog from "@/components/reelsfactory/TimeComparisonImageDialog";
 import ToolChipList from "@/components/reelsfactory/ToolChipList";
 import { cn } from "@/lib/utils";
 import { RevealGroup } from "@/components/reelsfactory/Reveal";
@@ -57,6 +59,9 @@ export default function AiBeforeAfterSection({ content }: AiBeforeAfterSectionPr
   const { intro, tools, steps, timeComparison, pairs, reviewCriteria } = content;
   // 시간 비교는 한쪽만 있으면 비교가 되지 않으므로 둘 다 있을 때만 그린다
   const hasTime = timeComparison.before !== "" && timeComparison.after !== "";
+  // 막대 길이는 분 값으로만 계산할 수 있으므로 두 값이 모두 있을 때만 그래프, 아니면 글자 카드로 대신한다
+  const hasChart =
+    (timeComparison.beforeMinutes ?? 0) > 0 && (timeComparison.afterMinutes ?? 0) > 0;
 
   return (
     <SectionShell id="ai-work" tone="cream" className="gap-12">
@@ -77,18 +82,31 @@ export default function AiBeforeAfterSection({ content }: AiBeforeAfterSectionPr
 
         {hasTime && (
           <SectionBlock title="작업 시간 비교" tone="cream">
-            <dl className="grid grid-cols-2 gap-4">
-              <div className={cn("flex flex-col gap-1 border p-4", tone.rule)}>
-                <dt className={cn("text-sm", tone.muted)}>{timeComparison.beforeLabel}</dt>
-                <dd className="text-2xl font-light">{timeComparison.before}</dd>
+            {hasChart ? (
+              <TimeComparisonChart comparison={timeComparison} />
+            ) : (
+              <dl className="grid grid-cols-2 gap-4">
+                <div className={cn("flex flex-col gap-1 border p-4", tone.rule)}>
+                  <dt className={cn("text-sm", tone.muted)}>{timeComparison.beforeLabel}</dt>
+                  <dd className="text-2xl font-light">{timeComparison.before}</dd>
+                </div>
+                <div className={cn("flex flex-col gap-1 border p-4", tone.rule)}>
+                  <dt className={cn("text-sm", tone.muted)}>{timeComparison.afterLabel}</dt>
+                  <dd className="text-2xl font-light">{timeComparison.after}</dd>
+                </div>
+              </dl>
+            )}
+            {(timeComparison.note !== "" || timeComparison.image) && (
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                {timeComparison.note !== "" && (
+                  <p className={cn("flex-1 text-sm leading-relaxed", tone.muted)}>
+                    {timeComparison.note}
+                  </p>
+                )}
+                {timeComparison.image && (
+                  <TimeComparisonImageDialog image={timeComparison.image} label="작업물 보기" />
+                )}
               </div>
-              <div className={cn("flex flex-col gap-1 border p-4", tone.rule)}>
-                <dt className={cn("text-sm", tone.muted)}>{timeComparison.afterLabel}</dt>
-                <dd className="text-2xl font-light">{timeComparison.after}</dd>
-              </div>
-            </dl>
-            {timeComparison.note !== "" && (
-              <p className={cn("text-sm leading-relaxed", tone.muted)}>{timeComparison.note}</p>
             )}
           </SectionBlock>
         )}
@@ -121,7 +139,7 @@ export default function AiBeforeAfterSection({ content }: AiBeforeAfterSectionPr
         )}
 
         {reviewCriteria.length > 0 && (
-          <SectionBlock title="의류 디테일 검수 기준" tone="cream">
+          <SectionBlock title="상품 디테일 검수 기준" tone="cream">
             <ul className="flex flex-col gap-3">
               {reviewCriteria.map((criterion) => (
                 <li key={criterion.label} className="flex flex-col gap-1">

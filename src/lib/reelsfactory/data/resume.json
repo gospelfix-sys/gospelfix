@@ -63,17 +63,59 @@
     "intro": [
       "AI를 활용해 작업 과정을 개선한 사례입니다."
     ],
-    "tools": [],
-    "steps": [],
+    "tools": ["Claude Code", "Figma"],
+    "steps": [
+      {
+        "title": "기준 정리",
+        "description": "Claude Code에 상품 정보와 화면 구성 기준을 먼저 정리해 두고, 같은 기준으로 작업을 맡깁니다."
+      },
+      {
+        "title": "초안 생성",
+        "description": "AI로 작업 초안을 만들고, Figma에서 초안을 확인해 구성과 방향을 잡습니다."
+      },
+      {
+        "title": "직접 검수·보정",
+        "description": "초안을 실제 상품과 대조해 어긋난 컨텐츠(내용)를 직접 확인 및 고칩니다."
+      },
+      {
+        "title": "화면 반영",
+        "description": "검수를 마친 결과물만 쇼핑몰 화면에 반영합니다."
+      }
+    ],
     "timeComparison": {
       "beforeLabel": "기존 방식",
-      "before": "",
+      "before": "약 4시간",
+      "beforeMinutes": 240,
       "afterLabel": "AI 활용 후",
-      "after": "",
-      "note": ""
+      "after": "약 1시간",
+      "afterMinutes": 60,
+      "note": "임시 예시 값입니다. 상세페이지 한 장 기준 실제 작업 시간으로 교체합니다.",
+      "image": {
+        "src": "/reelsfactory/deartintsanta-cap-navy-detail.webp",
+        "alt": "디어틴트산타 6패널 캡 NAVY 상세페이지",
+        "width": 860,
+        "height": 7321
+      }
     },
     "pairs": [],
-    "reviewCriteria": []
+    "reviewCriteria": [
+      {
+        "label": "로고·자수",
+        "description": "입체 자수 로고의 실 질감과 두께, 모양이 실제 상품과 달리 뭉개지거나 매끈해지지 않았는지 확인합니다."
+      },
+      {
+        "label": "형태·실루엣",
+        "description": "크라운 높이와 챙의 곡선, 패널 구성이 실제 상품과 다르게 보정되지 않았는지 확인합니다."
+      },
+      {
+        "label": "버클·각인",
+        "description": "메탈 버클 스트랩의 모양과 각인 문구의 글자가 깨지거나 바뀌지 않았는지 확인합니다."
+      },
+      {
+        "label": "색상",
+        "description": "상품 색이 컷마다 밝기와 채도가 달라지지 않고 실제 상품과 같은지 확인합니다."
+      }
+    ]
   },
   "experienceSummary": "웹 디자인과 퍼블리셔 경력 총 8년입니다.",
   "aboutHeadline": "구매 동선을 설계부터 구현까지 이어서 보는 웹디자이너입니다.",

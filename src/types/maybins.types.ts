@@ -27,8 +27,14 @@ export interface TimeComparison {
   before: string;
   afterLabel: string;
   after: string;
+  /** 그래프 막대 길이용 기존 방식 소요 분. 둘 다 0보다 커야 그래프로 그리고, 아니면 글자 카드로 대신한다 */
+  beforeMinutes?: number;
+  /** 그래프 막대 길이용 AI 활용 후 소요 분 */
+  afterMinutes?: number;
   /** 어떤 작업을 기준으로 잰 값인지 설명 */
   note: string;
+  /** 기준이 된 작업물. 설명 옆에 썸네일로 놓고, 누르면 원본을 연다. 없으면 그리지 않는다 */
+  image?: MaybinsImage;
 }
 
 /** AI 적용 전후 이미지 한 쌍. 두 이미지는 같은 비율이어야 나란히 놓인다 */
