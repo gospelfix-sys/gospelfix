@@ -151,8 +151,10 @@ export async function POST(request: NextRequest) {
 
 - 이 저장소는 **공개**다. 시크릿(`CMS_API_KEY` 등)은 `.env`에만 두고 커밋하지 않는다
   (`.env.example`도 커밋하지 않는다. 로컬 전용이며 `.gitignore` 대상이다).
-- `.claude/memory/`, `.claude/plans/`는 `.gitignore` 대상이다. 사업·결제·수수료 같은 내부 정보를 담으므로
-  사용자의 명시적 확인 없이 커밋하거나 푸시하지 않는다.
+- `.claude/memory/`, `.claude/plans/`는 사용자 결정으로 공개 저장소에 커밋한다. 단 수수료율·결제
+  취약점·법적 리스크 같은 내부 정보를 담은 파일은 `.gitignore`에 개별로 올려 로컬 전용으로 둔다.
+  새 메모리·계획에 이런 내용이 들어가면 커밋 전에 `.gitignore`에 추가하거나 수치를 빼고, 시크릿과
+  개인정보는 어느 파일에도 쓰지 않는다.
 - 환경변수를 바꾸면 Vercel 재배포가 필요하다. `CMS_API_BASE_URL`은 호스트까지만 넣는다(코드가
   `/api/v1/...`을 붙인다).
 - 사용자 HTML을 렌더링할 때는 `lib/sanitizeHtml.ts`를 거친다.

@@ -39,9 +39,18 @@ next-env.d.ts
 .claude/*.lock
 .claude/settings.local.json
 .claude/worktrees/
-# 내부 설계/사업 결정 기록 — 공개 저장소에 노출 금지 (로컬 전용)
-.claude/plans/
-.claude/memory/
+# .claude/memory, .claude/plans는 공개 저장소에 커밋한다. 단 수수료율·결제 취약점·법적 리스크처럼
+# 공개하면 곤란한 파일은 아래에 개별로 남겨 로컬 전용으로 둔다
+.claude/memory/MEMORY.md
+.claude/memory/project_business_model_vertical_ai_pivot.md
+.claude/memory/project_company_account_settlement_2026-12-04.md
+.claude/memory/project_prompt_sale_category_attempt_reverted.md
+.claude/memory/project_vat_surcharge_c-plan_2026-11-28.md
+.claude/memory/project_seller_direct_transfer_2026-11-17.md
+.claude/memory/project_transfer_deeplink_qr_idea_2026-11-17.md
+.claude/plans/wondrous-bubbling-knuth.md
+.claude/plans/mellow-wondering-nova.md
+.claude/plans/mypage-witty-owl.md
 .claude/agent-memory/license-counsel/
 .vscode/sftp.json
 
