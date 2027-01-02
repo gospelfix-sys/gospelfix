@@ -70,7 +70,7 @@ export default function SideRail({ sections }: SideRailProps) {
           ))}
         </ul>
         <span aria-hidden="true" className={cn("w-px flex-1", tone.line)} />
-        <span className="mt-6 [writing-mode:vertical-rl]">© 2026</span>
+        <span className="mt-6 [writing-mode:vertical-rl]">© 2027</span>
       </nav>
 
       {/* 모바일: 레일 대신 얇은 상단 고정 바 */}
@@ -88,7 +88,7 @@ export default function SideRail({ sections }: SideRailProps) {
         <span aria-hidden="true" className="uppercase">
           {active.label}
         </span>
-        <span>© 2026</span>
+        <span>© 2027</span>
       </nav>
     </>
   );

@@ -25,11 +25,18 @@ export default function SectionIntro({
   children,
 }: SectionIntroProps) {
   return (
-    <div className="flex flex-col gap-8">
-      <SectionTitle sectionId={sectionId} size="md">
+    <div className="flex flex-col gap-3 md:gap-4">
+      {/* Italiana는 대문자 아래에 빈 글자 상자가 남아 gap보다 멀어 보이므로 그만큼 당겨 올린다 */}
+      <SectionTitle sectionId={sectionId} size="md" className="-mb-[0.2em]">
         {title}
       </SectionTitle>
-      <RevealGroup className={cn("flex max-w-xl flex-col gap-3", TONE_CLASSES[tone].muted)}>
+      {/* 큰 제목 바로 아래라 흐린 muted 대신 본문색을 쓰고, 크기와 행간을 키워 위계를 맞춘다 */}
+      <RevealGroup
+        className={cn(
+          "flex max-w-xl flex-col gap-4 text-lg leading-relaxed md:text-xl md:leading-relaxed",
+          TONE_CLASSES[tone].text,
+        )}
+      >
         {paragraphs.map((paragraph) => (
           <RevealItem as="p" key={paragraph}>
             {paragraph}

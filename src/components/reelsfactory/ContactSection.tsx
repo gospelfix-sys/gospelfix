@@ -51,7 +51,7 @@ export default function ContactSection() {
         </RevealItem>
 
         <RevealItem as="p" className={cn("text-xs", tone.muted)}>
-          © 2026 {OWNER_NAME}
+          © 2027 {OWNER_NAME}
         </RevealItem>
       </RevealGroup>
     </SectionShell>
