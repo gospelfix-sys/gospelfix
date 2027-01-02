@@ -66,7 +66,8 @@ export default function FeaturedProjectSection({ work }: FeaturedProjectSectionP
     <SectionShell id="featured" tone="cream" className="pb-8 md:pb-12">
       <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16">
         {/* 그리드 칸이 오른쪽 열 높이로 늘어나면 sticky가 움직일 여유가 없어 self-start로 내용 높이만 쓴다 */}
-        <div className="flex flex-col gap-0 lg:sticky lg:top-24 lg:self-start">
+        {/* -top-2: 제목 줄간격 때문에 글자 윗선이 박스보다 약 42px 아래라, 좌측 레일 HOME의 H 윗선(32px)에 맞춘다 */}
+        <div className="flex flex-col gap-0 lg:sticky lg:-top-2 lg:self-start">
           <SectionTitle sectionId="featured" size="md">
             Featured
           </SectionTitle>
@@ -133,7 +134,9 @@ export default function FeaturedProjectSection({ work }: FeaturedProjectSectionP
 
           {figmaShots.length > 0 && (
             <RevealItem className={cn("flex flex-col gap-4 border-t pt-4", tone.rule)}>
-              <h3 className="text-xl font-medium text-inherit">Figma에서 UX/UI를 고민한 흔적</h3>
+              <h3 className="text-xl font-medium text-inherit">
+                Figma에서 UX/UI의 디자인 아이덴티티와 일관성을 고민한 흔적
+              </h3>
               <ul className="flex flex-col gap-8">
                 {wideShots.map((shot) => (
                   <li key={shot.src}>
