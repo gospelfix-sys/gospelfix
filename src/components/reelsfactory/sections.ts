@@ -24,14 +24,3 @@ export const SECTIONS: SectionMeta[] = [
   { id: "education", label: "Education", tone: "cream" },
   { id: "contact", label: "Contact", tone: "ink" },
 ];
-
-// /maybins 전용. 순서는 MaybinsPage 렌더 순서와 같아야 하고, 내용이 없는 섹션은 페이지에서 걸러 낸다
-export const MAYBINS_SECTIONS: SectionMeta[] = [
-  { id: "home", label: "Home", tone: "ink" },
-  { id: "ai-work", label: "AI Work", tone: "cream" },
-  { id: "detail", label: "Detail", tone: "ink" },
-  { id: "promo", label: "Banner", tone: "cream" },
-  { id: "reels", label: "Reels", tone: "ink" },
-  { id: "cafe24", label: "Cafe24", tone: "cream" },
-  { id: "contact", label: "Contact", tone: "ink" },
-];
