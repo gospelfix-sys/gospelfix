@@ -17,4 +17,6 @@ metadata:
 
 5. (2026-12-24) ReelCard 호버: 카드 링크를 `ReelCardMotion.tsx`의 motion.a(rest/hover/tap 라벨)로 감싸고 텍스트는 서버 children으로 넘긴다. RevealItem 안에 들어가므로 motion.a에 `animate="rest"`를 꼭 줘서 부모 reveal 라벨 전파를 끊는다. `whileFocus`는 :focus-visible 규칙이라 키보드 포커스 전용으로 쓸 수 있다. resume.json의 reels가 비어 있으면 섹션이 렌더되지 않아 브라우저 측정이 불가하다.
 
+6. (2027-01-02) 작업 시간 막대 그래프(`TimeComparisonChart`): RevealItem 안에 자체 whileInView 컨트롤러를 두므로 라벨을 empty/filled로 달리해 부모 hidden/shown 전파와 섞이지 않게 했다. reduced motion은 variants 키는 같게 두고 transition만 duration 0으로 분기(hydration 경고 없음 확인). 360px 검증용 iframe을 페이지 하단(화면 밖)에 붙이면 rAF가 스로틀돼 애니메이션 값이 중간에 멈춰 보인다 → 레이아웃 측정만 믿고 타이밍은 본 탭에서 잰다.
+
 관련: [[section-toggle-motion]], [[quote-floating-cta-motion]]
